@@ -1,0 +1,70 @@
+import { FaCode } from "react-icons/fa";
+import { SlChemistry } from "react-icons/sl";
+import type {
+  ExperienceData,
+  ExperienceType,
+} from "../../../models/AboutMeData";
+import {
+  durationMs,
+  formatRange,
+  humanDuration,
+} from "../../../shared/lib/dates";
+import { Card, CardBody, CardHeader } from "../../../shared/ui/Card";
+import { TechBadgeList } from "../../../shared/ui/TechBadge";
+import {
+  Timeline,
+  TimelineBody,
+  TimelineItem,
+  TimelineMeta,
+  TimelineTitle,
+} from "../../../shared/ui/Timeline";
+import { toCompanyGroups } from "../experience";
+
+const ICONS: Record<ExperienceType, typeof FaCode> = {
+  dev: FaCode,
+  rdi: SlChemistry,
+};
+
+export function ExperienceCard({
+  experience,
+}: {
+  experience: ExperienceData[];
+}) {
+  const groups = toCompanyGroups(experience);
+
+  return (
+    <Card>
+      <CardHeader title="Professional experience" icon="💼" />
+      <CardBody>
+        <Timeline>
+          {groups.flatMap((group) =>
+            group.roles.map((role) => {
+              const Icon = ICONS[role.type] ?? FaCode;
+              return (
+                <TimelineItem
+                  key={`${group.key}-${role.startDate}`}
+                  icon={<Icon size={14} />}
+                >
+                  <TimelineTitle>{role.position}</TimelineTitle>
+                  <TimelineMeta>
+                    <span className="font-medium text-content-2">
+                      {group.company}
+                    </span>
+                    <span>
+                      {formatRange(role.startDate, role.endDate)} ·{" "}
+                      {humanDuration(durationMs(role.startDate, role.endDate))}
+                    </span>
+                  </TimelineMeta>
+                  <TimelineBody className="flex flex-col gap-2.5">
+                    <p className="m-0">{role.description}</p>
+                    <TechBadgeList tags={role.labels} />
+                  </TimelineBody>
+                </TimelineItem>
+              );
+            }),
+          )}
+        </Timeline>
+      </CardBody>
+    </Card>
+  );
+}
