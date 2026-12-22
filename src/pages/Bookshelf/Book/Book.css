@@ -107,9 +107,14 @@
  * Swing the book open so its cover faces the reader. `rotateY(-90deg)` puts the
  * cover plane flat to the camera; shifting left by half the depth keeps the
  * opened cover roughly where the closed book was.
+ *
+ * After a tap only `.book--revealed` counts: phones can keep `:hover` and focus
+ * on a book when the visitor taps elsewhere, which would leave it open.
  */
-.book:hover,
-.book:focus-within {
+.book--revealed,
+.book:has(:focus-visible),
+.bookshelf:not(.bookshelf--touch) .book:hover,
+.bookshelf:not(.bookshelf--touch) .book:focus-within {
   z-index: 100;
   transform: translate3d(calc(var(--half-depth) * -1), -10px, 0) rotateX(0deg)
     rotateZ(-4deg) rotateY(-90deg);

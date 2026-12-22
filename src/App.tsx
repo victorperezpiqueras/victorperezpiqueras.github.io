@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { BsAward, BsFillBookmarkFill } from "react-icons/bs";
-import { FaFileAlt, FaFlask, FaLaptopCode, FaUser } from "react-icons/fa";
+import { FaFlask, FaLaptopCode, FaUser } from "react-icons/fa";
 
 import rawData from "./assets/data.json";
 import type { PortfolioData } from "./models/PortfolioData";
@@ -24,7 +24,6 @@ import Achievements from "./pages/Achievements/Achievements";
 import Bookshelf from "./pages/Bookshelf/Bookshelf";
 import Projects from "./pages/Projects/Projects";
 import Research from "./pages/Research/Research";
-import Resume from "./pages/Resume/Resume";
 
 const data = rawData as PortfolioData;
 
@@ -57,13 +56,6 @@ const SECTIONS: Section[] = [
     shortLabel: "Awards",
     icon: <BsAward />,
     render: () => <Achievements achievements={data.achievements} />,
-  },
-  {
-    id: "resume",
-    label: "Resume",
-    shortLabel: "CV",
-    icon: <FaFileAlt />,
-    render: () => <Resume cv={data.resume} />,
   },
   {
     id: "research",
@@ -114,6 +106,8 @@ function App() {
     document.getElementById("section-content")?.focus();
   }, []);
 
+  const compactHeader = activeId !== "about";
+
   return (
     <>
       <a
@@ -124,9 +118,14 @@ function App() {
         Skip to content
       </a>
 
-      <Header header={data.header} />
+      <Header
+        header={data.header}
+        cv={data.resume}
+        email={data.aboutMe.contactInfo.email}
+        compact={compactHeader}
+      />
 
-      <div className="mt-6 sm:mt-8">
+      <div className={compactHeader ? "mt-3 sm:mt-4" : "mt-6 sm:mt-8"}>
         <SectionNav
           sections={SECTIONS}
           activeId={activeId}

@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cx } from "../lib/cx";
 
 export type SectionMeta = {
   id: string;
   label: string;
-  /** Short label used when horizontal room is tight. */
+  /** Short label used in the bottom bar, where horizontal room is tight. */
   shortLabel?: string;
   icon: ReactNode;
 };
-
-const FADE = "1.5rem";
 
 type SectionNavProps = {
   sections: SectionMeta[];
@@ -18,54 +16,39 @@ type SectionNavProps = {
 };
 
 /**
- * Sticky, horizontally scrollable pill nav replacing MUI `Tabs`.
+ * Section tabs: a bar fixed to the bottom of the screen on phones, and a sticky
+ * strip of pills above the content from `md` up.
  *
  * Implements the tabs pattern properly: roving tabindex, arrow/Home/End keys,
- * `aria-selected`, and 44px touch targets. Instead of MUI's scroll arrows (which
- * ate horizontal room on a phone) the strip fades at whichever end still has
- * content, which is the conventional mobile affordance.
+ * `aria-selected`, and 44px touch targets. Tabs that don't fit in one row, as
+ * with enlarged text, wrap onto another, so every section stays visible.
  */
 export function SectionNav({ sections, activeId, onChange }: SectionNavProps) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
+  const barRef = useRef<HTMLDivElement>(null);
 
-  // Track which ends are scrolled away so the fade only shows where it means
-  // something.
-  useEffect(() => {
-    const node = scrollerRef.current;
+  // The bar grows with the visitor's text size, so the space the page reserves
+  // for it is measured.
+  useLayoutEffect(() => {
+    const node = barRef.current;
     if (!node) return;
 
-    const update = () => {
-      const max = node.scrollWidth - node.clientWidth;
-      setEdges({
-        start: node.scrollLeft <= 1,
-        end: max <= 1 || node.scrollLeft >= max - 1,
-      });
-    };
-
-    update();
-    node.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(node);
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      root.style.setProperty("--nav-height", `${node.offsetHeight}px`),
+    );
+    observer.observe(node, { box: "border-box" });
     return () => {
-      node.removeEventListener("scroll", update);
       observer.disconnect();
+      root.style.removeProperty("--nav-height");
     };
-  }, [sections.length]);
-
-  // Keep the selected pill visible when the section changes from elsewhere.
-  useEffect(() => {
-    scrollerRef.current
-      ?.querySelector<HTMLElement>(`[data-section-id="${activeId}"]`)
-      ?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [activeId]);
+  }, []);
 
   const moveFocus = (fromIndex: number, delta: number) => {
     const next = (fromIndex + delta + sections.length) % sections.length;
     const target = sections[next];
     if (!target) return;
     onChange(target.id);
-    scrollerRef.current
+    barRef.current
       ?.querySelector<HTMLElement>(`[data-section-id="${target.id}"]`)
       ?.focus();
   };
@@ -93,20 +76,17 @@ export function SectionNav({ sections, activeId, onChange }: SectionNavProps) {
     }
   };
 
-  const mask = `linear-gradient(to right, transparent 0, #000 ${
-    edges.start ? "0px" : FADE
-  }, #000 calc(100% - ${edges.end ? "0px" : FADE}), transparent 100%)`;
-
   return (
-    <div className="sticky top-0 z-30 border-b border-edge-subtle bg-surface-0/85 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-page px-2 sm:px-4">
+    <div
+      ref={barRef}
+      className="z-30 border-edge-subtle bg-surface-0/85 backdrop-blur-md max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:border-t max-md:safe-r max-md:safe-b max-md:safe-l md:sticky md:top-0 md:border-b"
+    >
+      <div className="mx-auto w-full max-w-page px-1 md:px-4">
         <div
-          ref={scrollerRef}
           role="tablist"
           aria-label="Portfolio sections"
           aria-orientation="horizontal"
-          className="no-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto py-2"
-          style={{ maskImage: mask, WebkitMaskImage: mask }}
+          className="flex flex-wrap py-1 md:gap-1 md:py-2"
         >
           {sections.map((section, index) => {
             const selected = section.id === activeId;
@@ -123,17 +103,17 @@ export function SectionNav({ sections, activeId, onChange }: SectionNavProps) {
                 onClick={() => onChange(section.id)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={cx(
-                  "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-md px-3.5 text-sm font-semibold transition-colors duration-fast",
+                  "inline-flex min-h-11 items-center rounded-md font-semibold transition-colors duration-fast max-md:flex-auto max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:px-1 max-md:py-1 max-md:text-xs md:gap-2 md:px-3.5 md:text-sm",
                   selected
                     ? "bg-accent-500/15 text-accent-300 ring-1 ring-accent-500/30 ring-inset"
                     : "text-content-2 hover:bg-surface-2 hover:text-content-1",
                 )}
               >
-                <span aria-hidden="true" className="text-base">
+                <span aria-hidden="true" className="text-lg md:text-base">
                   {section.icon}
                 </span>
-                <span className="hidden sm:inline">{section.label}</span>
-                <span className="sm:hidden">
+                <span className="hidden md:inline">{section.label}</span>
+                <span className="md:hidden">
                   {section.shortLabel ?? section.label}
                 </span>
               </button>

@@ -39,10 +39,12 @@ test("opening a link is reported", async ({ page, expectNewTab }) => {
   const { label, url } = data.header.badgeStacks[0].badges[1];
 
   await expectNewTab(page.getByRole("link", { name: title }), link!);
+  await page.locator("#tab-about").click();
   await expectNewTab(page.getByRole("link", { name: label }), url);
 
   expect(await reportedEvents(page)).toEqual([
     `open ${link} | projects`.toLowerCase(),
+    "open from menu | about",
     `open ${url} | header`.toLowerCase(),
   ]);
 });
@@ -60,17 +62,36 @@ test("previewing a project on touch is not reported", async ({
   expect(await reportedEvents(page)).toEqual([]);
 });
 
+test("only the tap that opens a book is reported", async ({
+  page,
+  isMobile,
+  expectNewTab,
+}) => {
+  test.skip(!isMobile, "With a mouse, one click opens the book");
+  await openSection(page, "bookshelf");
+  const { title, link } = data.library[0];
+  const book = page.getByRole("link", { name: title });
+
+  await book.tap();
+  expect(await reportedEvents(page)).toEqual([]);
+
+  await expectNewTab(book.locator(".book__cover"), link);
+  expect(await reportedEvents(page)).toEqual([
+    `open ${link} | bookshelf`.toLowerCase(),
+  ]);
+});
+
 test("downloading and opening the CV are reported", async ({
   page,
   activate,
 }) => {
-  await openSection(page, "resume");
+  await page.goto("/");
 
-  await activate(page.getByRole("link", { name: "Download PDF" }));
-  await activate(page.getByRole("link", { name: "Open in new tab" }));
+  await activate(page.getByRole("link", { name: "Download CV" }));
+  await activate(page.getByRole("link", { name: "View CV" }));
 
   expect(await reportedEvents(page)).toEqual([
-    "download cv | resume",
-    "open cv in new tab | resume",
+    "download cv | header",
+    "open cv in new tab | header",
   ]);
 });
