@@ -15,7 +15,7 @@ export function ScrollToTopButton() {
   }, []);
 
   return (
-    <div className="safe-b safe-r pointer-events-none fixed bottom-4 right-4 z-40">
+    <div className="pointer-events-none fixed right-4 bottom-4 z-40 safe-r safe-b">
       <button
         type="button"
         aria-label="Scroll back to top"

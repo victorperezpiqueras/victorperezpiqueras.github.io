@@ -37,7 +37,7 @@ export function Header({ header }: { header: HeaderData }) {
         {/* Accent wash instead of the old solid green block. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-accent-500/25 via-accent-500/5 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b/srgb from-accent-500/25 via-accent-500/5 to-transparent"
         />
 
         <div className="relative flex flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:gap-6 sm:p-7 sm:text-left">

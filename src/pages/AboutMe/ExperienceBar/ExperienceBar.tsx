@@ -74,7 +74,7 @@ function ExperienceBar({ experiences }: { experiences: ExperienceData[] }) {
   return (
     <div>
       <div className="relative">
-        <div className="flex h-9 w-full overflow-hidden rounded-full bg-surface-2 ring-1 ring-inset ring-edge-subtle">
+        <div className="flex h-9 w-full overflow-hidden rounded-full bg-surface-2 ring-1 ring-edge-subtle ring-inset">
           {segments.map((segment, index) => {
             const share = segment.ms / totalMs;
             const next = segments[index + 1];

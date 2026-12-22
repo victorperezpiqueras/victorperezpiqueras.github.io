@@ -14,7 +14,7 @@ export function Toast({ open, message }: ToastProps) {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="safe-b pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 safe-b"
     >
       {open ? (
         <div className="flex animate-toast-in items-center gap-2 rounded-md border border-accent-500/40 bg-surface-2 px-4 py-2.5 text-sm font-medium text-content-1 shadow-raised">

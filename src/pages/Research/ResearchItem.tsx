@@ -32,7 +32,7 @@ function ResearchItem({ research }: { research: ResearchData }) {
             </ExternalLink>
           </h3>
 
-          <p className="m-0 text-sm italic text-content-3">
+          <p className="m-0 text-sm text-content-3 italic">
             {research.authors}
           </p>
 
@@ -44,7 +44,7 @@ function ResearchItem({ research }: { research: ResearchData }) {
               {research.conferenceJournalTitle}
             </span>
             {/* The year was in the data but never shown. */}
-            <span className="text-sm tabular-nums text-content-3">
+            <span className="text-sm text-content-3 tabular-nums">
               {research.year}
             </span>
           </div>

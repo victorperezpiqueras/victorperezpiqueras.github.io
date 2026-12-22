@@ -125,7 +125,7 @@ export function SectionNav({ sections, activeId, onChange }: SectionNavProps) {
                 className={cx(
                   "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-md px-3.5 text-sm font-semibold transition-colors duration-fast",
                   selected
-                    ? "bg-accent-500/15 text-accent-300 ring-1 ring-inset ring-accent-500/30"
+                    ? "bg-accent-500/15 text-accent-300 ring-1 ring-accent-500/30 ring-inset"
                     : "text-content-2 hover:bg-surface-2 hover:text-content-1",
                 )}
               >
@@ -161,7 +161,7 @@ export function SectionPanel({
       aria-labelledby={`tab-${id}`}
       hidden={!active}
       tabIndex={active ? 0 : -1}
-      className="focus-visible:outline-none"
+      className="focus-visible:outline-hidden"
     >
       {/* Only the visible panel is mounted: it keeps the 3D bookshelf's
           transforms and the demo GIFs out of the document until asked for. */}

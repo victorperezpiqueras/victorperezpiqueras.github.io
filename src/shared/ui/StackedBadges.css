@@ -26,9 +26,9 @@
   z-index: calc(var(--i) + 1);
   transform: translateY(calc(var(--i) * var(--badge-lift)));
   transition:
-    margin-left var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out),
-    filter var(--duration-fast) linear;
+    margin-left var(--transition-duration-base) var(--ease-out),
+    transform var(--transition-duration-base) var(--ease-out),
+    filter var(--transition-duration-fast) linear;
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
 }
 

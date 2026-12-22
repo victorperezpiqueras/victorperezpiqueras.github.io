@@ -34,7 +34,7 @@
   transform-origin: bottom center;
   transform: rotateX(var(--cam-x)) rotateZ(var(--book-lean))
     rotateY(var(--cam-y));
-  transition: transform var(--duration-slow) var(--ease-out);
+  transition: transform var(--transition-duration-slow) var(--ease-out);
 }
 
 .book__link {

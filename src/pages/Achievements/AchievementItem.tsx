@@ -44,7 +44,7 @@ function AchievementItem({ achievement }: { achievement: AchievementData }) {
 
       <div
         aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-accent-500/70 to-transparent"
+        className="h-px w-full bg-linear-to-r/srgb from-accent-500/70 to-transparent"
       />
 
       <div className="flex flex-1 items-start gap-2 p-4">
