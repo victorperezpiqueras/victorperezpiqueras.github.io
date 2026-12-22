@@ -23,6 +23,10 @@ The site SHALL report an event with the destination and the section it was opene
 - **WHEN** a tap only plays or stops the demo of a project
 - **THEN** no event is reported
 
+#### Scenario: Show a book cover on touch
+- **WHEN** a tap only shows the cover of a book
+- **THEN** no event is reported
+
 ### Requirement: CV events
 The site SHALL report an event when the visitor downloads the CV or opens it in a new tab.
 
