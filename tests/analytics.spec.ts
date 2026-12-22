@@ -39,10 +39,12 @@ test("opening a link is reported", async ({ page, expectNewTab }) => {
   const { label, url } = data.header.badgeStacks[0].badges[1];
 
   await expectNewTab(page.getByRole("link", { name: title }), link!);
+  await page.locator("#tab-about").click();
   await expectNewTab(page.getByRole("link", { name: label }), url);
 
   expect(await reportedEvents(page)).toEqual([
     `open ${link} | projects`.toLowerCase(),
+    "open from menu | about",
     `open ${url} | header`.toLowerCase(),
   ]);
 });
@@ -64,13 +66,13 @@ test("downloading and opening the CV are reported", async ({
   page,
   activate,
 }) => {
-  await openSection(page, "resume");
+  await page.goto("/");
 
-  await activate(page.getByRole("link", { name: "Download PDF" }));
-  await activate(page.getByRole("link", { name: "Open in new tab" }));
+  await activate(page.getByRole("link", { name: "Download CV" }));
+  await activate(page.getByRole("link", { name: "View CV" }));
 
   expect(await reportedEvents(page)).toEqual([
-    "download cv | resume",
-    "open cv in new tab | resume",
+    "download cv | header",
+    "open cv in new tab | header",
   ]);
 });

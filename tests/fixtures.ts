@@ -9,6 +9,15 @@ import rawData from "../src/assets/data.json" with { type: "json" };
 export { expect };
 export const data = rawData;
 
+/** In the order of the tabs. */
+export const SECTION_IDS = [
+  "about",
+  "projects",
+  "achievements",
+  "research",
+  "bookshelf",
+];
+
 type Fixtures = {
   /** URLs outside the site that were requested, and answered locally. */
   externalRequests: string[];
