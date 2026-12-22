@@ -1,21 +1,19 @@
-import { ResearchData } from "../../models/ResearchData";
+import type { ResearchData } from "../../models/ResearchData";
 import ResearchItem from "./ResearchItem";
-import uuid from "react-uuid";
 
-type ResearchProps = {
-  researches: ResearchData[];
-};
+function Research({ researches }: { researches: ResearchData[] }) {
+  // Newest first; unpublished entries stay hidden.
+  const ordered = researches.filter((item) => item.published).reverse();
 
-function Research(props: ResearchProps) {
-  const researches = [...props.researches]
-    .filter((research) => research.published)
-    .reverse();
   return (
-    <div className="flex flex-col items-center space-y-6">
-      {researches.map((research: ResearchData) => (
-        <ResearchItem research={research} key={uuid()} />
+    <ul className="m-0 flex list-none flex-col gap-4 p-0">
+      {ordered.map((research) => (
+        <li key={research.title}>
+          <ResearchItem research={research} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
+
 export default Research;

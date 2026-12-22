@@ -1,0 +1,89 @@
+import { AiFillGithub } from "react-icons/ai";
+import { FaLinkedinIn, FaOrcid } from "react-icons/fa";
+import portrait from "../../assets/portfolio.jpg";
+import type { HeaderData } from "../../models/PortfolioData";
+import { SocialIcon } from "./SocialIcon";
+import { StackedBadges } from "./StackedBadges";
+
+const SOCIALS = [
+  {
+    label: "LinkedIn profile",
+    href: "https://www.linkedin.com/in/victorperezpiqueras/",
+    icon: <FaLinkedinIn />,
+  },
+  {
+    label: "GitHub profile",
+    href: "https://github.com/victorperezpiqueras",
+    icon: <AiFillGithub />,
+  },
+  {
+    label: "ORCID record",
+    href: "https://orcid.org/0000-0002-2305-5755",
+    icon: <FaOrcid />,
+  },
+];
+
+/**
+ * Mobile-first hero.
+ *
+ * Height is content-driven — the old header pinned itself to `xs:h-72 md:h-52`,
+ * so the title clipped on narrow screens and left dead space on wide ones.
+ * Everything stacks and centres below `sm` and turns into a row from `sm` up.
+ */
+export function Header({ header }: { header: HeaderData }) {
+  return (
+    <header className="mx-auto w-full max-w-page px-4 pt-6 sm:pt-10">
+      <div className="relative overflow-hidden rounded-xl border border-edge-subtle bg-surface-1 shadow-card">
+        {/* Accent wash instead of the old solid green block. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-accent-500/25 via-accent-500/5 to-transparent"
+        />
+
+        <div className="relative flex flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:gap-6 sm:p-7 sm:text-left">
+          <img
+            src={portrait}
+            alt="Víctor Pérez Piqueras"
+            width={176}
+            height={176}
+            className="h-24 w-24 shrink-0 rounded-full object-cover ring-4 ring-accent-500/40 sm:h-28 sm:w-28 lg:h-36 lg:w-36"
+          />
+
+          <div className="flex min-w-0 flex-col items-center gap-3 sm:items-start">
+            <div className="min-w-0">
+              <h1 className="m-0 text-4xl font-bold tracking-tight text-content-1">
+                {header.name}
+              </h1>
+              <p className="m-0 mt-1 text-base font-medium text-accent-300 sm:text-lg">
+                {header.title}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:items-end">
+              <nav aria-label="Profiles" className="flex items-center gap-2.5">
+                {SOCIALS.map((social) => (
+                  <SocialIcon key={social.href} {...social} />
+                ))}
+              </nav>
+
+              <div
+                aria-hidden="true"
+                className="hidden h-8 w-px bg-edge-subtle sm:block"
+              />
+
+              <div className="flex flex-wrap items-end justify-center gap-4">
+                {header.badgeStacks.map((stack) => (
+                  <StackedBadges
+                    key={stack.label}
+                    badges={stack.badges}
+                    groupLabel={stack.label}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

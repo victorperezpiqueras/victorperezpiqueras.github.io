@@ -1,3 +1,60 @@
 # Portfolio
 
 [![CI/CD](https://github.com/victorperezpiqueras/victorperezpiqueras.github.io/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/victorperezpiqueras/victorperezpiqueras.github.io/actions/workflows/ci-cd.yml)
+
+Personal portfolio — <https://victorperezpiqueras.github.io>
+
+React 18 + TypeScript + Vite, styled entirely with Tailwind CSS. Mobile-first,
+dark-only, and driven by a single content file.
+
+## Scripts
+
+| Command                     | What it does                             |
+| --------------------------- | ---------------------------------------- |
+| `npm start` / `npm run dev` | Dev server                               |
+| `npm run build`             | Production build into `dist/`            |
+| `npm run preview`           | Serve the production build locally       |
+| `npm run typecheck`         | `tsc --noEmit` (strict)                  |
+| `npm run lint`              | ESLint (TS, react-hooks, jsx-a11y)       |
+| `npm run format`            | Prettier write · `format:check` verifies |
+
+CI runs `format:check`, `lint`, `typecheck` and `build` on every push and PR to
+`main`, then deploys `dist/` to the `gh-pages` branch.
+
+## Editing content
+
+All copy lives in [`src/assets/data.json`](src/assets/data.json); the components
+only render it. The shapes are typed in [`src/models`](src/models), so a mismatch
+fails `npm run typecheck` rather than breaking silently.
+
+- **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
+  a `<name>.png` still and (optionally) a `<name>.gif` capture. Tags must match a
+  key in `TECH_LABELS` (`src/shared/ui/TechBadge.tsx`) and a matching PNG in
+  `src/assets/techIcons/`.
+- **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
+  or square images are shown whole, landscape ones fill the frame.
+- **Library** — `height`, `spine.width` and the optional `depth` are the book's
+  real-world dimensions; the 3D shelf scales every book by one shared factor so
+  those proportions hold at any viewport width. See
+  [`src/pages/Bookshelf/shelfGeometry.ts`](src/pages/Bookshelf/shelfGeometry.ts).
+- **Research** — set `published: false` to hide an entry without deleting it.
+
+## Layout of the source
+
+```
+src/
+  assets/           content (data.json), images, cv.pdf
+  models/           types for data.json
+  pages/            one folder per section
+  shared/
+    hooks/          useMediaQuery, useElementWidth, useInView, useCopyToClipboard
+    lib/            analytics, date formatting, asset URLs
+    ui/             design-system primitives (Card, Chip, Timeline, Tooltip, …)
+  styles/
+    tokens.css      the design tokens — colours, radii, shadows, motion
+    index.css       Tailwind layers + base element styles
+```
+
+Design tokens are CSS custom properties in `src/styles/tokens.css`, exposed to
+Tailwind through `tailwind.config.js` as `surface-*`, `content-*`, `accent-*`,
+`edge-*` and `hue-*`. Change a colour there and it changes everywhere.

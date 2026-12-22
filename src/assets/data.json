@@ -4,29 +4,36 @@
     "title": "Senior Software Engineer – PhD – Cloud – Agile",
     "badgeStacks": [
       {
+        "label": "AWS certifications",
         "badges": [
           {
             "img": "aws_ccp_logo.png",
+            "label": "AWS Certified Cloud Practitioner",
             "url": "https://www.credly.com/badges/baf037ec-9e41-4a46-8c23-6c60c64ef0ee/public_url"
           },
           {
             "img": "aws_saa_logo.png",
+            "label": "AWS Certified Solutions Architect – Associate",
             "url": "https://www.credly.com/badges/7ddc7533-451e-4006-b094-045894b68197/public_url"
           }
         ]
       },
       {
+        "label": "Scrum.org certifications",
         "badges": [
           {
             "img": "psmi_logo.png",
+            "label": "Professional Scrum Master I",
             "url": "https://www.credly.com/badges/e6bcffb6-b237-4cbc-8c89-80ba8b625a6b/public_url"
           },
           {
             "img": "psmii_logo.png",
+            "label": "Professional Scrum Master II",
             "url": "https://www.credly.com/badges/3b4acfba-b5d9-4ab4-89e5-0ef1be7b6269/public_url"
           },
           {
             "img": "pspoi_logo.png",
+            "label": "Professional Scrum Product Owner I",
             "url": "https://www.credly.com/badges/3fea66e0-7063-4d19-96f7-29a93b8796ec/public_url"
           }
         ]
