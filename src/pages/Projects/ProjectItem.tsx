@@ -66,7 +66,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
             onLoad={() => setStillLoading(false)}
             onError={() => setStillLoading(false)}
             className={cx(
-              "h-full w-full rounded-sm object-contain transition-[opacity,transform] duration-slow ease-out",
+              "h-full w-full rounded-sm object-contain transition-[opacity,scale] duration-slow ease-out",
               // Zoom inside the frame: the old version scaled the image out over
               // its neighbours (`translateX(-60px) scale(1.35)` with z-index
               // 1000), which pushed content off-screen on narrow viewports.
@@ -95,7 +95,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
               type="button"
               onClick={() => setPlaying((v) => !v)}
               aria-pressed={playing}
-              className="absolute bottom-2 right-2 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-md bg-surface-0/80 px-2.5 text-xs font-semibold text-content-1 backdrop-blur-sm"
+              className="absolute right-2 bottom-2 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-md bg-surface-0/80 px-2.5 text-xs font-semibold text-content-1 backdrop-blur-xs"
             >
               {playing ? (
                 <MdOutlinePause aria-hidden="true" />

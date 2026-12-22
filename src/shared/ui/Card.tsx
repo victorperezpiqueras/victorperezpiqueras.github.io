@@ -23,7 +23,7 @@ export function Card({ children, className, interactive, ...rest }: CardProps) {
         // (and `scale-110` on research rows), which on a phone pushed the card
         // wider than the viewport; 2% reads as a zoom and still fits the gutter.
         interactive &&
-          "transition-[transform,border-color,box-shadow] duration-base ease-out focus-within:-translate-y-0.5 focus-within:scale-[1.02] focus-within:border-accent-500/60 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent-500/60 hover:shadow-raised",
+          "transition-[translate,scale,border-color,box-shadow] duration-base ease-out focus-within:-translate-y-0.5 focus-within:scale-[1.02] focus-within:border-accent-500/60 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent-500/60 hover:shadow-raised",
         className,
       )}
       {...rest}

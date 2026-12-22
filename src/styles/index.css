@@ -1,8 +1,9 @@
+@import "tailwindcss" source("..");
 @import "./tokens.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Apply hover styles even where the browser reports no hover: some touch
+   devices have a mouse attached. */
+@custom-variant hover (&:hover);
 
 @layer base {
   html {
@@ -15,8 +16,8 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: rgb(var(--surface-0));
-    color: rgb(var(--text-1));
+    background-color: var(--color-surface-0);
+    color: var(--color-content-1);
     font-family:
       system-ui,
       -apple-system,
@@ -33,14 +34,19 @@
 
   /* One consistent focus treatment for every interactive element. */
   :focus-visible {
-    outline: 2px solid rgb(var(--accent-400));
+    outline: 2px solid var(--color-accent-400);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
   ::selection {
-    background-color: rgb(var(--accent-500) / 0.35);
-    color: rgb(var(--text-1));
+    background-color: --alpha(var(--color-accent-500) / 35%);
+    color: var(--color-content-1);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
   }
 
   h1,
@@ -71,23 +77,22 @@
   }
 }
 
-@layer utilities {
-  /* Horizontal scrollers (section nav, bookshelf rows) without a visible bar. */
-  .no-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
+/* Horizontal scrollers (section nav, bookshelf rows) without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
     display: none;
   }
+}
 
-  /* Respect iOS home-bar / notch insets for fixed elements. */
-  .safe-b {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  .safe-r {
-    padding-right: env(safe-area-inset-right, 0px);
-  }
+/* Respect iOS home-bar / notch insets for fixed elements. */
+@utility safe-b {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility safe-r {
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {

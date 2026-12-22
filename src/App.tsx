@@ -119,7 +119,7 @@ function App() {
       <a
         href="#section-content"
         onClick={skipToContent}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-content-1"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-content-1"
       >
         Skip to content
       </a>
@@ -136,7 +136,7 @@ function App() {
         <main
           id="section-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-page scroll-mt-16 px-4 pb-20 pt-6 focus:outline-none sm:pt-8"
+          className="mx-auto w-full max-w-page scroll-mt-16 px-4 pt-6 pb-20 focus:outline-hidden sm:pt-8"
         >
           {SECTIONS.map((section) => (
             <SectionPanel

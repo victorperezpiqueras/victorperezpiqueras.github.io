@@ -17,7 +17,7 @@ export function SocialIcon({ label, href, icon }: SocialIconProps) {
       aria-label={label}
       title={label}
       onClick={() => trackLink(href, "header")}
-      className="inline-grid h-11 w-11 place-items-center rounded-full bg-surface-2 text-content-1 ring-1 ring-inset ring-edge-subtle transition-[color,background-color,transform] duration-base ease-out hover:-translate-y-0.5 hover:bg-accent-500 hover:text-content-onAccent hover:ring-accent-400"
+      className="inline-grid h-11 w-11 place-items-center rounded-full bg-surface-2 text-content-1 ring-1 ring-edge-subtle transition-[color,background-color,translate] duration-base ease-out ring-inset hover:-translate-y-0.5 hover:bg-accent-500 hover:text-content-onAccent hover:ring-accent-400"
     >
       <span aria-hidden="true" className="text-xl">
         {icon}

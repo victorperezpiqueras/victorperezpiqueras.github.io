@@ -26,13 +26,13 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--transition-duration-base) var(--ease-out);
 }
 
 /* Hovering a label picks out its shelf: both grow. */
 .shelf-label {
   transform-origin: left center;
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--transition-duration-base) var(--ease-out);
 }
 
 .shelf-label:hover {
@@ -113,7 +113,7 @@
     rgb(100 116 139 / 0.85) 100%
   );
   box-shadow: 0 6px 26px 4px var(--shelf-glow, rgb(255 255 255 / 0.4));
-  transition: box-shadow var(--duration-base) var(--ease-out);
+  transition: box-shadow var(--transition-duration-base) var(--ease-out);
 }
 
 .shelf:hover .shelf__plank-front,

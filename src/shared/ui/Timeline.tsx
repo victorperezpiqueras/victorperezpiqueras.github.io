@@ -29,13 +29,13 @@ export function TimelineItem({ icon, children, className }: TimelineItemProps) {
     <li
       className={cx(
         "relative pb-6 pl-10 last:pb-0",
-        "before:absolute before:bottom-1 before:left-[0.9375rem] before:top-8 before:w-px before:bg-edge-subtle before:content-[''] last:before:hidden",
+        "before:absolute before:top-8 before:bottom-1 before:left-[0.9375rem] before:w-px before:bg-edge-subtle before:content-[''] last:before:hidden",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="absolute left-0 top-1 grid h-8 w-8 place-items-center rounded-full bg-surface-2 text-accent-400 ring-1 ring-edge-subtle"
+        className="absolute top-1 left-0 grid h-8 w-8 place-items-center rounded-full bg-surface-2 text-accent-400 ring-1 ring-edge-subtle"
       >
         {icon}
       </span>

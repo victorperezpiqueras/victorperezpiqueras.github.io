@@ -120,7 +120,7 @@ export function Tooltip({
                 // Avoid a one-frame flash at 0,0 before the first measurement.
                 visibility: pos ? "visible" : "hidden",
               }}
-              className="pointer-events-none fixed z-50 w-max max-w-[min(20rem,calc(100vw-1rem))] animate-fade-in rounded-md border border-edge-strong bg-surface-2 px-3 py-2 text-xs font-medium leading-snug text-content-1 shadow-raised"
+              className="pointer-events-none fixed z-50 w-max max-w-[min(20rem,calc(100vw-1rem))] animate-fade-in rounded-md border border-edge-strong bg-surface-2 px-3 py-2 text-xs leading-snug font-medium text-content-1 shadow-raised"
             >
               {content}
             </div>,

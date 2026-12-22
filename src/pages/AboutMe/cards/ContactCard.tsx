@@ -29,7 +29,7 @@ export function ContactCard({ contactInfo }: { contactInfo: ContactInfoData }) {
           <IconButton
             label={copied ? "Email copied" : "Copy email address"}
             onClick={() => void copy(contactInfo.email)}
-            className="h-9 w-9 shrink-0"
+            className="h-9! w-9! shrink-0"
           >
             {copied ? (
               <BsCheckSquareFill className="text-accent-400" />
