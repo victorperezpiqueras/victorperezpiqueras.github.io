@@ -13,14 +13,14 @@ The header texts and badges, introduction, displayed contact email, experience, 
 - **THEN** it appears in its section without changing any component
 
 ### Requirement: Automatic publishing
-The site SHALL be checked (formatting, lint and types) and built for every pull request to `main`, and published to GitHub Pages for every push to `main` that passes.
+The site SHALL be checked (formatting, lint, types and browser tests) and built for every pull request, and published to GitHub Pages for every push to `main` that passes.
 
 #### Scenario: Merge to main
 - **WHEN** a commit reaches `main` and the checks and build succeed
 - **THEN** the site is published to GitHub Pages
 
 #### Scenario: Pull request
-- **WHEN** a pull request targets `main`
+- **WHEN** a pull request is opened or updated
 - **THEN** the site is checked and built, and not published
 
 #### Scenario: Failed check
