@@ -44,6 +44,7 @@ The shape is `src/models/ProjectData.ts`:
 ```jsonc
 {
   "title": "Clash Tactics",
+  "featured": true,                                      // only when the user asks to feature it
   "description": "…",
   "link": "https://github.com/victorperezpiqueras/foo", // "" if nothing public
   "isNotRepo": true,                                     // only when link isn't a repo
@@ -57,6 +58,8 @@ Rules that keep it consistent with the existing ten entries:
 - **title** — human-facing product name, not the repo slug (`bombergame` →
   `El Bombas`). Ask the user if the repo name is the only thing you have and it
   reads like a slug.
+- **featured** — `true` lists the project before the others and labels its card
+  "Featured". Omit it unless the user asks to feature the project.
 - **description** — 20–50 words, one paragraph, present tense, third person, no
   first person and no marketing voice. Say what it does and what it's for; a
   second sentence for the interesting technical or context detail. Match the
@@ -69,7 +72,7 @@ Rules that keep it consistent with the existing ten entries:
 
 **Append the new object to the END of the `projects` array.**
 `src/pages/Projects/Projects.tsx` reverses the list, so last in the file is
-first on the page — a new project belongs last.
+first on the page, after any featured projects — a new project belongs last.
 
 `src/assets` is listed in `.prettierignore`, so `npm run format` will not fix
 this file. Edit it by hand with 2-space indentation matching its neighbours.
