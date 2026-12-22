@@ -7,7 +7,7 @@ import { MdOutlinePause } from "react-icons/md";
 import type { ProjectData } from "../../models/ProjectData";
 import { useIsTouch } from "../../shared/hooks/useMediaQuery";
 import { trackLink } from "../../shared/lib/analytics";
-import { projectAnimationUrl, projectStillUrl } from "../../shared/lib/assets";
+import { projectStillUrl, projectVideoUrl } from "../../shared/lib/assets";
 import { cx } from "../../shared/lib/cx";
 import { Card } from "../../shared/ui/Card";
 import { MediaSkeleton } from "../../shared/ui/Spinner";
@@ -23,7 +23,7 @@ import { TechBadgeList } from "../../shared/ui/TechBadge";
  *    button in an anchor, and it keeps the link's native behaviour (middle-click,
  *    long-press, "open in new tab") which the old double-tap-to-open handler
  *    broke on touch devices.
- * 2. The animated capture is opt-in. These GIFs run from 800 KB to 17 MB, so
+ * 2. The animated capture is opt-in. These videos run from 80 KB to 4 MB, so
  *    hover starts them on pointer devices and an explicit play control starts
  *    them on touch — nothing autoplays just because the card scrolled into view.
  */
@@ -75,22 +75,21 @@ function ProjectItem({ project }: { project: ProjectData }) {
             )}
           />
 
-          {playing ? (
-            <img
-              src={projectAnimationUrl(project.demoFile)}
-              alt={`${project.title} demo animation`}
-              decoding="async"
-              // A project without a .gif falls back to its still, as before.
-              onError={(event) => {
-                (event.currentTarget as HTMLImageElement).src = projectStillUrl(
-                  project.demoFile,
-                );
-              }}
+          {project.hasDemo && playing ? (
+            <video
+              src={projectVideoUrl(project.demoFile)}
+              aria-label={`${project.title} demo animation`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              // A video that fails to load leaves the still in view.
+              onError={() => setPlaying(false)}
               className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] scale-110 animate-fade-in rounded-sm object-contain transition-transform duration-slow ease-out"
             />
           ) : null}
 
-          {isTouch ? (
+          {project.hasDemo && isTouch ? (
             <button
               type="button"
               onClick={() => setPlaying((v) => !v)}
