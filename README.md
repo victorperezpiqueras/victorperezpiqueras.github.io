@@ -4,7 +4,7 @@
 
 Personal portfolio — <https://victorperezpiqueras.github.io>
 
-React 18 + TypeScript + Vite, styled entirely with Tailwind CSS. Mobile-first,
+React 19 + TypeScript + Vite, styled entirely with Tailwind CSS. Mobile-first,
 dark-only, and driven by a single content file.
 
 ## Scripts
