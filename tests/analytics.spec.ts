@@ -1,0 +1,76 @@
+import type { Page } from "@playwright/test";
+import { data, expect, openSection, test } from "./fixtures";
+
+/** Events queued for Google Analytics, as "action | label" in lower case. */
+const reportedEvents = (page: Page) =>
+  page.evaluate(() => {
+    const { dataLayer = [] } = window as { dataLayer?: ArrayLike<unknown>[] };
+    return dataLayer
+      .map((entry) => Array.from(entry))
+      .filter(([command]) => command === "event")
+      .map(([, action, params]) => {
+        const { event_label } = params as { event_label: string };
+        return `${action} | ${event_label}`.toLowerCase();
+      });
+  });
+
+test("the Google Analytics script is answered locally", async ({
+  page,
+  externalRequests,
+}) => {
+  await page.goto("/");
+
+  await expect
+    .poll(() => externalRequests)
+    .toContainEqual(expect.stringContaining("googletagmanager.com"));
+});
+
+test("selecting a section is reported", async ({ page, activate }) => {
+  await page.goto("/");
+
+  await activate(page.locator("#tab-projects"));
+
+  expect(await reportedEvents(page)).toEqual(["open from menu | projects"]);
+});
+
+test("opening a link is reported", async ({ page, expectNewTab }) => {
+  await openSection(page, "projects");
+  const { title, link } = data.projects.find((project) => project.link)!;
+  const { label, url } = data.header.badgeStacks[0].badges[1];
+
+  await expectNewTab(page.getByRole("link", { name: title }), link!);
+  await expectNewTab(page.getByRole("link", { name: label }), url);
+
+  expect(await reportedEvents(page)).toEqual([
+    `open ${link} | projects`.toLowerCase(),
+    `open ${url} | header`.toLowerCase(),
+  ]);
+});
+
+test("previewing a project on touch is not reported", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "The Preview button only exists on touch screens");
+  await openSection(page, "projects");
+
+  await page.getByRole("button", { name: "Preview" }).first().tap();
+  await expect(page.getByRole("button", { name: "Stop" })).toBeVisible();
+
+  expect(await reportedEvents(page)).toEqual([]);
+});
+
+test("downloading and opening the CV are reported", async ({
+  page,
+  activate,
+}) => {
+  await openSection(page, "resume");
+
+  await activate(page.getByRole("link", { name: "Download PDF" }));
+  await activate(page.getByRole("link", { name: "Open in new tab" }));
+
+  expect(await reportedEvents(page)).toEqual([
+    "download cv | resume",
+    "open cv in new tab | resume",
+  ]);
+});
