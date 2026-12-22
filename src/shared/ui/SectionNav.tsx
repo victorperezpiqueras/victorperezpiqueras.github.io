@@ -144,7 +144,7 @@ export function SectionPanel({
       className="focus-visible:outline-hidden"
     >
       {/* Only the visible panel is mounted: it keeps the 3D bookshelf's
-          transforms and the demo GIFs out of the document until asked for. */}
+          transforms and the demo videos out of the document until asked for. */}
       {active ? <div className="animate-fade-in-up">{children}</div> : null}
     </div>
   );

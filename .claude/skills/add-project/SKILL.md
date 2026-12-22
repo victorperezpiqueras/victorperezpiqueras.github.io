@@ -1,6 +1,6 @@
 ---
 name: add-project
-description: Add a new entry to the "projects" section of src/assets/data.json from a repository URL (or any project link). Reads the repo, writes the title/description/tags, wires up the tech badges (downloading any missing icon), and places the demo still + GIF. Use when the user says "add this repo to my portfolio", "add a project", or pastes a GitHub URL with the intent of publishing it on the site.
+description: Add a new entry to the "projects" section of src/assets/data.json from a repository URL (or any project link). Reads the repo, writes the title/description/tags, wires up the tech badges (downloading any missing icon), and places the demo still + video. Use when the user says "add this repo to my portfolio", "add a project", or pastes a GitHub URL with the intent of publishing it on the site.
 ---
 
 # Add a project from a repo URL
@@ -48,6 +48,7 @@ The shape is `src/models/ProjectData.ts`:
   "link": "https://github.com/victorperezpiqueras/foo", // "" if nothing public
   "isNotRepo": true,                                     // only when link isn't a repo
   "demoFile": "clash_tactics",                           // basename in assets/projectsDemos
+  "hasDemo": true,                                       // only when there is a demo video
   "tags": ["python", "aws", "flutter"]
 }
 ```
@@ -65,6 +66,8 @@ Rules that keep it consistent with the existing ten entries:
   (`X-Wing VR`, `ProjectION` both use `""`), and then omit `isNotRepo`.
 - **demoFile** — `snake_case` of the title (`Clash Tactics` → `clash_tactics`,
   `Unfollower Finder` → `unfollower_finder`). This is a basename, no extension.
+- **hasDemo** — `true` only when `<demoFile>.mp4` exists (step 4); omit it
+  otherwise, and the card shows just the still.
 - **tags** — see step 3.
 
 **Append the new object to the END of the `projects` array.**
@@ -128,30 +131,36 @@ with the label written the way the vendor writes it (`Node.js`, `AWS`,
 The card needs, in `src/assets/projectsDemos/`:
 
 - `<demoFile>.png` — the still, always shown.
-- `<demoFile>.gif` — the animated capture, played on hover / on the Preview
-  button. **Optional**: `ProjectItem.tsx` falls back to the still on error
-  (`journal_paper_autochecker` has no GIF).
+- `<demoFile>.mp4` — the animated capture, played on hover / on the Preview
+  button. **Optional**: without it, leave `hasDemo` out of the entry
+  (`journal_paper_autochecker` has no video).
 
 Ask the user to **paste both files into the repository root** — that's the
 handoff point; you move them yourself:
 
-> Drop the screenshot and the demo GIF in the repo root
+> Drop the screenshot and the demo recording (video or GIF) in the repo root
 > (`/home/vikti/repos/victorperezpiqueras.github.io`). Any filename is fine —
-> I'll rename them to `<demoFile>.png` / `<demoFile>.gif` and move them into
-> `src/assets/projectsDemos/`. The GIF is optional.
+> I'll rename them to `<demoFile>.png` / `<demoFile>.mp4` and move them into
+> `src/assets/projectsDemos/`. The recording is optional.
 
 Then:
 
 ```bash
-ls -la *.png *.gif 2>/dev/null            # find what they dropped
+ls -la *.png *.gif *.mp4 *.mov *.webm 2>/dev/null   # find what they dropped
 mv <dropped>.png src/assets/projectsDemos/<demoFile>.png
-mv <dropped>.gif src/assets/projectsDemos/<demoFile>.gif
+ffmpeg -i <dropped-recording> -an \
+  -vf "fps=25,scale='trunc(min(1280,iw)/2)*2':-2:flags=lanczos,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 25 -movflags +faststart \
+  src/assets/projectsDemos/<demoFile>.mp4
 ```
 
-Check the sizes. The stills run 15 KB–225 KB; GIFs run 100 KB–18 MB and are
-already the heaviest thing on the site. If a GIF lands over ~8 MB, say so and
-offer to shrink it (fewer frames, smaller dimensions) — don't silently commit
-another 18 MB file.
+Always run the recording through `ffmpeg`, even when it is already an MP4: it
+removes the sound and picks a format every phone can play. Never commit a GIF.
+Once the video plays, delete the dropped recording from the repo root.
+
+Check the sizes. The stills run 15 KB–225 KB; videos run 80 KB–4 MB and are the
+heaviest thing on the site. If a video lands over ~4 MB, say so and offer to
+shrink it (shorter, smaller dimensions, higher `-crf`) — don't silently commit it.
 
 If the user hasn't pasted the media by the time everything else is done: finish
 the JSON, the icons and the label, then tell them exactly which two filenames

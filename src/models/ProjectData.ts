@@ -5,7 +5,9 @@ export type ProjectData = {
   link: string;
   /** True when `link` points somewhere other than a source repository. */
   isNotRepo?: boolean;
-  /** Basename in assets/projectsDemos — a `.png` still and a `.gif` capture. */
+  /** Basename in assets/projectsDemos — a `.png` still and a `.mp4` capture. */
   demoFile: string;
+  /** True when the project has a `.mp4` capture. */
+  hasDemo?: boolean;
   tags: string[];
 };
