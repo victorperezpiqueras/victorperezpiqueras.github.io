@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "../lib/cx";
 
 const GAP = 8;
@@ -26,7 +27,8 @@ type TooltipProps = {
  *
  * The bubble is `position: fixed` and clamped to the viewport, so it can neither
  * be clipped by an ancestor's `overflow` nor run off the edge of a phone screen
- * (the old one was a flat `w-96`).
+ * (the old one was a flat `w-96`). It renders in `document.body` because an
+ * ancestor with a `transform` would otherwise become its positioning origin.
  */
 export function Tooltip({
   content,
@@ -65,22 +67,25 @@ export function Tooltip({
 
   useLayoutEffect(() => {
     if (open) place();
-    else setPos(null);
   }, [open, place]);
 
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);
+    // Focusing an off-screen trigger scrolls it into view, so a tooltip opened
+    // by keyboard follows its trigger instead of closing.
+    const onScroll = () =>
+      triggerRef.current?.matches(":focus-visible") ? place() : close();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("scroll", close, true);
+    window.addEventListener("scroll", onScroll, true);
     window.addEventListener("resize", close);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", close);
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, place]);
 
   return (
     <>
@@ -103,22 +108,25 @@ export function Tooltip({
         {children}
       </button>
 
-      {open ? (
-        <div
-          ref={bubbleRef}
-          id={id}
-          role="tooltip"
-          style={{
-            top: pos?.top ?? 0,
-            left: pos?.left ?? 0,
-            // Avoid a one-frame flash at 0,0 before the first measurement.
-            visibility: pos ? "visible" : "hidden",
-          }}
-          className="pointer-events-none fixed z-50 w-max max-w-[min(20rem,calc(100vw-1rem))] animate-fade-in rounded-md border border-edge-strong bg-surface-2 px-3 py-2 text-xs font-medium leading-snug text-content-1 shadow-raised"
-        >
-          {content}
-        </div>
-      ) : null}
+      {open
+        ? createPortal(
+            <div
+              ref={bubbleRef}
+              id={id}
+              role="tooltip"
+              style={{
+                top: pos?.top ?? 0,
+                left: pos?.left ?? 0,
+                // Avoid a one-frame flash at 0,0 before the first measurement.
+                visibility: pos ? "visible" : "hidden",
+              }}
+              className="pointer-events-none fixed z-50 w-max max-w-[min(20rem,calc(100vw-1rem))] animate-fade-in rounded-md border border-edge-strong bg-surface-2 px-3 py-2 text-xs font-medium leading-snug text-content-1 shadow-raised"
+            >
+              {content}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
