@@ -103,6 +103,46 @@ test.describe("career progress bar", () => {
     await expect.poll(() => tooltipGap(page, role)).toBeCloseTo(8);
   });
 
+  test("every role can be read from its tooltip", async ({
+    page,
+    isMobile,
+  }) => {
+    const roles = page.getByRole("button", { name: / · .* · / });
+    await expect(roles).toHaveCount(5);
+    const descriptions = await roles.evaluateAll((buttons) =>
+      buttons.map((button) => button.getAttribute("aria-label")!),
+    );
+    for (const position of aboutMe.experience.flatMap((group) =>
+      group.experiences.map((role) => role.position),
+    )) {
+      expect(descriptions.join()).toContain(position);
+    }
+
+    for (const [index, description] of descriptions.entries()) {
+      await inspect(roles.nth(index), isMobile);
+      await expect(page.getByRole("tooltip")).toHaveText(description);
+      await expect(page.getByRole("tooltip")).toBeInViewport({ ratio: 1 });
+    }
+
+    await page.mouse.move(0, 0);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await roles.first().focus();
+    for (const [index, description] of descriptions.entries()) {
+      if (index > 0) await page.keyboard.press("Tab");
+      await expect(roles.nth(index)).toBeFocused();
+      await expect(page.getByRole("tooltip")).toHaveText(description);
+    }
+  });
+
+  test("the details are only in the tooltips", async ({ page }) => {
+    const roles = page.getByRole("button", { name: / · .* · / });
+    await expect(roles).toHaveCount(5);
+
+    // Too narrow for a label in the bar, so any other copy would be a list.
+    await expect(page.getByText("Intern", { exact: true })).toHaveCount(0);
+  });
+
   test("a year flag shows its number of years", async ({ page, isMobile }) => {
     const flag = page.getByRole("button", { name: "3 years" });
     await inspect(flag, isMobile);
