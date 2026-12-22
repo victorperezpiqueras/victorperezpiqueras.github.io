@@ -1,40 +1,70 @@
-import { Button } from "flowbite-react";
+import { FiExternalLink } from "react-icons/fi";
 import { MdFileDownload } from "react-icons/md";
-import useAnalyticsEventTracker from "../../shared/GoogleTagManager";
-import { isMobileScreen } from "../../shared/isMobile";
+import { useIsSmallScreen } from "../../shared/hooks/useMediaQuery";
+import { trackEvent } from "../../shared/lib/analytics";
+import { cvUrl } from "../../shared/lib/assets";
+import { buttonClasses } from "../../shared/ui/buttonStyles";
+import { Card, CardBody, CardHeader } from "../../shared/ui/Card";
 
-type ResumeProps = {
-  cv: string;
-};
+function Resume({ cv }: { cv: string }) {
+  const href = cvUrl(cv);
+  // Mobile browsers largely refuse to render an inline PDF, so small screens get
+  // the two explicit actions rather than the blank frame the old code produced.
+  const isSmall = useIsSmallScreen();
 
-function Resume(props: ResumeProps) {
-  let cv = new URL(`../../assets/${props.cv}`, import.meta.url).href;
   return (
-    <div className="flex flex-col justify-start items-center space-y-4 text-black h-screen">
-      <a
-        href={cv}
-        download
-        onClick={() =>
-          useAnalyticsEventTracker({
-            category: "button",
-            action: "download cv",
-            label: "resume",
-          })
-        }
-      >
-        <Button>
-          <MdFileDownload className="mr-2 h-5 w-5" />
-          Download
-        </Button>
-      </a>
-      {isMobileScreen() ? (
-        <></>
-      ) : (
-        <iframe
-          title="file"
-          style={{ width: "60%", height: "100%" }}
-          src={cv}
-        />
+    <div className="flex flex-col items-stretch gap-5">
+      <Card>
+        <CardHeader title="Curriculum vitae" icon="📄" />
+        <CardBody>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={href}
+              download
+              onClick={() =>
+                trackEvent({
+                  category: "button",
+                  action: "download cv",
+                  label: "resume",
+                })
+              }
+              className={buttonClasses("primary")}
+            >
+              <MdFileDownload aria-hidden="true" size={18} />
+              Download PDF
+            </a>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent({
+                  category: "button",
+                  action: "open cv in new tab",
+                  label: "resume",
+                })
+              }
+              className={buttonClasses("secondary")}
+            >
+              <FiExternalLink aria-hidden="true" size={16} />
+              Open in new tab
+            </a>
+          </div>
+        </CardBody>
+      </Card>
+
+      {isSmall ? null : (
+        <div className="flex justify-center">
+          {/*
+            Sized from the height so the frame keeps A4 proportions instead of
+            becoming a very wide box with a small page inside it.
+          */}
+          <iframe
+            title="Curriculum vitae preview"
+            src={href}
+            className="block h-[80vh] w-full max-w-[calc(80vh/1.414)] rounded-lg border border-edge-subtle bg-surface-1"
+          />
+        </div>
       )}
     </div>
   );

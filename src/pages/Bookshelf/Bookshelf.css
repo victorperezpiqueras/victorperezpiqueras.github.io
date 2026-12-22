@@ -1,16 +1,130 @@
-.box {
-  width: 800px;
-  height: 600px;
-  transform-style: preserve-3d;
-  border-radius: 32px;
-  transform: translate3d(0px, -16px, 0px) rotateX(81deg) rotateZ(12deg)
-    translateZ(400px) translateX(100px) translateY(250px);
-  box-shadow: 0px 80px 153px 41px rgba(255, 252, 255, 0.7);
-  transition: 0.4s ease-in-out transform, 0.4s ease-in-out box-shadow;
+/*
+ * A shelf is a fixed-size 3D scene scaled uniformly to fit its column.
+ *
+ *  .shelf              layout box; its height is the *scaled* scene height, so
+ *                      the next shelf sits directly below. (A `transform` doesn't
+ *                      affect layout, which is why the old code clawed the space
+ *                      back with `margin-top: -500px`.)
+ *  .shelf__scene       the scene at its natural size, scaled by --scale.
+ *  .shelf__stage       plain box whose bottom edge is the baseline.
+ *  .shelf__row         the books: flex, bottom-aligned.
+ *  .shelf__plank       the board's top surface, hinged on that baseline.
+ *  .shelf__plank-front its front edge, folded back down to vertical.
+ *
+ * Each book and the board carry the camera themselves (see Book.css) — the row
+ * is deliberately *not* a shared 3D context, both because Chromium loses pointer
+ * events inside one and because per-element transforms guarantee every book is
+ * seen from exactly the same angle.
+ *
+ * No `perspective` anywhere: the projection is orthographic on purpose, so two
+ * books with the same dimensions look identical wherever they sit on the row. The
+ * camera has no z-rotation either, so the board's back edge stays horizontal and
+ * the shelf reads as level.
+ */
+
+.shelf {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.box-hover {
-  /* keep as it is but scale */
-  transform: translate3d(0px, -16px, 0px) rotateX(81deg) rotateZ(12deg)
-    translateZ(400px) translateX(100px) translateY(250px) scale(1.1);
+/* Hovering a label picks out its shelf: both grow. */
+.shelf-label {
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.shelf-label:hover {
+  transform: scale(1.1);
+}
+
+.shelf-label:hover + .shelf {
+  transform: scale(1.02);
+}
+
+.shelf__scene {
+  position: absolute;
+  /* Centred by an offset computed in JS: a percentage translate would be a
+     percentage of the *unscaled* width and over-shift once --scale < 1. */
+  left: var(--scene-left, 0px);
+  top: 0;
+  width: var(--scene-w);
+  height: var(--scene-h);
+  transform-origin: top left;
+  transform: scale(var(--scale, 1));
+}
+
+.shelf__stage {
+  position: absolute;
+  bottom: var(--baseline);
+  left: calc(var(--scene-pad) + var(--lean-overhang));
+  width: var(--content-w);
+  height: var(--row-h);
+}
+
+.shelf__row {
+  display: flex;
+  /* This one line replaces the per-book `bottom` offsets the old code computed
+     in a useEffect via document.getElementById. */
+  align-items: flex-end;
+  height: 100%;
+  gap: var(--book-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf__plank {
+  position: absolute;
+  /* Hinged on the row's baseline: the surface the books stand on *is* their
+     baseline, so no offset needs tuning. */
+  top: 100%;
+  left: calc(var(--plank-overhang) * -1);
+  right: calc(var(--plank-overhang) * -1);
+  height: var(--plank-depth);
+  transform-origin: center top;
+  /* Same camera as the books, then laid flat. The hinge sits on the rotation
+     axis of both camera rotations, so the board's back edge stays exactly on the
+     baseline and stays horizontal. */
+  transform: rotateX(var(--cam-x)) rotateY(var(--cam-y)) rotateX(90deg);
+  transform-style: preserve-3d;
+  background: linear-gradient(
+    180deg,
+    rgb(226 232 240 / 0.55) 0%,
+    rgb(148 163 184 / 0.16) 55%,
+    rgb(148 163 184 / 0) 100%
+  );
+}
+
+.shelf__plank-front {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--plank-thickness);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(
+    180deg,
+    rgb(248 250 252 / 0.95) 0%,
+    rgb(203 213 225 / 0.9) 60%,
+    rgb(100 116 139 / 0.85) 100%
+  );
+  box-shadow: 0 6px 26px 4px var(--shelf-glow, rgb(255 255 255 / 0.4));
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.shelf:hover .shelf__plank-front,
+.shelf:focus-within .shelf__plank-front {
+  box-shadow: 0 8px 40px 10px var(--shelf-glow, rgb(255 255 255 / 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf,
+  .shelf-label,
+  .shelf__plank-front {
+    transition: none;
+  }
 }

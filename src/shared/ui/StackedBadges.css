@@ -1,0 +1,63 @@
+/*
+ * Credential badge stacks.
+ *
+ * Below `md` the badges simply sit side by side: overlapping them on a touch
+ * screen made the hidden ones unreachable, which is why the old version needed a
+ * tap-to-fan-out-then-tap-again handler. From `md` up (where hover exists) they
+ * overlap and fan out on hover or keyboard focus — pure CSS, no runtime class
+ * names, no Tailwind safelist.
+ */
+
+.badge-stack {
+  --badge-size: 2.75rem;
+  --badge-overlap: 0rem;
+  --badge-gap: 0.375rem;
+  --badge-lift: 0px;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+.badge-stack__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--badge-size);
+  /* Later badges sit on top of earlier ones, as before. */
+  z-index: calc(var(--i) + 1);
+  transform: translateY(calc(var(--i) * var(--badge-lift)));
+  transition:
+    margin-left var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    filter var(--duration-fast) linear;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
+}
+
+.badge-stack__item + .badge-stack__item {
+  margin-left: calc(var(--badge-gap) - var(--badge-overlap));
+}
+
+.badge-stack__item:hover,
+.badge-stack__item:focus-within {
+  z-index: 20;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.55));
+}
+
+.badge-stack__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .badge-stack {
+    --badge-size: 3.5rem;
+    --badge-overlap: 2rem;
+    --badge-lift: -3px;
+  }
+
+  .badge-stack:hover,
+  .badge-stack:focus-within {
+    --badge-overlap: 0rem;
+    --badge-lift: 0px;
+  }
+}

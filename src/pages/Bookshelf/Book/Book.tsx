@@ -1,91 +1,64 @@
-import { BookData } from "../../../models/BookData";
-import useAnalyticsEventTracker from "../../../shared/GoogleTagManager";
+import type { CSSProperties } from "react";
+import { DEFAULT_BOOK_DEPTH, type BookData } from "../../../models/BookData";
+import { trackLink } from "../../../shared/lib/analytics";
+import { bookCoverUrl } from "../../../shared/lib/assets";
 import "./Book.css";
 
-type BookDataProps = {
-  bookData: BookData;
-  index: string;
-  threeD?: boolean;
-};
+/**
+ * The whole book is one link now. Previously only the (mostly hidden) cover face
+ * was an anchor, so clicking a spine — the part you actually see — did nothing.
+ */
+function Book({ book }: { book: BookData }) {
+  const { spine } = book;
 
-function Book(props: BookDataProps) {
   return (
-    <div
-      className="book z-40"
-      id={`book-${props.index}`}
-      onClick={() => {
-        if (props.bookData.link) {
-          useAnalyticsEventTracker({
-            category: "link",
-            action: `open ${props.bookData.link}`,
-            label: "bookshelf",
-          });
-        }
-      }}
+    <li
+      className="book"
+      style={
+        {
+          "--book-h": book.height,
+          "--spine-w": spine.width,
+          "--book-depth": book.depth ?? DEFAULT_BOOK_DEPTH,
+        } as CSSProperties
+      }
     >
-      <div
-        className="side spine"
-        style={{
-          height: props.bookData.height,
-          width: props.bookData.spine.width,
-          backgroundColor: props.bookData.spine.color,
-        }}
+      <a
+        className="book__link"
+        href={book.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={book.title}
+        title={book.title}
+        onClick={() => trackLink(book.link, "bookshelf")}
       >
         <span
-          className="spine-title"
-          style={{
-            fontSize: props.bookData.spine.fontSize,
-            fontFamily: props.bookData.spine.fontFamily,
-            color: props.bookData.spine.textColor,
-            fontWeight: props.bookData.spine.fontWeight,
-            textShadow: props.bookData.spine.textShadow,
-            margin: props.bookData.spine.marginTitle,
-            marginTop: props.bookData.spine.marginTop,
-          }}
+          className="book__face book__spine"
+          style={{ background: spine.color }}
         >
-          {props.bookData.spine.text}
+          <span
+            className="book__spine-title"
+            style={{
+              fontSize: spine.fontSize,
+              fontFamily: spine.fontFamily,
+              color: spine.textColor,
+              fontWeight: spine.fontWeight,
+              textShadow: spine.textShadow,
+              margin: spine.marginTitle,
+              marginTop: spine.marginTop,
+            }}
+          >
+            {spine.text}
+          </span>
         </span>
-      </div>
-      <div
-        className="side top"
-        style={{
-          height: "190px", // height of the books face without img//props.bookData.width,
-          width: props.bookData.spine.width,
-        }}
-      ></div>
-      <a
-        className="side cover link"
-        href={props.bookData.link}
-        target="_blank"
-        style={{
-          backgroundImage: `url(${
-            new URL(
-              `../../../assets/bookCovers/${props.bookData.cover}`,
-              import.meta.url
-            ).href
-          })`,
-          height: props.bookData.height,
-          width: props.bookData.width,
-          left: props.bookData.spine.width,
-        }}
-      >
-        <div
-          className="side cover"
-          style={{
-            height: props.bookData.height,
-            width: props.bookData.width,
-            left: props.bookData.spine.width,
-          }}
-        ></div>
+
+        <span
+          className="book__face book__cover"
+          style={{ backgroundImage: `url(${bookCoverUrl(book.cover)})` }}
+        />
+        <span className="book__face book__top" />
+        <span className="book__face book__bot" />
       </a>
-      <div
-        className="side bot"
-        style={{
-          top: props.bookData.height,
-          width: props.bookData.spine.width,
-        }}
-      ></div>
-    </div>
+    </li>
   );
 }
 

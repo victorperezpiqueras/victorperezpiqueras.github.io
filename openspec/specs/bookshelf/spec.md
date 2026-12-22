@@ -5,12 +5,12 @@ Defines the Bookshelf section: the 3D shelves that present the owner's professio
 
 ## Requirements
 
-### Requirement: Desktop-only section
-The Bookshelf SHALL be available on viewports of 768px or wider and left out of the tabs on narrower ones.
+### Requirement: Available on every screen size
+The Bookshelf SHALL be available at every viewport width, with the shelves scaled to fit and the relative size of the books preserved.
 
 #### Scenario: Mobile
-- **WHEN** the site is opened on a viewport narrower than 768px
-- **THEN** there is no Bookshelf tab
+- **WHEN** the Bookshelf is opened on a viewport narrower than 768px
+- **THEN** every shelf fits the width without sideways scrolling
 
 ### Requirement: Shelves by topic
 The section SHALL group the books in labelled shelves, in this order: Agility & DevOps, Software, In Progress.
@@ -31,5 +31,5 @@ Each book SHALL be drawn as a 3D volume that shows its title on the spine and re
 - **THEN** the book turns to show its cover
 
 #### Scenario: Open a book
-- **WHEN** the visitor clicks the cover of a book
+- **WHEN** the visitor clicks or taps any part of a book
 - **THEN** the page of that book opens in a new tab

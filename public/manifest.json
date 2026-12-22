@@ -1,9 +1,27 @@
 {
-  "short_name": "Portfolio",
-  "name": "Víctor Pérez Piqueras Portfolio",
-  "icons": [],
-  "start_url": ".",
+  "short_name": "V. Pérez Piqueras",
+  "name": "Víctor Pérez Piqueras — Portfolio",
+  "description": "Projects, research publications, achievements and CV of Víctor Pérez Piqueras.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#111312",
+  "background_color": "#111312"
 }

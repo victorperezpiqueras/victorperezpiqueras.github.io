@@ -1,78 +1,122 @@
+/*
+ * One 3D book.
+ *
+ * All geometry is driven by three custom properties set from `data.json`:
+ *   --book-h      the book's real height
+ *   --spine-w     its real thickness
+ *   --book-depth  its real front-to-back depth (= cover width)
+ *
+ * Because every face is derived from those with `calc()`, changing a book's
+ * dimensions in the data needs no CSS edits, and the ratios always match the
+ * physical book. The old version hard-coded `width: 45px` on the container and
+ * `translateZ(95px)` (half of a hard-coded 190px depth) on the end faces, then
+ * corrected the mismatch afterwards from JavaScript.
+ *
+ * Camera and lean are applied here, per book, so every book is its own 3D
+ * rendering context. Two reasons:
+ *   - identical transforms + no `perspective` means every book on the row is seen
+ *     from exactly the same angle, at the same size;
+ *   - a shared 3D context on the row swallows pointer events in Chromium, which
+ *     would make the books un-hoverable.
+ *
+ * `transform-origin: bottom center` is what keeps their feet on the board: the
+ * base sits on the rotation axis of all three rotations, so it stays put.
+ */
+
 .book {
-  width: 45px;
-  height: 280px;
+  --half-depth: calc(var(--book-depth) / 2);
+
   position: relative;
-  margin-left: 1px;
+  flex: 0 0 auto;
+  width: var(--spine-w);
+  height: var(--book-h);
   transform-style: preserve-3d;
-  /* transform: translateZ(0) rotateY(-30deg); */ /* if 3D rotateX(-5deg);*/
-  transform: rotateX(-10deg) rotateZ(-15deg) rotateY(-20deg);
-  transition: transform 1s;
-  /* margin-right: 5px; */
+  transform-origin: bottom center;
+  transform: rotateX(var(--cam-x)) rotateZ(var(--book-lean))
+    rotateY(var(--cam-y));
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
-.side {
+.book__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  text-decoration: none;
+}
+
+.book__face {
   position: absolute;
-  border: 2px solid black;
-  border-radius: 3px;
-  font-weight: bold;
-  color: black;
-  text-align: center;
+  border: 1px solid rgb(0 0 0 / 0.75);
+  border-radius: 2px;
   transform-origin: center left;
+  backface-visibility: hidden;
 }
 
-.spine {
-  position: relative;
-  background-image: var(--tartan);
-  transform: rotateY(0deg) translateZ(0px);
+/* Spine — the face you normally see. */
+.book__spine {
+  inset: 0;
+  width: var(--spine-w);
+  height: var(--book-h);
+  overflow: hidden;
 }
 
-.spine-title {
+.book__spine-title {
   position: absolute;
-  top: 0px;
-  left: 0px;
-  color: black;
+  top: 0;
+  left: 0;
+  font-weight: bold;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   text-size-adjust: none;
+  white-space: nowrap;
 }
 
-.spine-author {
-  position: absolute;
-  color: goldenrod;
-  bottom: 0px;
-  left: 20%; /* no idea why 20% centers it */
+/* Front cover, hinged on the spine's right edge and swung into the screen. */
+.book__cover {
+  top: 0;
+  left: var(--spine-w);
+  width: var(--book-depth);
+  height: var(--book-h);
+  background-color: #d4d4d4;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: rotateY(90deg);
 }
 
-.top {
-  top: -0.5px; /* hmm, why -2 and not 0? */
-  background-image: linear-gradient(90deg, white 90%, gray 10%);
-  background-size: 5px 5px;
-  transform: rotateX(90deg) translateZ(95px) translateY(-95px);
+/* Page block, top and bottom. */
+.book__top,
+.book__bot {
+  width: var(--spine-w);
+  height: var(--book-depth);
+  background-image: linear-gradient(90deg, #f8fafc 88%, #94a3b8 100%);
+  transform: rotateX(90deg) translateZ(var(--half-depth))
+    translateY(calc(var(--half-depth) * -1));
 }
 
-.bot {
-  height: 190px;
-  background-image: linear-gradient(90deg, white 90%, gray 10%);
-  background-size: 5px 5px;
-  transform: rotateX(90deg) translateZ(95px) translateY(-95px);
+.book__top {
+  top: 0;
 }
 
-.cover {
-  width: 190px;
-  height: 280px;
-  top: 0px;
-  background-image: url("https://picsum.photos/190/280");
-  background-size: contain;
-  background-repeat: round;
-  left: 50px;
-  transform: rotateY(90deg) translateZ(0);
-  transition: transform 1s;
+.book__bot {
+  top: var(--book-h);
 }
 
-.book:hover {
+/*
+ * Swing the book open so its cover faces the reader. `rotateY(-90deg)` puts the
+ * cover plane flat to the camera; shifting left by half the depth keeps the
+ * opened cover roughly where the closed book was.
+ */
+.book:hover,
+.book:focus-within {
   z-index: 100;
-  /* OLD transform: translateY(30px) translateX(-60px) rotateX(20deg) rotateY(-70deg)
-    rotateZ(-0deg); */
-  transform: translateY(30px) translateX(-130px) rotateX(0deg) rotateY(-90deg)
-    rotateZ(-10deg);
+  transform: translate3d(calc(var(--half-depth) * -1), -10px, 0) rotateX(0deg)
+    rotateZ(-4deg) rotateY(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
 }
