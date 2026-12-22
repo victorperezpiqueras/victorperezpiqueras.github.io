@@ -21,8 +21,8 @@ export const bookCoverUrl = (file: string) =>
 export const projectStillUrl = (demoFile: string) =>
   new URL(`../../assets/projectsDemos/${demoFile}.png`, import.meta.url).href;
 
-export const projectAnimationUrl = (demoFile: string) =>
-  new URL(`../../assets/projectsDemos/${demoFile}.gif`, import.meta.url).href;
+export const projectVideoUrl = (demoFile: string) =>
+  new URL(`../../assets/projectsDemos/${demoFile}.mp4`, import.meta.url).href;
 
 export const cvUrl = (file: string) =>
   new URL(`../../assets/${file}`, import.meta.url).href;

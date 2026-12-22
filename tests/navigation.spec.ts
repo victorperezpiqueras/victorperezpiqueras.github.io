@@ -1,13 +1,5 @@
-import { data, expect, openSection, test } from "./fixtures";
-
-const SECTION_IDS = [
-  "about",
-  "projects",
-  "achievements",
-  "resume",
-  "research",
-  "bookshelf",
-];
+import type { Locator } from "@playwright/test";
+import { data, expect, openSection, SECTION_IDS, test } from "./fixtures";
 
 test("opens on About me and lists the sections in order", async ({ page }) => {
   await page.goto("/");
@@ -61,10 +53,43 @@ for (const id of SECTION_IDS) {
   });
 }
 
-test("an unknown section address opens About me", async ({ page }) => {
-  await page.goto("/#unknown");
+for (const id of ["unknown", "resume"]) {
+  test(`the address #${id} opens About me`, async ({ page }) => {
+    await page.goto(`/#${id}`);
 
-  await expect(page.locator("#panel-about")).toBeVisible();
+    await expect(page.locator("#panel-about")).toBeVisible();
+  });
+}
+
+test("the header is compact outside About me", async ({ page, viewport }) => {
+  const profiles = page.getByRole("navigation", { name: "Profiles" });
+  const badges = page.getByRole("list", {
+    name: data.header.badgeStacks[0].label,
+  });
+  await openSection(page, "about");
+  await expect(profiles).toBeVisible();
+  await expect(badges).toBeVisible();
+
+  for (const id of SECTION_IDS.filter((section) => section !== "about")) {
+    await openSection(page, id);
+
+    await expect(profiles).toHaveCount(0);
+    await expect(badges).toHaveCount(0);
+    const content = (await page.locator(`#panel-${id}`).boundingBox())!;
+    expect(content.y).toBeLessThan(viewport!.height / 3);
+  }
+});
+
+test("the contact button writes to the email in every section", async ({
+  page,
+}) => {
+  for (const id of SECTION_IDS) {
+    await openSection(page, id);
+
+    await expect(
+      page.getByRole("link", { name: "Contact", exact: true }),
+    ).toHaveAttribute("href", `mailto:${data.aboutMe.contactInfo.email}`);
+  }
 });
 
 test("arrow, Home and End keys change section", async ({ page }) => {
@@ -123,4 +148,103 @@ test("scroll to top appears after scrolling and returns to the top", async ({
 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(button).toHaveCount(0);
+});
+
+for (const { width, textSize } of [
+  { width: 320, textSize: "100%" },
+  { width: 375, textSize: "100%" },
+  { width: 320, textSize: "200%" },
+  { width: 375, textSize: "200%" },
+]) {
+  test.describe(`bottom bar at ${width}px with ${textSize} text`, () => {
+    test.skip(({ isMobile }) => !isMobile, "phones only");
+    test.use({ viewport: { width, height: 812 } });
+
+    test.beforeEach(async ({ page }) => {
+      await openSection(page, "about");
+      await page.addStyleTag({ content: `html { font-size: ${textSize} }` });
+    });
+
+    test("shows every tab in every section", async ({ page }) => {
+      for (const id of SECTION_IDS) {
+        await page.locator(`#tab-${id}`).tap();
+        await expect(page.locator(`#panel-${id}`)).toBeVisible();
+
+        const bar = (await page.getByRole("tablist").boundingBox())!;
+        expect(bar.y).toBeGreaterThan(812 / 2);
+        expect(bar.y + bar.height).toBeLessThanOrEqual(812);
+
+        for (const tab of await page.getByRole("tab").all()) {
+          const box = (await tab.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(width);
+          // A label wider than its tab would run into the next one.
+          const overflow = await tab.evaluate(
+            (node) => node.scrollWidth - node.clientWidth,
+          );
+          expect(overflow).toBeLessThanOrEqual(0);
+        }
+      }
+    });
+
+    test("covers neither the content nor the buttons", async ({
+      page,
+      context,
+    }) => {
+      await context.grantPermissions(["clipboard-write"]);
+      const top = async () =>
+        (await page.getByRole("tablist").boundingBox())!.y;
+      const bottomOf = async (target: Locator) => {
+        const box = (await target.boundingBox())!;
+        return box.y + box.height;
+      };
+
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "instant",
+        }),
+      );
+      const scrollToTop = page.getByRole("button", {
+        name: "Scroll back to top",
+      });
+      await expect(scrollToTop).toBeVisible();
+      expect(await bottomOf(page.locator("#panel-about"))).toBeLessThanOrEqual(
+        await top(),
+      );
+      expect(await bottomOf(scrollToTop)).toBeLessThanOrEqual(await top());
+
+      await page.getByRole("button", { name: "Copy email address" }).tap();
+      const toast = page.getByText("Email copied to clipboard");
+      await expect(toast).toBeVisible();
+      expect(await bottomOf(toast)).toBeLessThanOrEqual(await top());
+    });
+  });
+}
+
+test.describe("header at 320px", () => {
+  test.use({ viewport: { width: 320, height: 812 } });
+
+  test("keeps the CV and contact buttons in one row", async ({ page }) => {
+    for (const id of ["about", "projects"]) {
+      await openSection(page, id);
+
+      const cv = page.getByRole("link", { name: "View CV" });
+      const contact = page.getByRole("link", { name: "Contact", exact: true });
+      expect((await contact.boundingBox())!.y).toBe(
+        (await cv.boundingBox())!.y,
+      );
+    }
+  });
+});
+
+test("the tabs stay at the top on wide screens", async ({ page, isMobile }) => {
+  test.skip(isMobile, "wide screens only");
+  await openSection(page, "about");
+
+  await page.evaluate(() => window.scrollTo(0, 1000));
+
+  await expect
+    .poll(async () => (await page.getByRole("tablist").boundingBox())!.y)
+    .toBeLessThan(20);
 });

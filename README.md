@@ -35,8 +35,8 @@ only render it. The shapes are typed in [`src/models`](src/models), so a mismatc
 fails `npm run typecheck` rather than breaking silently.
 
 - **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
-  a `<name>.png` still and (optionally) a `<name>.gif` capture. Tags must match a
-  key in `TECH_LABELS` (`src/shared/ui/TechBadge.tsx`) and a matching PNG in
+  a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
+  capture. Tags must match a key in `TECH_LABELS` (`src/shared/ui/TechBadge.tsx`) and a matching PNG in
   `src/assets/techIcons/`.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.

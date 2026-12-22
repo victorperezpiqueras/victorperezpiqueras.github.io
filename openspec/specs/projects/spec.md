@@ -24,7 +24,7 @@ A project marked as featured in the content file SHALL be listed before the proj
 - **THEN** its card is displayed after the featured ones, without the label or the highlighted edge
 
 ### Requirement: Animated demo preview
-A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens.
+A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens. The demo SHALL be a muted video that loops and plays inside the card, and SHALL NOT be downloaded before it is requested.
 
 #### Scenario: Preview on desktop
 - **WHEN** the visitor hovers a card
@@ -37,8 +37,12 @@ A card SHALL show a still image by default and its animated demo on request: whi
 - **AND** the still image returns when the visitor taps Stop
 
 #### Scenario: Project without an animated demo
-- **WHEN** the demo of a project without one is requested
-- **THEN** its still image remains displayed
+- **WHEN** a project is not marked in the content file as having a demo
+- **THEN** its card shows no Preview button, and hovering it keeps the still image and requests nothing
+
+#### Scenario: Demo that fails to load
+- **WHEN** the visitor requests a demo and its video cannot be loaded
+- **THEN** the still image remains displayed
 
 #### Scenario: Image loading
 - **WHEN** the demo image of a card has not loaded yet
