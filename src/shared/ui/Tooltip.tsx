@@ -92,7 +92,11 @@ export function Tooltip({
         className={cx("cursor-pointer", triggerClassName)}
         onPointerEnter={(e) => e.pointerType !== "touch" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType !== "touch" && setOpen(false)}
-        onFocus={() => setOpen(true)}
+        // Keyboard focus only: a tap also focuses the button, and opening here
+        // would make the click that follows close the bubble again.
+        onFocus={(e) =>
+          e.currentTarget.matches(":focus-visible") && setOpen(true)
+        }
         onBlur={() => setOpen(false)}
         onClick={() => setOpen((v) => !v)}
       >
