@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import {
   data,
   expect,
@@ -11,6 +11,18 @@ const card = (page: Page, title: string) =>
   page
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+
+/** Size at which a screenshot is drawn, whole, inside its image box. */
+const drawnSize = (image: Locator) =>
+  image.evaluate((node) => {
+    const { clientWidth, clientHeight, naturalWidth, naturalHeight } =
+      node as HTMLImageElement;
+    const scale = Math.min(
+      clientWidth / naturalWidth,
+      clientHeight / naturalHeight,
+    );
+    return { width: naturalWidth * scale, height: naturalHeight * scale };
+  });
 
 const recordVideoRequests = (page: Page) => {
   const urls: string[] = [];
@@ -167,4 +179,73 @@ test("a project without a link is not a link", async ({ page }) => {
 
   await expect(card(page, title)).toBeVisible();
   await expect(card(page, title).getByRole("link")).toHaveCount(0);
+});
+
+for (const { width, minWidth, minHeight } of [
+  { width: 375, minWidth: 230, minHeight: 145 },
+  { width: 768, minWidth: 624, minHeight: 280 },
+  { width: 1280, minWidth: 384, minHeight: 172 },
+]) {
+  test.describe(`previews at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+
+    test("are large and show the whole screenshot", async ({ page }) => {
+      const images = page.getByRole("img", { name: / screenshot$/ });
+      await expectImagesToLoad(images);
+
+      for (const image of await images.all()) {
+        await expect(image).toHaveCSS("object-fit", "contain");
+        const drawn = await drawnSize(image);
+        expect(drawn.width).toBeGreaterThanOrEqual(minWidth);
+        expect(drawn.height).toBeGreaterThanOrEqual(minHeight);
+      }
+    });
+  });
+}
+
+for (const { width, zoom } of [
+  { width: 768, zoom: 1 },
+  { width: 1280, zoom: 1.35 },
+]) {
+  test.describe(`hovering a card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test(`scales its preview by ${zoom} without scrolling sideways`, async ({
+      page,
+    }) => {
+      const project = card(page, "PictoTrainer");
+      const image = project.getByRole("img", { name: / screenshot$/ });
+      await expectImagesToLoad(image);
+
+      await project.getByRole("heading").hover();
+
+      await expect(project.getByLabel("PictoTrainer demo")).toBeVisible();
+      await expect(image).toHaveCSS("scale", zoom === 1 ? "none" : `${zoom}`);
+      const contentWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(contentWidth).toBeLessThanOrEqual(width);
+    });
+  });
+}
+
+test("a project opens from its enlarged preview", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Phones have no hover");
+  const { title, link } = data.projects.find(
+    (project) => project.hasDemo && project.link,
+  )!;
+  const project = card(page, title);
+  const image = project.getByRole("img", { name: / screenshot$/ });
+  await image.hover({ force: true });
+  await expect(image).toHaveCSS("scale", "1.35");
+
+  const popup = page.waitForEvent("popup");
+  const box = (await image.boundingBox())!;
+  await page.mouse.click(box.x + box.width - 20, box.y + box.height / 2);
+
+  await expect(await popup).toHaveURL(new URL(link!).href);
 });

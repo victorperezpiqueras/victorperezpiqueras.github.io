@@ -23,6 +23,22 @@ A project marked as featured in the content file SHALL be listed before the proj
 - **WHEN** a project is not marked as featured
 - **THEN** its card is displayed after the featured ones, without the label or the highlighted edge
 
+### Requirement: Preview size
+A card SHALL show its whole demo image without cropping, above the text on phones and tablets and beside it on wider screens, and SHALL NOT make the page scroll sideways.
+
+#### Scenario: Preview at rest
+- **WHEN** a card is displayed
+- **THEN** its image is at least 624px wide on a 768px screen and at least 384px wide on a 1280px screen
+
+#### Scenario: Enlarge the preview on desktop
+- **WHEN** the visitor hovers a card with a mouse on a screen at least 1280px wide
+- **THEN** its preview grows 1.35 times over the content around it, and returns to its size when the pointer leaves
+- **AND** clicking the enlarged preview over the card still opens the project link
+
+#### Scenario: Hover on narrower screens
+- **WHEN** the visitor hovers a card on a screen narrower than 1280px
+- **THEN** its preview keeps its size
+
 ### Requirement: Animated demo preview
 A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens. The demo SHALL be a muted video that loops and plays inside the card, and SHALL NOT be downloaded before it is requested.
 

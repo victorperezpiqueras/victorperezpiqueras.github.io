@@ -15,6 +15,14 @@ import { MediaSkeleton } from "../../shared/ui/Spinner";
 import { TechBadgeList } from "../../shared/ui/TechBadge";
 
 /**
+ * Enlarges the preview over the card's text on hover. It grows to the right, so
+ * it stays within the page, and only where there is room for it. Clicks go
+ * through to the card's link.
+ */
+const PREVIEW_ZOOM =
+  "pointer-events-none origin-left xl:group-hover:z-10 xl:group-hover:scale-135";
+
+/**
  * Project card.
  *
  * Two things changed structurally:
@@ -47,19 +55,23 @@ function ProjectItem({ project }: { project: ProjectData }) {
       // `group` drives the media zoom below; the card's own lift + zoom comes
       // from Card's `interactive` variant.
       className={cx(
-        "group isolate overflow-hidden",
+        // On wide screens the hovered preview grows past the card, over its
+        // neighbours.
+        "group isolate overflow-hidden xl:overflow-visible xl:hover:z-10",
         project.featured && "ring-1 ring-accent-500/40",
       )}
       onPointerEnter={onHover(true)}
       onPointerLeave={onHover(false)}
     >
-      <div className="flex flex-col md:flex-row">
+      <div className="flex flex-col lg:flex-row">
         {/*
           The captures range from tall phone screenshots to wide architecture
           diagrams, so they are contained on a neutral panel rather than cropped
           to fill: `object-cover` in a column this narrow cut the diagrams in half.
+          From `md` up the panel follows the height of its capture; the minimum
+          height keeps its place while it loads.
         */}
-        <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-surface-2 p-2 md:aspect-auto md:w-64 md:self-stretch lg:w-80">
+        <div className="relative aspect-video w-full shrink-0 bg-surface-2 p-2 md:aspect-auto md:min-h-80 lg:min-h-0 lg:w-[26rem] lg:self-stretch xl:rounded-l-lg">
           {stillLoading ? <MediaSkeleton className="absolute inset-0" /> : null}
 
           <img
@@ -71,10 +83,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
             onError={() => setStillLoading(false)}
             className={cx(
               "h-full w-full rounded-sm object-contain transition-[opacity,scale] duration-slow ease-out",
-              // Zoom inside the frame: the old version scaled the image out over
-              // its neighbours (`translateX(-60px) scale(1.35)` with z-index
-              // 1000), which pushed content off-screen on narrow viewports.
-              "group-focus-within:scale-110 group-hover:scale-110",
+              PREVIEW_ZOOM,
               stillLoading ? "opacity-0" : "opacity-100",
             )}
           />
@@ -89,7 +98,10 @@ function ProjectItem({ project }: { project: ProjectData }) {
               playsInline
               // A video that fails to load leaves the still in view.
               onError={() => setPlaying(false)}
-              className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] scale-110 animate-fade-in rounded-sm object-contain transition-transform duration-slow ease-out"
+              className={cx(
+                "absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] animate-fade-in rounded-sm object-contain transition-[scale] duration-slow ease-out",
+                PREVIEW_ZOOM,
+              )}
             />
           ) : null}
 
