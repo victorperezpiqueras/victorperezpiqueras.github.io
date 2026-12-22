@@ -1,0 +1,15 @@
+schema: spec-driven
+
+context: |
+  openspec/specs/ is the inventory of what the portfolio does. Existing features must survive every
+  change, including redesigns, unless the proposal explicitly removes them.
+  Specs describe what visitors can do, not styling, libraries or component names.
+
+rules:
+  proposal:
+    - List the existing requirements the change affects, and state which features it removes, or "none".
+  specs:
+    - Never drop existing behaviour silently. Use REMOVED, with a reason, for each feature that goes away.
+    - Cover both desktop and mobile when the behaviour differs between them.
+  tasks:
+    - End with a task that checks the requirements of every affected spec on desktop and mobile widths.
