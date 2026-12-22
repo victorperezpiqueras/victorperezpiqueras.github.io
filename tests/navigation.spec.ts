@@ -1,13 +1,4 @@
-import { data, expect, openSection, test } from "./fixtures";
-
-const SECTION_IDS = [
-  "about",
-  "projects",
-  "achievements",
-  "resume",
-  "research",
-  "bookshelf",
-];
+import { data, expect, openSection, SECTION_IDS, test } from "./fixtures";
 
 test("opens on About me and lists the sections in order", async ({ page }) => {
   await page.goto("/");
@@ -61,10 +52,43 @@ for (const id of SECTION_IDS) {
   });
 }
 
-test("an unknown section address opens About me", async ({ page }) => {
-  await page.goto("/#unknown");
+for (const id of ["unknown", "resume"]) {
+  test(`the address #${id} opens About me`, async ({ page }) => {
+    await page.goto(`/#${id}`);
 
-  await expect(page.locator("#panel-about")).toBeVisible();
+    await expect(page.locator("#panel-about")).toBeVisible();
+  });
+}
+
+test("the header is compact outside About me", async ({ page, viewport }) => {
+  const profiles = page.getByRole("navigation", { name: "Profiles" });
+  const badges = page.getByRole("list", {
+    name: data.header.badgeStacks[0].label,
+  });
+  await openSection(page, "about");
+  await expect(profiles).toBeVisible();
+  await expect(badges).toBeVisible();
+
+  for (const id of SECTION_IDS.filter((section) => section !== "about")) {
+    await openSection(page, id);
+
+    await expect(profiles).toHaveCount(0);
+    await expect(badges).toHaveCount(0);
+    const content = (await page.locator(`#panel-${id}`).boundingBox())!;
+    expect(content.y).toBeLessThan(viewport!.height / 3);
+  }
+});
+
+test("the contact button writes to the email in every section", async ({
+  page,
+}) => {
+  for (const id of SECTION_IDS) {
+    await openSection(page, id);
+
+    await expect(
+      page.getByRole("link", { name: "Contact", exact: true }),
+    ).toHaveAttribute("href", `mailto:${data.aboutMe.contactInfo.email}`);
+  }
 });
 
 test("arrow, Home and End keys change section", async ({ page }) => {
