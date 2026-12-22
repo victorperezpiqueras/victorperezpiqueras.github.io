@@ -13,15 +13,20 @@ The section SHALL show one card per project, newest first, with title, descripti
 - **THEN** its card is displayed first
 
 ### Requirement: Animated demo preview
-A card SHALL show a still image by default and its animated demo while it is highlighted. One card at most SHALL be highlighted at a time.
+A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens.
 
 #### Scenario: Preview on desktop
 - **WHEN** the visitor hovers a card
 - **THEN** the card is highlighted and its animated demo replaces the still image
 - **AND** the still image returns when the pointer leaves the card
 
+#### Scenario: Preview on touch
+- **WHEN** the visitor taps the Preview button of a card
+- **THEN** its animated demo replaces the still image and the button changes to Stop
+- **AND** the still image returns when the visitor taps Stop
+
 #### Scenario: Project without an animated demo
-- **WHEN** a highlighted project has no animated demo
+- **WHEN** the demo of a project without one is requested
 - **THEN** its still image remains displayed
 
 #### Scenario: Image loading
@@ -31,18 +36,9 @@ A card SHALL show a still image by default and its animated demo while it is hig
 ### Requirement: Project link
 A card SHALL open the project link in a new tab when the project has one.
 
-#### Scenario: Open on desktop
-- **WHEN** the visitor clicks the card of a project with a link on a viewport of 768px or wider
-- **THEN** the link opens in a new tab
-
-#### Scenario: Open on mobile
-- **WHEN** the visitor taps a card on a viewport narrower than 768px
-- **THEN** the first tap only highlights the card and plays its demo
-- **AND** a second tap opens the project link in a new tab
-
-#### Scenario: Dismiss on mobile
-- **WHEN** a card is highlighted and the visitor taps outside it
-- **THEN** the card is no longer highlighted
+#### Scenario: Open a project
+- **WHEN** the visitor clicks or taps the card of a project with a link, outside the Preview button
+- **THEN** the link opens in a new tab on the first click or tap
 
 #### Scenario: Project without a link
 - **WHEN** the visitor activates the card of a project without a link

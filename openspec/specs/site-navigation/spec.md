@@ -20,26 +20,22 @@ The header SHALL link to the owner's LinkedIn, GitHub and ORCID profiles, each o
 - **THEN** the matching profile opens in a new tab on the first click or tap
 
 ### Requirement: Certification badge stacks
-The header SHALL show the certification badges grouped in overlapping stacks, each badge linking to its public credential in a new tab.
+The header SHALL show the certification badges grouped in stacks, each badge linking to its public credential in a new tab.
 
 #### Scenario: Expand and open on desktop
-- **WHEN** the visitor hovers a stack on a viewport of 768px or wider
+- **WHEN** the visitor hovers a stack, whose badges overlap, on a viewport of 768px or wider
 - **THEN** the badges of that stack spread out
 - **AND** clicking a badge opens its credential in a new tab
 
-#### Scenario: First tap on mobile
-- **WHEN** the visitor taps a badge of a collapsed stack on a viewport narrower than 768px
-- **THEN** the stack expands and no credential opens
-
-#### Scenario: Second tap on mobile
-- **WHEN** the visitor taps a badge of an already expanded stack on a viewport narrower than 768px
-- **THEN** the credential of that badge opens in a new tab
+#### Scenario: Open on mobile
+- **WHEN** the visitor taps a badge on a viewport narrower than 768px, where badges sit side by side
+- **THEN** its credential opens in a new tab on the first tap
 
 ### Requirement: Section tabs
 The site SHALL organise its content in tabs, in this order: About me, Projects, Achievements, Resume, Research, Bookshelf. Only the selected section SHALL be displayed.
 
 #### Scenario: Initial section
-- **WHEN** the visitor opens the site
+- **WHEN** the visitor opens the site without a section in the address
 - **THEN** the About me section is selected
 
 #### Scenario: Switch section
@@ -50,10 +46,32 @@ The site SHALL organise its content in tabs, in this order: About me, Projects, 
 - **WHEN** the tabs are wider than the available space
 - **THEN** the visitor can scroll the tab bar to reach every tab
 
+#### Scenario: Switch section with the keyboard
+- **WHEN** a tab has focus and the visitor presses the left or right arrow, Home or End
+- **THEN** the previous, next, first or last section is selected
+
+### Requirement: Linkable sections
+Each section SHALL have its own address, so it can be shared and survives a reload.
+
+#### Scenario: Open a section link
+- **WHEN** the visitor opens the site with `#research` in the address
+- **THEN** the Research section is selected
+
+#### Scenario: Unknown section
+- **WHEN** the address names a section that does not exist
+- **THEN** the About me section is selected
+
+### Requirement: Skip to content
+The site SHALL offer keyboard users a link, shown on focus, that skips the header and tabs.
+
+#### Scenario: Skip from any section
+- **WHEN** the visitor activates "Skip to content" in any section
+- **THEN** focus moves to the content and the current section stays selected
+
 ### Requirement: Scroll to top
 The site SHALL offer a fixed button that returns the visitor to the top of the page.
 
 #### Scenario: Return to top
 - **WHEN** the visitor has scrolled down and activates the button
 - **THEN** the page scrolls smoothly to the top
-- **AND** the button is hidden once the page is within 10% of the viewport height from the top
+- **AND** the button is hidden once the page is within 25% of the viewport height from the top
