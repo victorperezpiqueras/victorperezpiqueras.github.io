@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { BsAward, BsFillBookmarkFill } from "react-icons/bs";
 import { FaFileAlt, FaFlask, FaLaptopCode, FaUser } from "react-icons/fa";
 
@@ -101,10 +107,18 @@ function App() {
     trackEvent({ category: "link", action: "open from menu", label: id });
   }, []);
 
+  // The hash names the active section, so following the link's own hash would
+  // select an unknown section. Only the focus moves.
+  const skipToContent = useCallback((event: MouseEvent) => {
+    event.preventDefault();
+    document.getElementById("section-content")?.focus();
+  }, []);
+
   return (
     <>
       <a
         href="#section-content"
+        onClick={skipToContent}
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-content-1"
       >
         Skip to content
@@ -121,7 +135,8 @@ function App() {
 
         <main
           id="section-content"
-          className="mx-auto w-full max-w-page px-4 pb-20 pt-6 sm:pt-8"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-page scroll-mt-16 px-4 pb-20 pt-6 focus:outline-none sm:pt-8"
         >
           {SECTIONS.map((section) => (
             <SectionPanel
