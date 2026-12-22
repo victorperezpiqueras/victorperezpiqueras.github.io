@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { data, expect, test } from "./fixtures";
 
 const { aboutMe } = data;
@@ -84,18 +84,56 @@ test.describe("career progress bar", () => {
   const inspect = (target: Locator, isMobile: boolean) =>
     isMobile ? target.tap() : target.hover();
 
+  /** The gap between the tooltip and the button it describes, above or below. */
+  const tooltipGap = async (page: Page, trigger: Locator) => {
+    const button = (await trigger.boundingBox())!;
+    const bubble = (await page.getByRole("tooltip").boundingBox())!;
+    return bubble.y > button.y
+      ? bubble.y - (button.y + button.height)
+      : button.y - (bubble.y + bubble.height);
+  };
+
   test("a role shows its position and duration", async ({ page, isMobile }) => {
-    await inspect(page.getByRole("button", { name: /^Researcher/ }), isMobile);
+    const role = page.getByRole("button", { name: /^Researcher/ });
+    await inspect(role, isMobile);
 
     await expect(page.getByRole("tooltip")).toHaveText(
       /^Researcher .* 9 months$/,
     );
+    await expect.poll(() => tooltipGap(page, role)).toBeCloseTo(8);
   });
 
   test("a year flag shows its number of years", async ({ page, isMobile }) => {
-    await inspect(page.getByRole("button", { name: "3 years" }), isMobile);
+    const flag = page.getByRole("button", { name: "3 years" });
+    await inspect(flag, isMobile);
 
     await expect(page.getByRole("tooltip")).toHaveText("3 years");
+    await expect.poll(() => tooltipGap(page, flag)).toBeCloseTo(8);
+  });
+
+  test("a tooltip stays open when focusing it scrolls the page", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 300 });
+    const role = page.getByRole("button", { name: /^Researcher/ });
+    await expect(role).not.toBeInViewport();
+
+    const scrolled = page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          document.addEventListener("scrollend", () => resolve(), {
+            once: true,
+          }),
+        ),
+    );
+    await role.focus();
+    await scrolled;
+
+    await expect(role).toBeInViewport();
+    await expect(page.getByRole("tooltip")).toBeInViewport();
+    await expect.poll(() => tooltipGap(page, role)).toBeCloseTo(8);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toBeHidden();
   });
 
   test("has a flag for each year and one for the next", async ({ page }) => {
