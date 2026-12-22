@@ -51,7 +51,7 @@ export function Header({ header, cv, email, compact }: HeaderProps) {
             height={176}
             className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-accent-500/40"
           />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 grow basis-40">
             <h1 className="m-0 text-xl font-bold tracking-tight text-content-1">
               {header.name}
             </h1>

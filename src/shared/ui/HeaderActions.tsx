@@ -4,14 +4,15 @@ import { trackEvent } from "../lib/analytics";
 import { cvUrl } from "../lib/assets";
 import { buttonClasses } from "./buttonStyles";
 
-/** Below 360px the labels need the room, so their icons are left out. */
+/** Below 360px the labels need the room, so their icons are left out and the gap
+ * is smaller. Buttons that still don't fit, as with enlarged text, wrap. */
 const LABEL_ICON = "shrink-0 max-[359px]:hidden";
 
 export function HeaderActions({ cv, email }: { cv: string; email: string }) {
   const href = cvUrl(cv);
 
   return (
-    <div className="flex w-full gap-2 sm:w-auto">
+    <div className="flex w-full flex-wrap gap-2 max-[359px]:gap-1 sm:w-auto">
       <a
         href={href}
         target="_blank"

@@ -1,7 +1,7 @@
 # site-navigation Specification
 
 ## Purpose
-Defines the page frame shared by every section: the profile header with its contact button, social links and certification badges, the section tabs, and the scroll-to-top button.
+Defines the page frame shared by every section: the profile header with its contact button, social links and certification badges, the section tabs (a bottom bar on phones), and the scroll-to-top button.
 
 ## Requirements
 
@@ -60,13 +60,29 @@ The site SHALL organise its content in tabs, in this order: About me, Projects, 
 - **WHEN** the visitor selects another tab
 - **THEN** that section replaces the previous one without a page load
 
-#### Scenario: Tabs do not fit the width
-- **WHEN** the tabs are wider than the available space
-- **THEN** the visitor can scroll the tab bar to reach every tab
+#### Scenario: Tabs on a wide screen
+- **WHEN** the visitor scrolls down on a viewport of 768px or wider
+- **THEN** the tabs stay visible at the top of the screen
 
 #### Scenario: Switch section with the keyboard
 - **WHEN** a tab has focus and the visitor presses the left or right arrow, Home or End
 - **THEN** the previous, next, first or last section is selected
+
+### Requirement: Bottom bar on phones
+On viewports narrower than 768px the tabs SHALL be shown in a bar fixed to the bottom of the screen, with every tab visible without scrolling.
+
+#### Scenario: Every tab is visible
+- **WHEN** the site is open on a viewport 320px wide or wider, but narrower than 768px
+- **THEN** all the tabs are fully visible, each with an icon and a label
+
+#### Scenario: Enlarged text
+- **WHEN** the visitor's text size is 200% and the tabs do not fit in one row
+- **THEN** they wrap onto further rows, with their labels complete
+
+#### Scenario: Nothing is hidden behind the bar
+- **WHEN** the visitor reaches the end of a section
+- **THEN** its content, the scroll-to-top button and any confirmation message are above the bar
+- **AND** the tabs are clear of the phone's home bar and notch
 
 ### Requirement: Linkable sections
 Each section SHALL have its own address, so it can be shared and survives a reload.

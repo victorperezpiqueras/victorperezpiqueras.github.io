@@ -85,7 +85,8 @@
 
   /* Layout */
   --container-page: 72rem;
-  /* Sticky section nav: 44px pill + 2×8px padding. */
+  /* Section nav: 44px pill + 2×8px padding. SectionNav replaces it with the
+     measured height. */
   --nav-height: 3.75rem;
 
   /* Motion */
