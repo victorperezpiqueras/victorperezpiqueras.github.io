@@ -1,7 +1,7 @@
 # site-navigation Specification
 
 ## Purpose
-Defines the page frame shared by every section: the profile header with its social links and certification badges, the section tabs, and the scroll-to-top button.
+Defines the page frame shared by every section: the profile header with its contact button, social links and certification badges, the section tabs, and the scroll-to-top button.
 
 ## Requirements
 
@@ -12,15 +12,33 @@ The site SHALL show a header above every section with the profile picture, name 
 - **WHEN** the visitor switches to any section
 - **THEN** the header with picture, name and title is still displayed above it
 
+### Requirement: Compact header
+The header SHALL be shown in full, with the social links and certification badges, in the About me section, and in a compact form without them in every other section.
+
+#### Scenario: Leave About me
+- **WHEN** the visitor switches from About me to another section
+- **THEN** the header shows only the picture, name, title, and the CV and contact controls
+
+#### Scenario: Content starts high on a phone
+- **WHEN** a section other than About me is open on a 375x812 viewport
+- **THEN** its content starts in the top third of the screen
+
+### Requirement: Contact button
+The header SHALL offer, in every section, a button that starts an email to the owner's address.
+
+#### Scenario: Contact
+- **WHEN** the visitor activates the contact button
+- **THEN** an email addressed to the contact email in the content file is started
+
 ### Requirement: Social links
-The header SHALL link to the owner's LinkedIn, GitHub and ORCID profiles, each opening in a new tab.
+The full header SHALL link to the owner's LinkedIn, GitHub and ORCID profiles, each opening in a new tab.
 
 #### Scenario: Open a social profile
 - **WHEN** the visitor activates a social icon
 - **THEN** the matching profile opens in a new tab on the first click or tap
 
 ### Requirement: Certification badge stacks
-The header SHALL show the certification badges grouped in stacks, each badge linking to its public credential in a new tab.
+The full header SHALL show the certification badges grouped in stacks, each badge linking to its public credential in a new tab.
 
 #### Scenario: Expand and open on desktop
 - **WHEN** the visitor hovers a stack, whose badges overlap, on a viewport of 768px or wider
@@ -32,7 +50,7 @@ The header SHALL show the certification badges grouped in stacks, each badge lin
 - **THEN** its credential opens in a new tab on the first tap
 
 ### Requirement: Section tabs
-The site SHALL organise its content in tabs, in this order: About me, Projects, Achievements, Resume, Research, Bookshelf. Only the selected section SHALL be displayed.
+The site SHALL organise its content in tabs, in this order: About me, Projects, Achievements, Research, Bookshelf. Only the selected section SHALL be displayed.
 
 #### Scenario: Initial section
 - **WHEN** the visitor opens the site without a section in the address
@@ -56,6 +74,10 @@ Each section SHALL have its own address, so it can be shared and survives a relo
 #### Scenario: Open a section link
 - **WHEN** the visitor opens the site with `#research` in the address
 - **THEN** the Research section is selected
+
+#### Scenario: Former Resume address
+- **WHEN** the visitor opens the site with `#resume` in the address
+- **THEN** the About me section is selected
 
 #### Scenario: Unknown section
 - **WHEN** the address names a section that does not exist
