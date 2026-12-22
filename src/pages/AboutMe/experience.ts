@@ -105,14 +105,6 @@ export function toBarSegments(roles: SingleExperienceData[]): BarSegment[] {
 export const barTotalMs = (segments: BarSegment[]): number =>
   segments.reduce((sum, segment) => sum + segment.ms, 0) + MS_PER_YEAR;
 
-/**
- * Year markers that sit inside the bar.
- *
- * A marker landing on (or within a hair of) 100% would be half-clipped by the
- * bar's rounded end, so the last one is dropped.
- */
+/** One marker per accumulated year, plus one for the next year to reach. */
 export const yearMarkers = (totalMs: number): number[] =>
-  Array.from(
-    { length: Math.floor(totalMs / MS_PER_YEAR) },
-    (_, i) => i + 1,
-  ).filter((year) => (year * MS_PER_YEAR) / totalMs < 0.97);
+  Array.from({ length: Math.floor(totalMs / MS_PER_YEAR) }, (_, i) => i + 1);

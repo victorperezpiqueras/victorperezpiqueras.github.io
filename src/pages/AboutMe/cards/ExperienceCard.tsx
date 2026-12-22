@@ -38,18 +38,26 @@ export function ExperienceCard({
       <CardBody>
         <Timeline>
           {groups.flatMap((group) =>
-            group.roles.map((role) => {
+            group.roles.map((role, index) => {
               const Icon = ICONS[role.type] ?? FaCode;
+              const hasSeveralRoles = group.roles.length > 1;
               return (
                 <TimelineItem
                   key={`${group.key}-${role.startDate}`}
                   icon={<Icon size={14} />}
                 >
+                  {hasSeveralRoles && index === 0 ? (
+                    <p className="m-0 text-sm font-medium text-content-2">
+                      {group.company}
+                    </p>
+                  ) : null}
                   <TimelineTitle>{role.position}</TimelineTitle>
                   <TimelineMeta>
-                    <span className="font-medium text-content-2">
-                      {group.company}
-                    </span>
+                    {hasSeveralRoles ? null : (
+                      <span className="font-medium text-content-2">
+                        {group.company}
+                      </span>
+                    )}
                     <span>
                       {formatRange(role.startDate, role.endDate)} ·{" "}
                       {humanDuration(durationMs(role.startDate, role.endDate))}

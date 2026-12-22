@@ -51,6 +51,8 @@ const segmentDescription = (segment: BarSegment) =>
     segment.endDate,
   )} · ${humanDuration(segment.ms)}`;
 
+const yearLabel = (year: number) => `${year} year${year > 1 ? "s" : ""}`;
+
 /**
  * Proportional career bar.
  *
@@ -116,20 +118,20 @@ function ExperienceBar({ experiences }: { experiences: ExperienceData[] }) {
 
         {/* Year markers. Percentages are exact because the headroom is part of
             the total the bar distributes. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
+        <div className="pointer-events-none absolute inset-0">
           {markers.map((year) => (
             <span
               key={year}
               className="absolute top-0 flex h-full flex-col items-center justify-start"
               style={{ left: `${((year * MS_PER_YEAR) / totalMs) * 100}%` }}
             >
-              <BsFillFlagFill
-                className="-mt-2.5 text-[0.6rem] text-hue-rose drop-shadow"
-                title={`${year} year${year > 1 ? "s" : ""}`}
-              />
+              <Tooltip
+                content={yearLabel(year)}
+                label={yearLabel(year)}
+                triggerClassName="pointer-events-auto -mt-2.5 text-[0.6rem] text-hue-rose drop-shadow"
+              >
+                <BsFillFlagFill aria-hidden="true" />
+              </Tooltip>
               <span className="h-full w-px bg-hue-rose/45" />
             </span>
           ))}
