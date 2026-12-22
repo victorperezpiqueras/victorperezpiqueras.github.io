@@ -16,11 +16,33 @@ test.beforeEach(async ({ page }) => {
   await openSection(page, "projects");
 });
 
-test("projects are listed newest first with their image", async ({ page }) => {
+test("projects are listed featured first, then newest first, with their image", async ({
+  page,
+}) => {
+  const newestFirst = [...data.projects].reverse();
+  const ordered = [
+    ...newestFirst.filter((project) => project.featured),
+    ...newestFirst.filter((project) => !project.featured),
+  ];
+
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(
-    data.projects.map((project) => project.title).reverse(),
+    ordered.map((project) => project.title),
   );
   await expectImagesToLoad(page.getByRole("img", { name: / screenshot$/ }));
+});
+
+test("only featured projects are labelled as featured", async ({ page }) => {
+  const featured = data.projects.filter((project) => project.featured);
+  expect(featured).not.toEqual([]);
+
+  for (const { title } of featured) {
+    await expect(
+      card(page, title).getByText("Featured", { exact: true }),
+    ).toBeVisible();
+  }
+  await expect(page.getByText("Featured", { exact: true })).toHaveCount(
+    featured.length,
+  );
 });
 
 test("every technology has a badge with an icon", async ({ page }) => {

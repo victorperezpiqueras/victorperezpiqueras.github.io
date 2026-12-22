@@ -1,5 +1,7 @@
 export type ProjectData = {
   title: string;
+  /** True to list the project before the others and label it as featured. */
+  featured?: boolean;
   description: string;
   /** Empty for projects with nothing public to link to. */
   link: string;
