@@ -26,6 +26,21 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Hovering a label picks out its shelf: both grow. */
+.shelf-label {
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.shelf-label:hover {
+  transform: scale(1.1);
+}
+
+.shelf-label:hover + .shelf {
+  transform: scale(1.02);
 }
 
 .shelf__scene {
@@ -107,6 +122,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .shelf,
+  .shelf-label,
   .shelf__plank-front {
     transition: none;
   }

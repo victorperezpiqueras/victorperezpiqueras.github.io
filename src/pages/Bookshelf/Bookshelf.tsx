@@ -33,7 +33,7 @@ const TAG_STYLES: Record<BookTag, TagStyle> = {
     chip: "bg-hue-sky/15 text-hue-sky ring-hue-sky/40",
   },
   pending: {
-    label: "In progress",
+    label: "In Progress",
     glow: "rgb(148 163 184 / 0.45)",
     chip: "bg-surface-2 text-content-2 ring-edge-strong",
   },
@@ -136,7 +136,7 @@ function Bookshelf({ books }: { books: BookData[] }) {
       {groups.map((group) => (
         <section key={group.tag} className="flex flex-col gap-2">
           <h3
-            className={`m-0 w-fit rounded-md px-3 py-1.5 text-base font-semibold ring-1 ring-inset ${group.style.chip}`}
+            className={`shelf-label m-0 w-fit rounded-md px-3 py-1.5 text-base font-semibold ring-1 ring-inset ${group.style.chip}`}
           >
             {group.style.label}
             <span className="ml-2 text-xs font-normal opacity-70">
