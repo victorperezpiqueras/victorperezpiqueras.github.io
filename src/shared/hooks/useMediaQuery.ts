@@ -31,9 +31,6 @@ export function useMediaQuery(query: string): boolean {
   );
 }
 
-/** Tailwind's `md` breakpoint, as a hook. Coarse pointers count as small. */
-export const useIsSmallScreen = () => useMediaQuery("(max-width: 767px)");
-
 /** True when the primary input can't hover — i.e. touch. */
 export const useIsTouch = () => useMediaQuery("(hover: none)");
 
