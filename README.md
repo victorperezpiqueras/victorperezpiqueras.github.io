@@ -16,10 +16,17 @@ dark-only, and driven by a single content file.
 | `npm run preview`           | Serve the production build locally       |
 | `npm run typecheck`         | `tsc --noEmit` (strict)                  |
 | `npm run lint`              | ESLint (TS, react-hooks, jsx-a11y)       |
+| `npm test`                  | Browser tests (Playwright)               |
 | `npm run format`            | Prettier write · `format:check` verifies |
 
-CI runs `format:check`, `lint`, `typecheck` and `build` on every push and PR to
-`main`, then deploys `dist/` to the `gh-pages` branch.
+CI runs `format:check`, `lint`, `typecheck`, `build` and `test` on every PR and
+every push to `main`. If they all pass, a push to `main` also deploys `dist/` to
+the `gh-pages` branch.
+
+The tests in [`tests`](tests) check the behaviour described in
+[`openspec/specs`](openspec/specs) at 375px (touch) and 1280px. They build the
+site first and answer every external request locally, so nothing reaches Google
+Analytics. Run `npx playwright install chromium` once before the first run.
 
 ## Editing content
 
