@@ -1,7 +1,7 @@
 import { useState, type PointerEvent } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { FiExternalLink } from "react-icons/fi";
-import { HiPlay } from "react-icons/hi";
+import { HiPlay, HiStar } from "react-icons/hi";
 import { MdOutlinePause } from "react-icons/md";
 
 import type { ProjectData } from "../../models/ProjectData";
@@ -10,6 +10,7 @@ import { trackLink } from "../../shared/lib/analytics";
 import { projectStillUrl, projectVideoUrl } from "../../shared/lib/assets";
 import { cx } from "../../shared/lib/cx";
 import { Card } from "../../shared/ui/Card";
+import { Chip } from "../../shared/ui/Chip";
 import { MediaSkeleton } from "../../shared/ui/Spinner";
 import { TechBadgeList } from "../../shared/ui/TechBadge";
 
@@ -45,7 +46,10 @@ function ProjectItem({ project }: { project: ProjectData }) {
       interactive
       // `group` drives the media zoom below; the card's own lift + zoom comes
       // from Card's `interactive` variant.
-      className="group isolate overflow-hidden"
+      className={cx(
+        "group isolate overflow-hidden",
+        project.featured && "ring-1 ring-accent-500/40",
+      )}
       onPointerEnter={onHover(true)}
       onPointerLeave={onHover(false)}
     >
@@ -107,6 +111,12 @@ function ProjectItem({ project }: { project: ProjectData }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-2.5 p-4 sm:p-5">
+          {project.featured ? (
+            <Chip tone="accent" icon={<HiStar />} className="self-start">
+              Featured
+            </Chip>
+          ) : null}
+
           <h3 className="m-0 flex items-start gap-2 text-xl font-semibold text-content-1">
             {project.link ? (
               <span

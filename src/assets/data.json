@@ -255,6 +255,7 @@
     },
     {
       "title": "Clash Tactics",
+      "featured": true,
       "description": "Plan. Draw. Execute. Master Clash of Clans attacks with step-by-step strategy design. Create a complete battle plan before you ever attack. Upload your target base layout, study defensive positions, and build your army composition. Select your Town Hall level, choose your heroes, spells, and siege equipment, every decision tracked and optimized.",
       "link": "https://clashtactics.net",
       "isNotRepo": true,
@@ -264,6 +265,7 @@
     },
     {
       "title": "Guerra de Invierno",
+      "featured": true,
       "description": "Browser version of a printed hex-and-counter wargame set on the Eastern Front in December 1943, where a German garrison holds a railway junction against the Red Army, partisans and the winter. A dependency-free rules engine hides the face-down partisan counters from the renderer, so one referee serves hot-seat and remote play.",
       "link": "https://board-wargames-web.vercel.app",
       "isNotRepo": true,
@@ -272,6 +274,7 @@
     },
     {
       "title": "Summoner's Path",
+      "featured": true,
       "description": "Manual League of Legends ranked tracker that shows the LP still owed to the next league and projects where the ladder takes you at your current pace. Rank is typed in by hand or pulled from the Riot API, with a watchlist for the people you play with.",
       "link": "https://lol-elo-ladder.vercel.app",
       "isNotRepo": true,

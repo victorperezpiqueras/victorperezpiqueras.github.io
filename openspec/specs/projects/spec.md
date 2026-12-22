@@ -6,11 +6,22 @@ Defines the Projects section: the cards that present each project with its demo 
 ## Requirements
 
 ### Requirement: Project cards
-The section SHALL show one card per project, newest first, with title, description, demo image and technology badges. The newest project is the last one in the content file.
+The section SHALL show one card per project, featured projects first and then the rest, each group newest first, with title, description, demo image and technology badges. The newest project is the last one in the content file.
 
 #### Scenario: Project order
 - **WHEN** a project is added at the end of the project list in the content file
-- **THEN** its card is displayed first
+- **THEN** its card is displayed before the other projects of its group, featured or not
+
+### Requirement: Featured projects
+A project marked as featured in the content file SHALL be listed before the projects that are not, and its card SHALL stand out with a "Featured" label and a highlighted edge.
+
+#### Scenario: Feature a project
+- **WHEN** a project is marked as featured in the content file
+- **THEN** its card is displayed before every project that is not featured, with the "Featured" label and a highlighted edge
+
+#### Scenario: Project that is not featured
+- **WHEN** a project is not marked as featured
+- **THEN** its card is displayed after the featured ones, without the label or the highlighted edge
 
 ### Requirement: Animated demo preview
 A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens. The demo SHALL be a muted video that loops and plays inside the card, and SHALL NOT be downloaded before it is requested.
