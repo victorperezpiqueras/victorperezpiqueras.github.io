@@ -1,6 +1,8 @@
 import { useMemo, type CSSProperties } from "react";
 import type { BookData, BookTag } from "../../models/BookData";
 import { useElementWidth } from "../../shared/hooks/useElementWidth";
+import { useIsTouch } from "../../shared/hooks/useMediaQuery";
+import { cx } from "../../shared/lib/cx";
 import Book from "./Book/Book";
 import {
   BOOK_GAP,
@@ -12,6 +14,7 @@ import {
   SCENE_PADDING,
   type SceneBox,
 } from "./shelfGeometry";
+import { useTouchReveal } from "./useTouchReveal";
 import "./Bookshelf.css";
 
 type TagStyle = {
@@ -49,9 +52,10 @@ type ShelfProps = {
   scale: number;
   /** Shared left offset, so all shelves line up as one bookcase. */
   offsetLeft: number;
+  touch: ReturnType<typeof useTouchReveal>;
 };
 
-function Shelf({ books, scene, glow, scale, offsetLeft }: ShelfProps) {
+function Shelf({ books, scene, glow, scale, offsetLeft, touch }: ShelfProps) {
   return (
     <div
       className="shelf"
@@ -84,7 +88,13 @@ function Shelf({ books, scene, glow, scale, offsetLeft }: ShelfProps) {
         <div className="shelf__stage">
           <ul className="shelf__row">
             {books.map((book) => (
-              <Book key={book.title} book={book} />
+              <Book
+                key={book.title}
+                book={book}
+                usingTouch={touch.usingTouch}
+                revealed={touch.revealed === book.title}
+                onReveal={touch.reveal}
+              />
             ))}
           </ul>
           <div className="shelf__plank" aria-hidden="true">
@@ -107,6 +117,8 @@ function Shelf({ books, scene, glow, scale, offsetLeft }: ShelfProps) {
  */
 function Bookshelf({ books }: { books: BookData[] }) {
   const [containerRef, available] = useElementWidth<HTMLDivElement>();
+  const touch = useTouchReveal();
+  const isTouch = useIsTouch();
 
   const groups = useMemo(
     () =>
@@ -127,10 +139,18 @@ function Bookshelf({ books }: { books: BookData[] }) {
   const offsetLeft = Math.max(0, (available - widest * scale) / 2);
 
   return (
-    <div ref={containerRef} className="flex flex-col gap-5">
+    <div
+      ref={containerRef}
+      className={cx(
+        "bookshelf flex flex-col gap-5",
+        touch.usingTouch && "bookshelf--touch",
+      )}
+    >
       <p className="m-0 text-sm text-content-3">
-        Books that shaped how I work. Hover or focus a book to open its cover;
-        selecting one opens the publisher&rsquo;s page.
+        Books that shaped how I work.{" "}
+        {isTouch
+          ? "Tap a book to see its cover; tap it again to open the publisher\u2019s page."
+          : "Hover or focus a book to open its cover; selecting one opens the publisher\u2019s page."}
       </p>
 
       {groups.map((group) => (
@@ -149,6 +169,7 @@ function Bookshelf({ books }: { books: BookData[] }) {
             glow={group.style.glow}
             scale={scale}
             offsetLeft={offsetLeft}
+            touch={touch}
           />
         </section>
       ))}

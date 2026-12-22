@@ -62,6 +62,25 @@ test("previewing a project on touch is not reported", async ({
   expect(await reportedEvents(page)).toEqual([]);
 });
 
+test("only the tap that opens a book is reported", async ({
+  page,
+  isMobile,
+  expectNewTab,
+}) => {
+  test.skip(!isMobile, "With a mouse, one click opens the book");
+  await openSection(page, "bookshelf");
+  const { title, link } = data.library[0];
+  const book = page.getByRole("link", { name: title });
+
+  await book.tap();
+  expect(await reportedEvents(page)).toEqual([]);
+
+  await expectNewTab(book.locator(".book__cover"), link);
+  expect(await reportedEvents(page)).toEqual([
+    `open ${link} | bookshelf`.toLowerCase(),
+  ]);
+});
+
 test("downloading and opening the CV are reported", async ({
   page,
   activate,

@@ -24,12 +24,36 @@ The section SHALL group the books in labelled shelves, in this order: Agility & 
 - **THEN** the label and its shelf are enlarged
 
 ### Requirement: 3D books
-Each book SHALL be drawn as a 3D volume that shows its title on the spine and reveals its cover on hover.
+Each book SHALL be drawn as a 3D volume that shows its title on the spine and reveals its cover on hover, on keyboard focus or on a first tap. The pointer in use SHALL decide the behaviour, so a device with both a mouse and a touch screen supports both.
 
 #### Scenario: Reveal the cover
-- **WHEN** the visitor hovers a book
+- **WHEN** the visitor hovers a book with a mouse, or focuses it with the keyboard
 - **THEN** the book turns to show its cover
 
 #### Scenario: Open a book
-- **WHEN** the visitor clicks or taps any part of a book
+- **WHEN** the visitor clicks any part of a book, or activates it with the keyboard
 - **THEN** the page of that book opens in a new tab
+
+#### Scenario: First tap on a book
+- **WHEN** the visitor taps a book that is not open
+- **THEN** the book turns to show its cover and no page opens
+
+#### Scenario: Second tap on a book
+- **WHEN** the visitor taps the open book again
+- **THEN** the page of that book opens in a new tab
+
+#### Scenario: Tap elsewhere
+- **WHEN** a book was opened by a tap and the visitor taps outside it
+- **THEN** the book closes
+- **AND** if the tap was on another book, that one shows its cover
+
+### Requirement: Instructions fit the input
+The section SHALL explain how to see a cover and open a book in the terms of the visitor's main input.
+
+#### Scenario: Touch device
+- **WHEN** the main input of the device cannot hover
+- **THEN** the text explains tapping and does not mention hovering
+
+#### Scenario: Mouse
+- **WHEN** the main input of the device can hover
+- **THEN** the text explains hovering, focusing and selecting
