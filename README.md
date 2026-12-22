@@ -62,6 +62,6 @@ src/
     index.css       Tailwind layers + base element styles
 ```
 
-Design tokens are CSS custom properties in `src/styles/tokens.css`, exposed to
-Tailwind through `tailwind.config.js` as `surface-*`, `content-*`, `accent-*`,
-`edge-*` and `hue-*`. Change a colour there and it changes everywhere.
+Design tokens are the Tailwind theme, defined in CSS in `src/styles/tokens.css`.
+Its colours give the `surface-*`, `content-*`, `accent-*`, `edge-*` and `hue-*`
+utilities. Change a colour there and it changes everywhere.
