@@ -1,10 +1,10 @@
 /*
  * Credential badge stacks.
  *
- * At rest the badges overlap and alternate in height. A stack expands (its
- * badges spread out and grow) on hover, on keyboard focus, and on the first tap,
- * which adds `badge-stack--expanded`. Badges grow with a transform, so the header
- * keeps its height.
+ * At rest the badges overlap, each one slightly higher than the last. A stack
+ * expands (its badges spread out and grow) on keyboard focus, and on hover or a
+ * first tap, which add `badge-stack--expanded`. Badges grow with a transform, so
+ * the header keeps its height.
  */
 
 .badge-stack {
@@ -24,16 +24,13 @@
   width: var(--badge-size);
   /* Later badges sit on top of earlier ones, as before. */
   z-index: calc(var(--i) + 1);
-  transform: scale(var(--badge-scale));
+  transform: translateY(calc(var(--i) * var(--badge-lift)))
+    scale(var(--badge-scale));
   transition:
     margin-left var(--transition-duration-base) var(--ease-out),
     transform var(--transition-duration-base) var(--ease-out),
     filter var(--transition-duration-fast) linear;
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
-}
-
-.badge-stack__item:nth-child(even) {
-  transform: translateY(var(--badge-lift)) scale(var(--badge-scale));
 }
 
 .badge-stack__item + .badge-stack__item {
@@ -67,12 +64,6 @@
   --badge-scale: 1.2;
 }
 
-/* Phones keep `:hover` on a tapped badge, which would hold the stack open. */
-@media (hover: hover) {
-  .badge-stack:hover {
-    --badge-overlap: 0rem;
-    --badge-gap: 0.75rem;
-    --badge-lift: 0px;
-    --badge-scale: 1.2;
-  }
+.badge-stack--expanded .badge-stack__item:hover {
+  --badge-scale: 1.4;
 }

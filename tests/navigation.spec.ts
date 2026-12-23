@@ -133,7 +133,9 @@ async function expectExpanded(stack: Locator, restingWidth: number) {
       expect(box.width).toBeGreaterThan(restingWidth * 1.15);
       if (index > 0) {
         const previous = boxes[index - 1];
-        expect(box.x).toBeGreaterThanOrEqual(previous.x + previous.width);
+        const distance =
+          box.x + box.width / 2 - (previous.x + previous.width / 2);
+        expect(distance).toBeGreaterThan(restingWidth);
       }
     }
   }).toPass({ timeout: 5000 });
@@ -152,7 +154,7 @@ async function expectAtRest(stack: Locator, restingWidth: number) {
   }).toPass({ timeout: 5000 });
 }
 
-test("certification badges overlap and alternate in height", async ({
+test("certification badges overlap, each higher than the last", async ({
   page,
 }) => {
   await page.goto("/");
@@ -163,7 +165,7 @@ test("certification badges overlap and alternate in height", async ({
     await expectAtRest(stack, boxes[0].width);
     for (const [index, box] of boxes.entries()) {
       expect(box.y + box.height).toBeCloseTo(
-        boxes[0].y + boxes[0].height - (index % 2) * 3,
+        boxes[0].y + boxes[0].height - index * 3,
         1,
       );
     }
@@ -172,22 +174,29 @@ test("certification badges overlap and alternate in height", async ({
 
 test("hovering a badge stack expands it, and a click opens the badge", async ({
   page,
-  isMobile,
-  expectNewTab,
 }) => {
-  test.skip(isMobile, "Phones have no hover");
+  // Also runs on the mobile project, which then acts as a laptop with a touch
+  // screen: it has a mouse, but `(hover: hover)` is false.
   await page.goto("/");
 
   for (const { label, badges } of data.header.badgeStacks) {
     const stack = page.getByRole("list", { name: label });
     const [{ width }] = await badgeBoxes(stack);
 
-    await stack.hover();
+    const badge = page.getByRole("link", {
+      name: badges[0].label,
+      exact: true,
+    });
+
+    await badge.hover();
     await expectExpanded(stack, width);
-    await expectNewTab(
-      page.getByRole("link", { name: badges[0].label, exact: true }),
-      badges[0].url,
-    );
+    await expect
+      .poll(async () => (await badgeBoxes(stack))[0].width)
+      .toBeGreaterThan(width * 1.35);
+
+    const popup = page.waitForEvent("popup");
+    await badge.click();
+    await expect(await popup).toHaveURL(badges[0].url);
 
     await page.mouse.move(0, 0);
     await expectAtRest(stack, width);

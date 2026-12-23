@@ -42,11 +42,11 @@ The full header SHALL show the certification badges grouped in stacks, each badg
 
 #### Scenario: Stacks at rest
 - **WHEN** the visitor is not interacting with a stack
-- **THEN** its badges overlap, and every second badge sits slightly higher than the others
+- **THEN** its badges overlap, and each badge sits slightly higher than the one before it
 
 #### Scenario: Expand and open with a mouse or keyboard
 - **WHEN** the visitor hovers a stack or moves the keyboard focus into it
-- **THEN** the badges of that stack spread out and grow, without moving the content below the header
+- **THEN** the badges of that stack spread out and grow, the hovered one the most, without moving the content below the header
 - **AND** activating a badge opens its credential in a new tab
 
 #### Scenario: Expand and open on touch

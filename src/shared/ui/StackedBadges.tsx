@@ -14,8 +14,9 @@ import "./StackedBadges.css";
 /**
  * Overlapping badges that expand on hover, keyboard focus or a first tap.
  *
- * CSS handles hover and focus; the state here is only for touch, where the first
- * tap expands the stack and the next one opens a badge.
+ * On touch, the first tap expands the stack and the next one opens a badge. CSS
+ * handles keyboard focus; state handles the rest, because `:hover` stays on a
+ * tapped badge and `(hover: hover)` can be false on a laptop with a touch screen.
  */
 export function StackedBadges({
   badges,
@@ -24,7 +25,7 @@ export function StackedBadges({
   badges: HeaderBadge[];
   groupLabel: string;
 }) {
-  const [expandedByTap, setExpandedByTap] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const stack = useRef<HTMLUListElement>(null);
   // The pointer in use decides, not a media query: a hybrid laptop has both a
   // mouse and a touch screen.
@@ -33,8 +34,7 @@ export function StackedBadges({
   useEffect(() => {
     // A scroll ends in `pointercancel`, so it doesn't close the stack.
     const onPointerUp = (event: PointerEvent) => {
-      if (!stack.current?.contains(event.target as Node))
-        setExpandedByTap(false);
+      if (!stack.current?.contains(event.target as Node)) setExpanded(false);
     };
     document.addEventListener("pointerup", onPointerUp);
     return () => document.removeEventListener("pointerup", onPointerUp);
@@ -43,9 +43,9 @@ export function StackedBadges({
   const onBadgeClick = (event: MouseEvent, url: string) => {
     // `detail` is 0 when a keyboard, not a tap, activates the link.
     const isTap = usingTouch.current && event.detail > 0;
-    if (isTap && !expandedByTap) {
+    if (isTap && !expanded) {
       event.preventDefault();
-      setExpandedByTap(true);
+      setExpanded(true);
       return;
     }
     trackLink(url, "header");
@@ -56,9 +56,15 @@ export function StackedBadges({
       ref={stack}
       className={cx(
         "badge-stack m-0 list-none p-0",
-        expandedByTap && "badge-stack--expanded",
+        expanded && "badge-stack--expanded",
       )}
       aria-label={groupLabel}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") setExpanded(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") setExpanded(false);
+      }}
       onPointerDown={(event) => {
         usingTouch.current = event.pointerType === "touch";
       }}
