@@ -193,7 +193,8 @@ test("moving the mouse along a shelf opens every book in turn", async ({
 
     const sweep = async (from: number, to: number) => {
       const opened: string[] = [];
-      const step = Math.sign(to - from) * 2;
+      // Small enough to land in the area of the thinnest book.
+      const step = Math.sign(to - from) * 4;
       for (let at = from; (to - at) * step > 0; at += step) {
         await page.mouse.move(at, y + height / 2);
         await expect(openBook).toHaveCount(1);
