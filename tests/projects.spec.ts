@@ -273,6 +273,28 @@ for (const width of [1280, 1440]) {
   });
 }
 
+for (const width of [1280, 1440]) {
+  test.describe(`the first card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test("grows its preview clear of the section tabs", async ({ page }) => {
+      const image = page.getByAltText(/ screenshot$/).first();
+      await expectImagesToLoad(image);
+      const atRest = (await image.boundingBox())!;
+
+      await page.getByRole("heading", { level: 3 }).first().hover();
+      await expect
+        .poll(async () => (await image.boundingBox())!.width / atRest.width)
+        .toBeCloseTo(width === 1440 ? 1.35 : 1.15, 2);
+
+      const panel = (await image.locator("..").boundingBox())!;
+      const tabs = (await page.getByRole("tablist").boundingBox())!;
+      expect(panel.y).toBeGreaterThan(tabs.y + tabs.height);
+    });
+  });
+}
+
 test("the still and the demo are never shown together", async ({
   page,
   isMobile,
