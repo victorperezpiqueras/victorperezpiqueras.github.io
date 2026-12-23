@@ -33,14 +33,17 @@ test("selecting a section is reported", async ({ page, activate }) => {
   expect(await reportedEvents(page)).toEqual(["open from menu | projects"]);
 });
 
-test("opening a link is reported", async ({ page, expectNewTab }) => {
+test("opening a link is reported", async ({ page, isMobile, expectNewTab }) => {
   await openSection(page, "projects");
   const { title, link } = data.projects.find((project) => project.link)!;
   const { label, url } = data.header.badgeStacks[0].badges[1];
 
   await expectNewTab(page.getByRole("link", { name: title }), link!);
   await page.locator("#tab-about").click();
-  await expectNewTab(page.getByRole("link", { name: label }), url);
+  const badge = page.getByRole("link", { name: label });
+  // The first tap only expands the stack, which is not reported.
+  if (isMobile) await badge.tap();
+  await expectNewTab(badge, url);
 
   expect(await reportedEvents(page)).toEqual([
     `open ${link} | projects`.toLowerCase(),
