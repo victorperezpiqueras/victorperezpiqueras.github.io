@@ -2,7 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 import { data, expect, openSection, test } from "./fixtures";
 
 const SHELVES = [
-  { label: "Agility & DevOps", tag: "agilityDevops" },
+  { label: "Product & Delivery", tag: "agilityDevops" },
   { label: "Software", tag: "software" },
 ];
 

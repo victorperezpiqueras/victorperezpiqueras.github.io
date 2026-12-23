@@ -15,7 +15,7 @@ type TagStyle = {
 
 const TAG_STYLES: Record<BookTag, TagStyle> = {
   agilityDevops: {
-    label: "Agility & DevOps",
+    label: "Product & Delivery",
     glow: "var(--color-hue-amber)",
   },
   software: {
