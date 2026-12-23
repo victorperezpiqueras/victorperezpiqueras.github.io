@@ -137,34 +137,6 @@ function ExperienceBar({ experiences }: { experiences: ExperienceData[] }) {
           ))}
         </div>
       </div>
-
-      {/*
-        Legend. The old bar hid its labels below 768px and put the only copy of
-        the information behind a tap-triggered tooltip; this keeps every role
-        readable without interaction, at any width.
-      */}
-      <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-x-4 gap-y-2 p-0 sm:grid-cols-2">
-        {segments.map((segment) => (
-          <li key={segment.key} className="flex items-start gap-2 text-xs">
-            <span
-              aria-hidden="true"
-              className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-sm text-[0.6rem] text-white"
-              style={{ backgroundColor: segment.color }}
-            >
-              <CategoryIcon category={segment.category} />
-            </span>
-            <span className="min-w-0">
-              <span className="font-semibold text-content-1">
-                {segment.shortPosition}
-              </span>{" "}
-              <span className="text-content-3">
-                · {formatRange(segment.startDate, segment.endDate)} ·{" "}
-                {humanDuration(segment.ms)}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

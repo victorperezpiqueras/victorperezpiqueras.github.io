@@ -16,7 +16,7 @@ function AchievementItem({ achievement }: { achievement: AchievementData }) {
   return (
     <Card
       interactive={Boolean(achievement.url)}
-      className="isolate flex h-full flex-col overflow-hidden"
+      className="isolate flex h-full w-full flex-col overflow-hidden"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-2">
         {loading ? <MediaSkeleton className="absolute inset-0" /> : null}

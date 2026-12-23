@@ -17,6 +17,10 @@ The section SHALL show one card per achievement, newest first, with its image an
 - **THEN** the whole image is shown without cropping
 - **AND** wider images fill the frame
 
+#### Scenario: Card width
+- **WHEN** the gallery is displayed at any width
+- **THEN** every card fills its column, whatever the length of its title
+
 #### Scenario: Image loading
 - **WHEN** an achievement image has not loaded yet
 - **THEN** a loading spinner is shown in its place

@@ -224,6 +224,7 @@
     },
     {
       "title": "ProjectION",
+      "featured": true,
       "description": "Web application focused on giving the Product Owner and the software development team the tools to successfully manage software projects using an agile methodology. The project was developed for the Bachellors and Masters Thesis, and for the PhD Thesis.",
       "link": null,
       "demoFile": "projection",
@@ -274,7 +275,6 @@
     },
     {
       "title": "Summoner's Path",
-      "featured": true,
       "description": "Manual League of Legends ranked tracker that shows the LP still owed to the next league and projects where the ladder takes you at your current pace. Rank is typed in by hand or pulled from the Riot API, with a watchlist for the people you play with.",
       "link": "https://lol-elo-ladder.vercel.app",
       "isNotRepo": true,

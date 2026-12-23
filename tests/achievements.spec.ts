@@ -34,3 +34,23 @@ test("an achievement without a link is not a link", async ({ page }) => {
   await expect(item).toBeVisible();
   await expect(item.getByRole("link")).toHaveCount(0);
 });
+
+for (const width of [375, 768, 1280]) {
+  test.describe(`at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+
+    test("every card fills its column", async ({ page }) => {
+      const columns = page.getByRole("tabpanel").getByRole("listitem");
+      await expect(columns).toHaveCount(data.achievements.length);
+
+      const gaps = await columns.evaluateAll((items) =>
+        items.map(
+          (item) =>
+            item.getBoundingClientRect().width -
+            item.firstElementChild!.getBoundingClientRect().width,
+        ),
+      );
+      expect(gaps).toEqual(data.achievements.map(() => 0));
+    });
+  });
+}

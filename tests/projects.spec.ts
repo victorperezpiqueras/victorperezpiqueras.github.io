@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import {
   data,
   expect,
@@ -12,6 +12,18 @@ const card = (page: Page, title: string) =>
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
 
+/** Size at which a screenshot is drawn, whole, inside its image box. */
+const drawnSize = (image: Locator) =>
+  image.evaluate((node) => {
+    const { clientWidth, clientHeight, naturalWidth, naturalHeight } =
+      node as HTMLImageElement;
+    const scale = Math.min(
+      clientWidth / naturalWidth,
+      clientHeight / naturalHeight,
+    );
+    return { width: naturalWidth * scale, height: naturalHeight * scale };
+  });
+
 const recordVideoRequests = (page: Page) => {
   const urls: string[] = [];
   page.on("request", (request) => {
@@ -24,17 +36,13 @@ test.beforeEach(async ({ page }) => {
   await openSection(page, "projects");
 });
 
-test("projects are listed featured first, then newest first, with their image", async ({
+test("projects are listed newest first, featured or not, with their image", async ({
   page,
 }) => {
   const newestFirst = [...data.projects].reverse();
-  const ordered = [
-    ...newestFirst.filter((project) => project.featured),
-    ...newestFirst.filter((project) => !project.featured),
-  ];
 
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(
-    ordered.map((project) => project.title),
+    newestFirst.map((project) => project.title),
   );
   await expectImagesToLoad(page.getByRole("img", { name: / screenshot$/ }));
 });
@@ -167,4 +175,170 @@ test("a project without a link is not a link", async ({ page }) => {
 
   await expect(card(page, title)).toBeVisible();
   await expect(card(page, title).getByRole("link")).toHaveCount(0);
+});
+
+for (const { width, minWidth, minHeight } of [
+  { width: 375, minWidth: 230, minHeight: 145 },
+  { width: 768, minWidth: 624, minHeight: 280 },
+  { width: 1280, minWidth: 384, minHeight: 172 },
+]) {
+  test.describe(`previews at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+
+    test("are large and show the whole screenshot", async ({ page }) => {
+      const images = page.getByRole("img", { name: / screenshot$/ });
+      await expectImagesToLoad(images);
+
+      for (const image of await images.all()) {
+        await expect(image).toHaveCSS("object-fit", "contain");
+        const drawn = await drawnSize(image);
+        expect(drawn.width).toBeGreaterThanOrEqual(minWidth);
+        expect(drawn.height).toBeGreaterThanOrEqual(minHeight);
+      }
+    });
+  });
+}
+
+for (const { width, zoom } of [
+  { width: 768, zoom: 1 },
+  { width: 1280, zoom: 1.15 },
+  { width: 1440, zoom: 1.35 },
+]) {
+  test.describe(`hovering a card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test(`scales its preview by ${zoom} within the page`, async ({ page }) => {
+      const project = card(page, "PictoTrainer");
+      const image = project.getByAltText(/ screenshot$/);
+      await expectImagesToLoad(image);
+      const atRest = (await image.boundingBox())!;
+
+      await project.getByRole("heading").hover();
+
+      await expect(project.getByLabel("PictoTrainer demo")).toBeVisible();
+      // Below 1280px the whole card grows slightly instead.
+      const growth = zoom === 1 ? 1.02 : zoom;
+      await expect
+        .poll(async () => (await image.boundingBox())!.width / atRest.width)
+        .toBeCloseTo(growth, 2);
+      expect((await image.boundingBox())!.x).toBeGreaterThanOrEqual(0);
+      const contentWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(contentWidth).toBeLessThanOrEqual(width);
+    });
+  });
+}
+
+for (const width of [1280, 1440]) {
+  test.describe(`the details of a hovered card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test("stays in place and uncovered", async ({ page }) => {
+      const project = card(page, "PictoTrainer");
+      const next = card(page, "El Bombas");
+      const image = project.getByAltText(/ screenshot$/);
+      const description = project.getByRole("paragraph");
+      await expectImagesToLoad(page.getByRole("img", { name: / screenshot$/ }));
+      await project.scrollIntoViewIfNeeded();
+      const imageAtRest = (await image.boundingBox())!;
+      const textAtRest = await description.boundingBox();
+      const nextAtRest = await next.boundingBox();
+      const cardAtRest = (await project.boundingBox())!;
+
+      // The card's link lies over the text.
+      await description.hover({ force: true });
+      await expect
+        .poll(async () => (await image.boundingBox())!.width)
+        .toBeGreaterThan(imageAtRest.width * 1.14);
+
+      const enlarged = (await image.boundingBox())!;
+      expect(enlarged.x + enlarged.width).toBeLessThanOrEqual(textAtRest!.x);
+      expect(await description.boundingBox()).toEqual(textAtRest);
+      expect(await next.boundingBox()).toEqual(nextAtRest);
+
+      // Only the preview grows: right below the details is not the card.
+      await page.mouse.move(
+        textAtRest!.x + 20,
+        cardAtRest.y + cardAtRest.height + 5,
+      );
+      await expect(project.getByLabel("PictoTrainer demo")).toHaveCount(0);
+    });
+  });
+}
+
+for (const width of [1280, 1440]) {
+  test.describe(`the first card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test("grows its preview clear of the section tabs", async ({ page }) => {
+      const image = page.getByAltText(/ screenshot$/).first();
+      await expectImagesToLoad(image);
+      const atRest = (await image.boundingBox())!;
+
+      await page.getByRole("heading", { level: 3 }).first().hover();
+      await expect
+        .poll(async () => (await image.boundingBox())!.width / atRest.width)
+        .toBeCloseTo(width === 1440 ? 1.35 : 1.15, 2);
+
+      const panel = (await image.locator("..").boundingBox())!;
+      const tabs = (await page.getByRole("tablist").boundingBox())!;
+      expect(panel.y).toBeGreaterThan(tabs.y + tabs.height);
+    });
+  });
+}
+
+test("the still and the demo are never shown together", async ({
+  page,
+  isMobile,
+}) => {
+  const project = card(page, "Unfollower Finder");
+  const still = project.getByAltText(/ screenshot$/);
+  const demo = project.getByLabel("Unfollower Finder demo");
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\.mp4$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  if (isMobile) await project.getByRole("button", { name: "Preview" }).tap();
+  else await project.hover();
+
+  await expect(demo).toBeAttached();
+  await expect(demo).toBeHidden();
+  await expect(still).toBeVisible();
+  release();
+  await expect(demo).toBeVisible();
+  await expect(still).toBeHidden();
+});
+
+test("a project opens from its enlarged preview", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Phones have no hover");
+  const { title, link } = data.projects.find(
+    (project) => project.hasDemo && project.link,
+  )!;
+  const project = card(page, title);
+  const image = project.getByAltText(/ screenshot$/);
+  await expectImagesToLoad(image);
+  const atRest = (await image.boundingBox())!;
+  await image.hover({ force: true });
+  await expect
+    .poll(async () => (await image.boundingBox())!.width / atRest.width)
+    .toBeCloseTo(1.15, 2);
+
+  const popup = page.waitForEvent("popup");
+  // On the part of the preview that is outside the card at rest.
+  const box = (await image.boundingBox())!;
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.down();
+  await page.mouse.up();
+
+  await expect(await popup).toHaveURL(new URL(link!).href);
 });

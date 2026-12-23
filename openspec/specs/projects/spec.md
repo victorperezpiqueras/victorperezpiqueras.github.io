@@ -6,22 +6,41 @@ Defines the Projects section: the cards that present each project with its demo 
 ## Requirements
 
 ### Requirement: Project cards
-The section SHALL show one card per project, featured projects first and then the rest, each group newest first, with title, description, demo image and technology badges. The newest project is the last one in the content file.
+The section SHALL show one card per project, newest first, with title, description, demo image and technology badges. The newest project is the last one in the content file.
 
 #### Scenario: Project order
 - **WHEN** a project is added at the end of the project list in the content file
-- **THEN** its card is displayed before the other projects of its group, featured or not
+- **THEN** its card is displayed before the other projects, featured or not
 
 ### Requirement: Featured projects
-A project marked as featured in the content file SHALL be listed before the projects that are not, and its card SHALL stand out with a "Featured" label and a highlighted edge.
+A project marked as featured in the content file SHALL stand out with a "Featured" label and a highlighted edge on its card, and SHALL keep its place in the list.
 
 #### Scenario: Feature a project
 - **WHEN** a project is marked as featured in the content file
-- **THEN** its card is displayed before every project that is not featured, with the "Featured" label and a highlighted edge
+- **THEN** its card shows the "Featured" label and a highlighted edge, in the same position
 
 #### Scenario: Project that is not featured
 - **WHEN** a project is not marked as featured
-- **THEN** its card is displayed after the featured ones, without the label or the highlighted edge
+- **THEN** its card is displayed without the label or the highlighted edge
+
+### Requirement: Preview size
+A card SHALL show its whole demo image without cropping, above the text on phones and tablets and beside it on wider screens, and SHALL NOT make the page scroll sideways.
+
+#### Scenario: Preview at rest
+- **WHEN** a card is displayed
+- **THEN** its image is at least 624px wide on a 768px screen and at least 384px wide on a 1280px screen
+
+#### Scenario: Enlarge the preview on desktop
+- **WHEN** the visitor hovers a card with a mouse on a screen at least 1280px wide
+- **THEN** its preview grows to the left, up and down, over the cards around it, until it is 1.15 times larger, or 1.35 times on a screen at least 1440px wide
+- **AND** the rest of the card and the other cards keep their place and size, and the preview does not cover the text
+- **AND** with the page at the top, the preview of the first card stays clear of the section tabs
+- **AND** the preview returns to its size when the pointer leaves
+- **AND** clicking anywhere on the card or its enlarged preview opens the project link
+
+#### Scenario: Hover on narrower screens
+- **WHEN** the visitor hovers a card on a screen narrower than 1280px
+- **THEN** its preview is not enlarged beyond the card's own highlight
 
 ### Requirement: Animated demo preview
 A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens. The demo SHALL be a muted video that loops and plays inside the card, and SHALL NOT be downloaded before it is requested.
@@ -43,6 +62,10 @@ A card SHALL show a still image by default and its animated demo on request: whi
 #### Scenario: Demo that fails to load
 - **WHEN** the visitor requests a demo and its video cannot be loaded
 - **THEN** the still image remains displayed
+
+#### Scenario: Demo of another shape than the still image
+- **WHEN** a requested demo has loaded
+- **THEN** only the demo is visible, and until then only the still image is
 
 #### Scenario: Image loading
 - **WHEN** the demo image of a card has not loaded yet
