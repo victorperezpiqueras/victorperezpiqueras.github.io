@@ -55,7 +55,8 @@
       1
     )
     rotateZ(var(--book-lean, 0deg)) rotateY(0deg);
-  transition: transform var(--transition-duration-slow) var(--ease-out);
+  transition: transform calc(var(--transition-duration-slow) * 2)
+    var(--ease-out);
 }
 
 .book__face {
