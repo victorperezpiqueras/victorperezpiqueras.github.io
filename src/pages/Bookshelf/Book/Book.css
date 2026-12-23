@@ -55,7 +55,7 @@
       1
     )
     rotateZ(var(--book-lean, 0deg)) rotateY(0deg);
-  transition: transform calc(var(--transition-duration-slow) * 2)
+  transition: transform calc(var(--transition-duration-slow) * 4)
     var(--ease-out);
 }
 
