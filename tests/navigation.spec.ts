@@ -273,8 +273,12 @@ test("expanding a badge stack does not move the page", async ({
   isMobile,
 }) => {
   await page.goto("/");
-  const panel = page.locator("#panel-about");
-  const { y } = (await panel.boundingBox())!;
+  // Relative to the page, because Playwright can scroll it before a tap.
+  const panelTop = () =>
+    page
+      .locator("#panel-about")
+      .evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const top = await panelTop();
 
   for (const { label } of data.header.badgeStacks) {
     const stack = page.getByRole("list", { name: label });
@@ -282,7 +286,7 @@ test("expanding a badge stack does not move the page", async ({
     if (isMobile) await stack.getByRole("link").first().tap();
     else await stack.hover();
     await expectExpanded(stack, width);
-    expect((await panel.boundingBox())!.y).toBeCloseTo(y, 0);
+    expect(await panelTop()).toBeCloseTo(top, 0);
   }
 });
 
