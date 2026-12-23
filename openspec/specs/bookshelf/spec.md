@@ -19,10 +19,6 @@ The section SHALL group the books in labelled shelves, in this order: Agility & 
 - **WHEN** a book is tagged with one of the shelf topics
 - **THEN** it is displayed on that shelf
 
-#### Scenario: Highlight a shelf
-- **WHEN** the visitor hovers a shelf label
-- **THEN** the label and its shelf are enlarged
-
 ### Requirement: Level shelves
 The books SHALL stand on a board whose front edge is horizontal, all leaning to the left at the same angle.
 
@@ -74,14 +70,3 @@ Each book SHALL be drawn as a 3D volume that shows its title on the spine and re
 - **WHEN** a book was opened by a tap and the visitor taps outside it
 - **THEN** the book closes
 - **AND** if the tap was on another book, that one shows its cover
-
-### Requirement: Instructions fit the input
-The section SHALL explain how to see a cover and open a book in the terms of the visitor's main input.
-
-#### Scenario: Touch device
-- **WHEN** the main input of the device cannot hover
-- **THEN** the text explains tapping and does not mention hovering
-
-#### Scenario: Mouse
-- **WHEN** the main input of the device can hover
-- **THEN** the text explains hovering, focusing and selecting

@@ -20,7 +20,7 @@ const BOOK_LEAN = 15;
 const LEAN_RADIANS = (BOOK_LEAN * Math.PI) / 180;
 
 /** Thickness of the shelf board, in px — its front edge holds the title. */
-const PLANK_THICKNESS = 38;
+const PLANK_THICKNESS = 34;
 
 /** Horizontal gap between two leaning spines, in px. */
 const BOOK_GAP = 5;
@@ -31,7 +31,7 @@ const PLANK_OVERHANG = 28;
 /** How far the board sticks out in front of the spines, in px of depth. */
 const PLANK_LIP = 40;
 
-/** Slack around the projected scene for glows and hover states. */
+/** Slack around the projected scene for the light and open covers. */
 const SCENE_PADDING = 18;
 
 export type ShelfScene = {
@@ -128,7 +128,9 @@ export function measureScene(books: BookData[]): ShelfScene {
       "--plank-drop": px(plankDrop),
       "--plank-thickness": px(PLANK_THICKNESS),
       "--plank-rise": px(plankDepth * DEPTH_SHIFT.y),
-      "--plank-skew": `${-Math.atan(DEPTH_SHIFT.x / DEPTH_SHIFT.y)}rad`,
+      "--plank-run": px(plankDepth * DEPTH_SHIFT.x),
+      "--plank-side-skew": `${-Math.atan(DEPTH_SHIFT.y / DEPTH_SHIFT.x)}rad`,
+      "--plank-top-skew": `${-Math.atan(DEPTH_SHIFT.x / DEPTH_SHIFT.y)}rad`,
     },
     books: placedBooks,
   };

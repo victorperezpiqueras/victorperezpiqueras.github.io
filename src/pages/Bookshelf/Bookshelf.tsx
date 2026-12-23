@@ -1,7 +1,6 @@
 import { useMemo, type CSSProperties } from "react";
 import type { BookData, BookTag } from "../../models/BookData";
 import { useElementWidth } from "../../shared/hooks/useElementWidth";
-import { useIsTouch } from "../../shared/hooks/useMediaQuery";
 import { cx } from "../../shared/lib/cx";
 import ShelfBook from "./ShelfBook";
 import { measureScene, type ShelfScene } from "./shelfGeometry";
@@ -10,22 +9,22 @@ import "./Bookshelf.css";
 
 type TagStyle = {
   label: string;
-  /** Colour of the board's glow. */
+  /** Colour of the title and of the light around the board. */
   glow: string;
 };
 
 const TAG_STYLES: Record<BookTag, TagStyle> = {
   agilityDevops: {
     label: "Agility & DevOps",
-    glow: "rgb(251 191 36 / 0.5)",
+    glow: "var(--color-hue-amber)",
   },
   software: {
     label: "Software",
-    glow: "rgb(96 165 250 / 0.5)",
+    glow: "var(--color-hue-sky)",
   },
   pending: {
     label: "In Progress",
-    glow: "rgb(148 163 184 / 0.45)",
+    glow: "var(--color-content-2)",
   },
 };
 
@@ -71,11 +70,9 @@ function Shelf({
         <div className="shelf__stage">
           <div className="shelf__plank">
             <div className="shelf__plank-top" />
+            <div className="shelf__plank-side" />
             <div className="shelf__plank-front">
-              <h3 className="shelf__label">
-                {label}
-                <span className="shelf__count">{books.length}</span>
-              </h3>
+              <h3 className="shelf__label">{label}</h3>
             </div>
           </div>
           <ul className="shelf__row">
@@ -106,7 +103,6 @@ function Shelf({
 function Bookshelf({ books }: { books: BookData[] }) {
   const [containerRef, available] = useElementWidth<HTMLDivElement>();
   const openBook = useOpenBook();
-  const isTouch = useIsTouch();
 
   const groups = useMemo(
     () =>
@@ -132,13 +128,6 @@ function Bookshelf({ books }: { books: BookData[] }) {
         openBook.usingTouch && "bookshelf--touch",
       )}
     >
-      <p className="m-0 text-sm text-content-3">
-        Books that shaped how I work.{" "}
-        {isTouch
-          ? "Tap a book to see its cover; tap it again to open the publisher\u2019s page."
-          : "Hover or focus a book to open its cover; selecting one opens the publisher\u2019s page."}
-      </p>
-
       {groups.map((group) => (
         <section key={group.tag}>
           <Shelf

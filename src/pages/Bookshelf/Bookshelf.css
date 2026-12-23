@@ -8,9 +8,11 @@
  *  .shelf__stage       plain box whose bottom edge is the baseline.
  *  .shelf__row         the books: flex, bottom-aligned.
  *  .shelf__link        one book's link, and the area of the shelf that opens it.
- *  .shelf__plank       the board's front edge, a plain rectangle.
+ *  .shelf__plank       the board, a solid with three visible faces.
+ *  .shelf__plank-front its front edge, a plain rectangle.
  *  .shelf__label       the shelf's title, on that edge.
  *  .shelf__plank-top   its top surface, going back from that edge.
+ *  .shelf__plank-side  its right end, which joins the other two.
  *
  * The board uses the same oblique projection as the books (see Book.css), where
  * the edge that faces the reader is not distorted. That is what keeps it level.
@@ -19,12 +21,6 @@
 .shelf {
   position: relative;
   width: 100%;
-  transition: transform var(--transition-duration-base) var(--ease-out);
-}
-
-/* Hovering a label picks out its shelf: both grow. */
-.shelf:has(.shelf__label:hover) {
-  transform: scale(1.02);
 }
 
 .shelf__scene {
@@ -117,6 +113,23 @@
   left: var(--plank-left);
   width: var(--plank-w);
   height: var(--plank-thickness);
+  /* A filter, not a box shadow: it follows the outline of all three faces. */
+  filter: drop-shadow(0 0 1px var(--shelf-glow))
+    drop-shadow(0 0 14px --alpha(var(--shelf-glow) / 55%));
+}
+
+/* The faces are opaque and share one material, lit from above. */
+.shelf__plank-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-3),
+    var(--color-surface-2)
+  );
 }
 
 .shelf__plank-top {
@@ -126,63 +139,37 @@
   right: 0;
   height: var(--plank-rise);
   transform-origin: bottom left;
-  transform: skewX(var(--plank-skew));
+  transform: skewX(var(--plank-top-skew));
   background: linear-gradient(
     0deg,
-    rgb(226 232 240 / 0.55) 0%,
-    rgb(148 163 184 / 0.3) 55%,
-    rgb(148 163 184 / 0.12) 100%
+    var(--color-edge-strong),
+    var(--color-edge-subtle)
   );
 }
 
-.shelf__plank-front {
+.shelf__plank-side {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  border-radius: 0 0 3px 3px;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--plank-run);
+  transform-origin: top left;
+  transform: skewY(var(--plank-side-skew));
   background: linear-gradient(
-    180deg,
-    rgb(248 250 252 / 0.95) 0%,
-    rgb(203 213 225 / 0.9) 60%,
-    rgb(100 116 139 / 0.85) 100%
+    90deg,
+    var(--color-surface-1),
+    var(--color-surface-0)
   );
-  box-shadow: 0 6px 26px 4px var(--shelf-glow, rgb(255 255 255 / 0.4));
-  transition: box-shadow var(--transition-duration-base) var(--ease-out);
 }
 
 .shelf__label {
   margin: 0;
-  color: #0f172a;
+  color: var(--shelf-glow);
   /* The scene shrinks on phones, so the text grows to stay readable. */
-  font-size: max(18px, 13px / var(--scale, 1));
+  font-size: max(16px, 12px / var(--scale, 1));
+  font-weight: 500;
   line-height: 1;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-  text-shadow: 0 0 10px var(--shelf-glow);
-  transform-origin: left center;
-  transition: transform var(--transition-duration-base) var(--ease-out);
-}
-
-.shelf__label:hover {
-  transform: scale(1.1);
-}
-
-.shelf__count {
-  margin-left: 0.5em;
-  font-size: 0.8em;
-  font-weight: 400;
-}
-
-.shelf:hover .shelf__plank-front,
-.shelf:focus-within .shelf__plank-front {
-  box-shadow: 0 8px 40px 10px var(--shelf-glow, rgb(255 255 255 / 0.5));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shelf,
-  .shelf__label,
-  .shelf__plank-front {
-    transition: none;
-  }
+  text-shadow: 0 0 12px --alpha(var(--shelf-glow) / 60%);
 }

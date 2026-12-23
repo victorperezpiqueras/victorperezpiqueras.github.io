@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("books are placed on the shelf of their topic", async ({ page }) => {
-  await expect(page.getByRole("heading", { level: 3 })).toContainText(
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(
     SHELVES.map(({ label }) => label),
   );
 
@@ -80,7 +80,7 @@ test("tapping elsewhere closes the open book", async ({ page, isMobile }) => {
   await expect.poll(() => turn(first)).toBe(firstResting);
   await expect.poll(() => turn(second)).not.toBe(secondResting);
 
-  await page.getByText("Books that shaped how I work").tap();
+  await page.getByRole("heading", { level: 1 }).tap();
   await expect.poll(() => turn(second)).toBe(secondResting);
   expect(page.context().pages()).toHaveLength(1);
 });
@@ -121,17 +121,6 @@ test("the keyboard turns a book on focus and opens it with Enter", async ({
   await expect(await popup).toHaveURL(new URL(link).href);
 });
 
-test("the instructions fit the input", async ({ page, isMobile }) => {
-  const instructions = page.getByText("Books that shaped how I work");
-
-  await expect(instructions).toContainText(
-    isMobile ? /\btap\b/i : /\bhover\b/i,
-  );
-  await expect(instructions).not.toContainText(
-    isMobile ? /\bhover\b/i : /\btap\b/i,
-  );
-});
-
 test("hovering a book turns it", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones have no hover");
   const book = page.getByRole("link", { name: bookOn("software").title });
@@ -140,24 +129,6 @@ test("hovering a book turns it", async ({ page, isMobile }) => {
   await book.hover();
 
   await expect.poll(() => turn(book)).not.toBe(resting);
-});
-
-test("hovering a label enlarges it and its shelf", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "Phones have no hover");
-  const label = page.getByRole("heading", { name: "Software" });
-  const plank = shelf(page, "Software").locator(".shelf__plank");
-  const width = async (target: typeof label) =>
-    (await target.boundingBox())!.width;
-  const labelWidth = await width(label);
-  const plankWidth = await width(plank);
-
-  await label.hover();
-
-  await expect.poll(() => width(label)).toBeGreaterThan(labelWidth);
-  await expect.poll(() => width(plank)).toBeGreaterThan(plankWidth);
 });
 
 test("the title of a shelf is on its board", async ({ page }) => {
@@ -190,6 +161,27 @@ test("nothing cuts off the glow of a board", async ({ page }) => {
         return clipping;
       });
     expect(clippedBy).toEqual([]);
+  }
+});
+
+test("the faces of a board meet at its edges", async ({ page }) => {
+  for (const { label } of SHELVES) {
+    const box = async (face: string) =>
+      (await shelf(page, label)
+        .locator(`.shelf__plank-${face}`)
+        .boundingBox())!;
+    const [front, top, side] = [
+      await box("front"),
+      await box("top"),
+      await box("side"),
+    ];
+    expect(top.x).toBeCloseTo(front.x, 0);
+    expect(top.y + top.height).toBeCloseTo(front.y, 0);
+    expect(side.x).toBeCloseTo(front.x + front.width, 0);
+    expect(side.y + side.height).toBeCloseTo(front.y + front.height, 0);
+    // The far corner of the board belongs to both the top and the side.
+    expect(side.x + side.width).toBeCloseTo(top.x + top.width, 0);
+    expect(side.y).toBeCloseTo(top.y, 0);
   }
 });
 
@@ -320,7 +312,7 @@ test("a tap opens the book under the finger", async ({ page, isMobile }) => {
   const openBook = page.getByRole("link").filter({
     has: page.locator(".book--open"),
   });
-  const instructions = page.getByText("Books that shaped how I work");
+  const elsewhere = page.getByRole("heading", { level: 1 });
 
   for (const { title } of data.library) {
     const link = page.getByRole("link", { name: title });
@@ -331,7 +323,7 @@ test("a tap opens the book under the finger", async ({ page, isMobile }) => {
     await page.touchscreen.tap((top.x + bottom.x) / 2, (top.y + bottom.y) / 2);
     await expect(openBook).toHaveAttribute("aria-label", title);
 
-    await instructions.tap();
+    await elsewhere.tap();
     await expect(openBook).toHaveCount(0);
   }
 });
