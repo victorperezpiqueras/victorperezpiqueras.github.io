@@ -165,9 +165,10 @@ test("the front edge of the board is horizontal", async ({ page }) => {
     // The box around a sloping edge is taller than the edge itself.
     const { drawn, flat } = await front.evaluate((el: HTMLElement) => {
       const { width, height } = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
       return {
         drawn: height / width,
-        flat: el.offsetHeight / el.offsetWidth,
+        flat: parseFloat(style.height) / parseFloat(style.width),
       };
     });
     expect(drawn).toBeCloseTo(flat, 3);
@@ -184,9 +185,11 @@ for (const { label, tag } of SHELVES) {
     const titles = data.library
       .filter((book) => book.tags.includes(tag))
       .map((book) => book.title);
-    const row = shelf(page, label).getByRole("list");
-    await row.scrollIntoViewIfNeeded();
-    const { x, y, width, height } = (await row.boundingBox())!;
+    const links = shelf(page, label).getByRole("link");
+    await links.first().scrollIntoViewIfNeeded();
+    const { x, y, height } = (await links.first().boundingBox())!;
+    const last = (await links.last().boundingBox())!;
+    const end = last.x + last.width;
     const openBook = page.getByRole("link").filter({
       has: page.locator(".book--open"),
     });
@@ -204,8 +207,8 @@ for (const { label, tag } of SHELVES) {
       return opened;
     };
 
-    expect(await sweep(x + 1, x + width - 1)).toEqual(titles);
-    expect(await sweep(x + width - 1, x + 1)).toEqual([...titles].reverse());
+    expect(await sweep(x + 1, end - 1)).toEqual(titles);
+    expect(await sweep(end - 1, x + 1)).toEqual([...titles].reverse());
   });
 }
 
@@ -231,6 +234,74 @@ test("a click opens the page of the open book, even under another cover", async 
   await expect(await popup).toHaveURL(new URL(second.link).href);
 });
 
+/** Middle of the top and bottom edges of a spine, as drawn on screen. */
+const spineEnds = (link: Locator) =>
+  link.locator(".book__spine").evaluate((spine: HTMLElement) => {
+    // Zero-size markers, because a leaning spine's own box is wider than it.
+    const at = (top: string) => {
+      const marker = document.createElement("span");
+      marker.style.cssText = `position: absolute; left: 50%; top: ${top}`;
+      spine.append(marker);
+      const { x, y } = marker.getBoundingClientRect();
+      marker.remove();
+      return { x, y };
+    };
+    return { top: at("0%"), bottom: at("100%") };
+  });
+
+test("every book leans to the left at the same angle", async ({ page }) => {
+  for (const { title } of data.library) {
+    const { top, bottom } = await spineEnds(
+      page.getByRole("link", { name: title }),
+    );
+    const lean = Math.atan2(bottom.x - top.x, bottom.y - top.y);
+    expect((lean * 180) / Math.PI, title).toBeCloseTo(15, 0);
+  }
+});
+
+test("the area of a book follows its leaning spine", async ({ page }) => {
+  for (const { title } of data.library) {
+    const link = page.getByRole("link", { name: title });
+    await link.scrollIntoViewIfNeeded();
+    const { top, bottom } = await spineEnds(link);
+    for (const along of [0.05, 0.5, 0.95]) {
+      const hit = await page.evaluate(
+        ([x, y]) =>
+          document
+            .elementFromPoint(x, y)
+            ?.closest("a")
+            ?.getAttribute("aria-label"),
+        [
+          top.x + (bottom.x - top.x) * along,
+          top.y + (bottom.y - top.y) * along,
+        ],
+      );
+      expect(hit, `${title} at ${along}`).toBe(title);
+    }
+  }
+});
+
+test("a tap opens the book under the finger", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Tapping needs a touch screen");
+  const openBook = page.getByRole("link").filter({
+    has: page.locator(".book--open"),
+  });
+  const instructions = page.getByText("Books that shaped how I work");
+
+  for (const { title } of data.library) {
+    const link = page.getByRole("link", { name: title });
+    await link.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const { top, bottom } = await spineEnds(link);
+    await page.touchscreen.tap((top.x + bottom.x) / 2, (top.y + bottom.y) / 2);
+    await expect(openBook).toHaveAttribute("aria-label", title);
+
+    await instructions.tap();
+    await expect(openBook).toHaveCount(0);
+  }
+});
+
 test("books keep their real relative sizes", async ({ page }) => {
   const books = await Promise.all(
     data.library.map(async ({ title, size }) => {
@@ -247,18 +318,11 @@ test("books keep their real relative sizes", async ({ page }) => {
   );
 
   const pxPerMm = books[0].cover.height / books[0].size.heightMm;
-  for (const { size, cover } of books) {
+  for (const { size, thickness, cover } of books) {
     expect(cover.height / size.heightMm).toBeCloseTo(pxPerMm, 2);
     expect(cover.width / size.widthMm).toBeCloseTo(pxPerMm, 2);
+    expect(thickness / size.thicknessMm).toBeCloseTo(pxPerMm, 2);
   }
-
-  const byPages = [...books].sort((a, b) => a.size.pages - b.size.pages);
-  byPages.slice(1).forEach((book, index) => {
-    const thinner = byPages[index];
-    if (book.size.pages > thinner.size.pages) {
-      expect(book.thickness).toBeGreaterThan(thinner.thickness);
-    }
-  });
 });
 
 test("the title of every book fits its spine", async ({ page }) => {

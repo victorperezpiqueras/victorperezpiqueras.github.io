@@ -68,9 +68,18 @@
   position: relative;
 }
 
+/*
+ * The areas lean like the books, so at half height they lie to the left of the
+ * books' feet. The link is moved there too: assistive technology and automated
+ * clicks aim at the centre of its box, which must be in its own area.
+ */
 .shelf__link {
+  position: relative;
+  left: calc(var(--lean-shift) * -1);
   display: flex;
   align-items: flex-end;
+  box-sizing: border-box;
+  width: var(--area-w);
   height: 100%;
   /* Padding rather than a gap, so there is no dead space between two areas. */
   padding: 0 calc(var(--book-gap) / 2);
@@ -79,13 +88,17 @@
 
 /*
  * The area that opens a book: its resting position, over the full height of the
- * shelf. Areas lie above every book, so an open cover can't block the next one.
+ * shelf, slanted like the books. Areas lie above every book, so an open cover
+ * can't block the next one.
  */
 .shelf__link::after {
   content: "";
   position: absolute;
   inset: calc(var(--top-projection) * -1) 0 0;
   z-index: 200;
+  /* Slanted around the middle of the row, where the link is already in place. */
+  transform-origin: 0 calc(100% - var(--row-h) / 2);
+  transform: skewX(calc(var(--book-lean) * -1));
 }
 
 /* Nothing covers the side of the last book, so it belongs to its area. */
@@ -94,6 +107,7 @@
 }
 
 .shelf__link .book {
+  left: var(--lean-shift);
   pointer-events: none;
 }
 

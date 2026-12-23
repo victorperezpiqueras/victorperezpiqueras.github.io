@@ -41,8 +41,8 @@ fails `npm run typecheck` rather than breaking silently.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.
 - **Library** — `cover` is a filename in `src/assets/bookCovers/`. `size` is the
-  physical book: height and cover width in millimetres, and its page count, which
-  gives the thickness. In `spine`, `fontSize` and `start` (where the text begins,
+  physical book in millimetres: height, cover width and thickness (the width of
+  the spine, which booksellers list as the third dimension). In `spine`, `fontSize` and `start` (where the text begins,
   from the top) are percentages of the book's height. `npm test` checks that the
   text fits. See
   [`src/pages/Bookshelf/Book/bookGeometry.ts`](src/pages/Bookshelf/Book/bookGeometry.ts).

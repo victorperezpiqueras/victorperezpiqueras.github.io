@@ -7,6 +7,8 @@
  *   --spine-w     thickness
  *   --book-depth  front-to-back depth (= cover width)
  *   --depth-x/y   how far depth moves a point right and up on screen
+ * Whatever holds the book can also set:
+ *   --book-lean   angle the closed book leans at; upright by default
  *
  * Because every face is derived from those with `calc()`, changing a book's
  * dimensions in the data needs no CSS edits, and the ratios always match the
@@ -18,8 +20,9 @@
  * same size.
  *
  * `matrix3d` is that oblique projection: its third column adds the depth to x
- * and y. The spine sits at depth 0, so it stays an upright rectangle with its
- * foot on the board.
+ * and y. The spine sits at depth 0, so it stays an undistorted rectangle. The
+ * book leans to the left around its bottom left corner, which is the one that
+ * rests on the board.
  */
 
 .book {
@@ -31,7 +34,7 @@
   width: var(--spine-w);
   height: var(--book-h);
   transform-style: preserve-3d;
-  transform-origin: bottom center;
+  transform-origin: bottom left;
   transform: translate(0, 0)
     matrix3d(
       1,
@@ -51,7 +54,7 @@
       0,
       1
     )
-    rotateZ(0deg) rotateY(0deg);
+    rotateZ(var(--book-lean, 0deg)) rotateY(0deg);
   transition: transform var(--transition-duration-slow) var(--ease-out);
 }
 
@@ -116,13 +119,16 @@
 
 /*
  * Swing the book open so its cover faces the reader. `rotateY(-90deg)` puts the
- * cover plane flat to the reader, starting at the middle of the spine;
+ * cover plane flat to the reader, starting at the left edge of the spine;
  * `--open-shift` then moves it sideways. By default that centres the cover on
  * the closed book.
  */
 .book--open {
   z-index: 100;
-  transform: translate(var(--open-shift, calc(var(--half-depth) * -1)), -10px)
+  transform: translate(
+      var(--open-shift, calc((var(--spine-w) - var(--book-depth)) / 2)),
+      -10px
+    )
     matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) rotateZ(-4deg)
     rotateY(-90deg);
 }

@@ -24,19 +24,19 @@ The section SHALL group the books in labelled shelves, in this order: Agility & 
 - **THEN** the label and its shelf are enlarged
 
 ### Requirement: Level shelves
-The books SHALL stand upright on a board whose front edge is horizontal.
+The books SHALL stand on a board whose front edge is horizontal, all leaning to the left at the same angle.
 
 #### Scenario: Any screen size
 - **WHEN** the Bookshelf is opened on a mobile or a desktop viewport
 - **THEN** the front edge of every board is horizontal
+- **AND** every closed book leans to the left at the same angle, resting on the board
 
 ### Requirement: Books at real scale
-Each book SHALL be drawn from its real height, cover width and page count, at one scale shared by every book.
+Each book SHALL be drawn from its real height, cover width and thickness, at one scale shared by every book.
 
 #### Scenario: Relative sizes
 - **WHEN** two books are displayed
-- **THEN** their heights and cover widths keep the proportion of the physical books
-- **AND** the one with more pages is thicker
+- **THEN** their heights, cover widths and thicknesses keep the proportion of the physical books
 
 #### Scenario: Spine text
 - **WHEN** a book is displayed

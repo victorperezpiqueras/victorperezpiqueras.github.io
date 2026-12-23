@@ -3,12 +3,6 @@ import type { BookSize } from "../../../models/BookData";
 /** The one scale that turns real millimetres into px, shared by every book. */
 const PX_PER_MM = 1.2;
 
-/** Average thickness of a page (half a sheet of paper), in mm. */
-const PAGE_THICKNESS_MM = 0.055;
-
-/** Thickness of the front and back covers together, in mm. */
-const COVERS_THICKNESS_MM = 0.6;
-
 /**
  * How far one px of depth moves a point on screen: right by `x` and up by `y`.
  *
@@ -27,10 +21,14 @@ export type BookVolume = {
   thickness: number;
 };
 
-export function bookVolume({ heightMm, widthMm, pages }: BookSize): BookVolume {
+export function bookVolume({
+  heightMm,
+  widthMm,
+  thicknessMm,
+}: BookSize): BookVolume {
   return {
     height: heightMm * PX_PER_MM,
     depth: widthMm * PX_PER_MM,
-    thickness: (pages * PAGE_THICKNESS_MM + COVERS_THICKNESS_MM) * PX_PER_MM,
+    thickness: thicknessMm * PX_PER_MM,
   };
 }

@@ -426,9 +426,9 @@
       ],
       "cover": "book_phoenix.png",
       "size": {
-        "heightMm": 228,
-        "widthMm": 154,
-        "pages": 432
+        "heightMm": 231,
+        "widthMm": 163,
+        "thicknessMm": 32
       },
       "spine": {
         "text": "The Phoenix Project",
@@ -449,7 +449,7 @@
       "size": {
         "heightMm": 236,
         "widthMm": 162,
-        "pages": 352
+        "thicknessMm": 30
       },
       "spine": {
         "text": "The Unicorn Project",
@@ -470,7 +470,7 @@
       "size": {
         "heightMm": 228,
         "widthMm": 152,
-        "pages": 480
+        "thicknessMm": 27
       },
       "spine": {
         "text": "The DevOps Handbook",
@@ -492,7 +492,7 @@
       "size": {
         "heightMm": 235,
         "widthMm": 190,
-        "pages": 242
+        "thicknessMm": 14
       },
       "spine": {
         "text": "Fixing Your Scrum",
@@ -513,7 +513,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 178,
-        "pages": 224
+        "thicknessMm": 13
       },
       "spine": {
         "text": "THE PROFESSIONAL SCRUM TEAM",
@@ -535,7 +535,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 178,
-        "pages": 224
+        "thicknessMm": 13
       },
       "spine": {
         "text": "MASTERING PROFESSIONAL SCRUM",
@@ -557,7 +557,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 178,
-        "pages": 320
+        "thicknessMm": 20
       },
       "spine": {
         "text": "ZOMBIE SCRUM SURVIVAL GUIDE",
@@ -579,7 +579,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 178,
-        "pages": 208
+        "thicknessMm": 12
       },
       "spine": {
         "text": "THE PROFESSIONAL AGILE LEADER",
@@ -601,7 +601,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 178,
-        "pages": 384
+        "thicknessMm": 20
       },
       "spine": {
         "text": "THE PROFESSIONAL PRODUCT OWNER",
@@ -623,7 +623,7 @@
       "size": {
         "heightMm": 235,
         "widthMm": 178,
-        "pages": 464
+        "thicknessMm": 27
       },
       "spine": {
         "text": "PRACTICAL PRODUCT MANAGEMENT FOR PRODUCT OWNERS",
@@ -645,7 +645,7 @@
       "size": {
         "heightMm": 229,
         "widthMm": 152,
-        "pages": 308
+        "thicknessMm": 18
       },
       "spine": {
         "text": "When Will It Be Done?",
@@ -666,7 +666,7 @@
       "size": {
         "heightMm": 231,
         "widthMm": 177,
-        "pages": 464
+        "thicknessMm": 23
       },
       "spine": {
         "text": "Clean Code",
@@ -687,7 +687,7 @@
       "size": {
         "heightMm": 234,
         "widthMm": 191,
-        "pages": 352
+        "thicknessMm": 23
       },
       "spine": {
         "text": "The Pragmatic Programmer",
@@ -709,7 +709,7 @@
       "size": {
         "heightMm": 203,
         "widthMm": 165,
-        "pages": 190
+        "thicknessMm": 11
       },
       "spine": {
         "text": "A PHILOSOPHY OF SOFTWARE DESIGN",
@@ -731,7 +731,7 @@
       "size": {
         "heightMm": 226,
         "widthMm": 185,
-        "pages": 448
+        "thicknessMm": 25
       },
       "spine": {
         "text": "Adaptive Code",
@@ -754,7 +754,7 @@
       "size": {
         "heightMm": 232,
         "widthMm": 187,
-        "pages": 448
+        "thicknessMm": 20
       },
       "spine": {
         "text": "REFACTORING",
@@ -776,7 +776,7 @@
       "size": {
         "heightMm": 233,
         "widthMm": 178,
-        "pages": 122
+        "thicknessMm": 8
       },
       "spine": {
         "text": "Tidy First?",
@@ -797,7 +797,7 @@
       "size": {
         "heightMm": 254,
         "widthMm": 178,
-        "pages": 414
+        "thicknessMm": 27
       },
       "spine": {
         "text": "The Software Engineer's Guidebook",

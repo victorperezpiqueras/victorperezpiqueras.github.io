@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Tracks the one open book, whether a mouse, the keyboard or a tap opened it.
@@ -11,6 +11,12 @@ import { useCallback, useEffect, useState } from "react";
 export function useOpenBook() {
   const [usingTouch, setUsingTouch] = useState(false);
   const [openTitle, setOpenTitle] = useState<string | null>(null);
+  /**
+   * The book link exactly under the last tap or click. Chromium sends a tap to
+   * the link whose box looks nearest, and it ignores that the areas are slanted,
+   * so the target of a tap can be the book next to the one touched.
+   */
+  const pressedLink = useRef<Element | null>(null);
 
   useEffect(() => {
     const onPointerOver = (event: PointerEvent) => {
@@ -18,8 +24,9 @@ export function useOpenBook() {
     };
     // A scroll ends in `pointercancel`, so it doesn't close the open book.
     const onPointerUp = (event: PointerEvent) => {
-      const target = event.target as Element;
-      if (!target.closest(".shelf__link--open")) setOpenTitle(null);
+      const pressed = document.elementFromPoint(event.clientX, event.clientY);
+      pressedLink.current = pressed?.closest(".shelf__link") ?? null;
+      if (!pressed?.closest(".shelf__link--open")) setOpenTitle(null);
     };
     document.addEventListener("pointerover", onPointerOver);
     document.addEventListener("pointerup", onPointerUp);
@@ -37,5 +44,5 @@ export function useOpenBook() {
     [],
   );
 
-  return { usingTouch, openTitle, open, close };
+  return { usingTouch, openTitle, pressedLink, open, close };
 }

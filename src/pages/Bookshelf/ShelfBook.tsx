@@ -27,7 +27,23 @@ function ShelfBook({ book, placement, openBook }: ShelfBookProps) {
 
   const onClick = (event: MouseEvent) => {
     // `detail` is 0 when a keyboard, not a tap, activates the link.
-    if (openBook.usingTouch && !isOpen && event.detail > 0) {
+    const isTap = openBook.usingTouch && event.detail > 0;
+
+    // The browser chose the wrong neighbour: hand the tap to the touched book.
+    const pressed = openBook.pressedLink.current;
+    if (isTap && pressed && pressed !== event.currentTarget) {
+      event.preventDefault();
+      pressed.dispatchEvent(
+        new window.MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          detail: 1,
+        }),
+      );
+      return;
+    }
+
+    if (isTap && !isOpen) {
       event.preventDefault();
       openBook.open(title);
       return;
@@ -40,6 +56,7 @@ function ShelfBook({ book, placement, openBook }: ShelfBookProps) {
       className="shelf__item"
       style={
         {
+          "--area-w": `${placement.areaWidth}px`,
           "--open-shift": `${placement.openShift}px`,
           "--book-side": `${placement.side}px`,
         } as CSSProperties

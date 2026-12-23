@@ -1,10 +1,10 @@
-/** The physical book, as its publisher lists it. */
+/** The physical book, as its publisher or booksellers list it. */
 export type BookSize = {
   heightMm: number;
   /** Width of the cover. */
   widthMm: number;
-  /** Decides how thick the book is. */
-  pages: number;
+  /** Width of the spine. */
+  thicknessMm: number;
 };
 
 export type Spine = {
