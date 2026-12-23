@@ -1,16 +1,27 @@
+/** The physical book, as its publisher lists it. */
+export type BookSize = {
+  heightMm: number;
+  /** Width of the cover. */
+  widthMm: number;
+  /** Decides how thick the book is. */
+  pages: number;
+};
+
 export type Spine = {
   text: string;
   /** CSS colour of the spine face. */
+  background: string;
+  /** CSS colour of the text. */
   color: string;
-  /** CSS length — this is the book's real-world thickness. */
-  width: string;
-  fontSize: string;
-  fontFamily: string;
-  textColor: string;
+  /** CSS colour of the text's shadow, for text that needs more contrast. */
+  shadow?: string;
+  /** CSS font family. */
+  font: string;
   fontWeight?: string;
-  textShadow: string;
-  marginTitle: string;
-  marginTop: string;
+  /** Percentage of the book's height. */
+  fontSize: number;
+  /** Where the text starts, as a percentage of the height from the top. */
+  start: number;
 };
 
 /** Shelf group a book belongs to. */
@@ -18,19 +29,10 @@ export type BookTag = "agilityDevops" | "software" | "pending";
 
 export type BookData = {
   title: string;
-  cover: string;
-  /** CSS length — the book's real-world height. */
-  height: string;
-  /**
-   * CSS length — front-to-back depth (i.e. cover width). Optional; books
-   * without one use `DEFAULT_BOOK_DEPTH`. Set it to make a book's proportions
-   * match the physical copy more closely.
-   */
-  depth?: string;
-  spine: Spine;
   link: string;
   tags: BookTag[];
+  /** File name in `src/assets/bookCovers/`. */
+  cover: string;
+  size: BookSize;
+  spine: Spine;
 };
-
-/** Applied when a book declares no `depth`. */
-export const DEFAULT_BOOK_DEPTH = "190px";

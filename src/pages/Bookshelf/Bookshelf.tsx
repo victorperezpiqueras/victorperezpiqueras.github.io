@@ -3,18 +3,9 @@ import type { BookData, BookTag } from "../../models/BookData";
 import { useElementWidth } from "../../shared/hooks/useElementWidth";
 import { useIsTouch } from "../../shared/hooks/useMediaQuery";
 import { cx } from "../../shared/lib/cx";
-import Book from "./Book/Book";
-import {
-  BOOK_GAP,
-  BOOK_LEAN,
-  CAMERA,
-  measureScene,
-  PLANK_OVERHANG,
-  PLANK_THICKNESS,
-  SCENE_PADDING,
-  type SceneBox,
-} from "./shelfGeometry";
-import { useTouchReveal } from "./useTouchReveal";
+import ShelfBook from "./ShelfBook";
+import { measureScene, type ShelfScene } from "./shelfGeometry";
+import { useOpenBook } from "./useOpenBook";
 import "./Bookshelf.css";
 
 type TagStyle = {
@@ -46,60 +37,54 @@ const TAG_ORDER = Object.keys(TAG_STYLES) as BookTag[];
 
 type ShelfProps = {
   books: BookData[];
-  scene: SceneBox;
+  scene: ShelfScene;
   glow: string;
   /** Shared across every shelf so books are the same size throughout. */
   scale: number;
   /** Shared left offset, so all shelves line up as one bookcase. */
   offsetLeft: number;
-  touch: ReturnType<typeof useTouchReveal>;
+  openBook: ReturnType<typeof useOpenBook>;
 };
 
-function Shelf({ books, scene, glow, scale, offsetLeft, touch }: ShelfProps) {
+function Shelf({
+  books,
+  scene,
+  glow,
+  scale,
+  offsetLeft,
+  openBook,
+}: ShelfProps) {
   return (
     <div
       className="shelf"
       style={
         {
+          ...scene.cssVars,
           // The layout height is the *scaled* scene height, so shelves stack
           // naturally instead of needing negative margins.
           height: `${Math.round(scene.height * scale)}px`,
           "--scale": scale,
           "--scene-left": `${Math.round(offsetLeft)}px`,
-          "--scene-w": `${scene.width}px`,
-          "--scene-h": `${scene.height}px`,
-          "--scene-pad": `${SCENE_PADDING}px`,
-          "--content-w": `${scene.contentWidth}px`,
-          "--row-h": `${scene.rowHeight}px`,
-          "--lean-overhang": `${scene.leanOverhang}px`,
-          "--plank-depth": `${scene.plankDepth}px`,
-          "--baseline": `${scene.baselineOffset}px`,
-          "--book-gap": `${BOOK_GAP}px`,
-          "--plank-overhang": `${PLANK_OVERHANG}px`,
-          "--plank-thickness": `${PLANK_THICKNESS}px`,
-          "--cam-x": `${CAMERA.x}deg`,
-          "--cam-y": `${CAMERA.y}deg`,
-          "--book-lean": `${BOOK_LEAN}deg`,
           "--shelf-glow": glow,
         } as CSSProperties
       }
     >
       <div className="shelf__scene">
         <div className="shelf__stage">
+          <div className="shelf__plank" aria-hidden="true">
+            <div className="shelf__plank-top" />
+            <div className="shelf__plank-front" />
+          </div>
           <ul className="shelf__row">
-            {books.map((book) => (
-              <Book
+            {books.map((book, index) => (
+              <ShelfBook
                 key={book.title}
                 book={book}
-                usingTouch={touch.usingTouch}
-                revealed={touch.revealed === book.title}
-                onReveal={touch.reveal}
+                placement={scene.books[index]}
+                openBook={openBook}
               />
             ))}
           </ul>
-          <div className="shelf__plank" aria-hidden="true">
-            <div className="shelf__plank-front" />
-          </div>
         </div>
       </div>
     </div>
@@ -117,20 +102,18 @@ function Shelf({ books, scene, glow, scale, offsetLeft, touch }: ShelfProps) {
  */
 function Bookshelf({ books }: { books: BookData[] }) {
   const [containerRef, available] = useElementWidth<HTMLDivElement>();
-  const touch = useTouchReveal();
+  const openBook = useOpenBook();
   const isTouch = useIsTouch();
 
   const groups = useMemo(
     () =>
-      TAG_ORDER.map((tag) => {
-        const groupBooks = books.filter((book) => book.tags.includes(tag));
-        return {
-          tag,
-          style: TAG_STYLES[tag],
-          books: groupBooks,
-          scene: measureScene(groupBooks),
-        };
-      }).filter((group) => group.books.length > 0),
+      TAG_ORDER.map((tag) => ({
+        tag,
+        style: TAG_STYLES[tag],
+        books: books.filter((book) => book.tags.includes(tag)),
+      }))
+        .filter((group) => group.books.length > 0)
+        .map((group) => ({ ...group, scene: measureScene(group.books) })),
     [books],
   );
 
@@ -143,7 +126,7 @@ function Bookshelf({ books }: { books: BookData[] }) {
       ref={containerRef}
       className={cx(
         "bookshelf flex flex-col gap-5",
-        touch.usingTouch && "bookshelf--touch",
+        openBook.usingTouch && "bookshelf--touch",
       )}
     >
       <p className="m-0 text-sm text-content-3">
@@ -169,7 +152,7 @@ function Bookshelf({ books }: { books: BookData[] }) {
             glow={group.style.glow}
             scale={scale}
             offsetLeft={offsetLeft}
-            touch={touch}
+            openBook={openBook}
           />
         </section>
       ))}

@@ -1,48 +1,58 @@
 /*
  * One 3D book.
  *
- * All geometry is driven by three custom properties set from `data.json`:
- *   --book-h      the book's real height
- *   --spine-w     its real thickness
- *   --book-depth  its real front-to-back depth (= cover width)
+ * All geometry is driven by custom properties that Book.tsx works out from the
+ * book's real size:
+ *   --book-h      height
+ *   --spine-w     thickness
+ *   --book-depth  front-to-back depth (= cover width)
+ *   --depth-x/y   how far depth moves a point right and up on screen
  *
  * Because every face is derived from those with `calc()`, changing a book's
  * dimensions in the data needs no CSS edits, and the ratios always match the
- * physical book. The old version hard-coded `width: 45px` on the container and
- * `translateZ(95px)` (half of a hard-coded 190px depth) on the end faces, then
- * corrected the mismatch afterwards from JavaScript.
+ * physical book.
  *
- * Camera and lean are applied here, per book, so every book is its own 3D
- * rendering context. Two reasons:
- *   - identical transforms + no `perspective` means every book on the row is seen
- *     from exactly the same angle, at the same size;
- *   - a shared 3D context on the row swallows pointer events in Chromium, which
- *     would make the books un-hoverable.
+ * The projection is applied here, per book, so every book is its own 3D
+ * rendering context: a shared one swallows pointer events in Chromium. There is
+ * no `perspective`, so every book is seen from exactly the same angle, at the
+ * same size.
  *
- * `transform-origin: bottom center` is what keeps their feet on the board: the
- * base sits on the rotation axis of all three rotations, so it stays put.
+ * `matrix3d` is that oblique projection: its third column adds the depth to x
+ * and y. The spine sits at depth 0, so it stays an upright rectangle with its
+ * foot on the board.
  */
 
 .book {
   --half-depth: calc(var(--book-depth) / 2);
 
   position: relative;
+  display: block;
   flex: 0 0 auto;
   width: var(--spine-w);
   height: var(--book-h);
   transform-style: preserve-3d;
   transform-origin: bottom center;
-  transform: rotateX(var(--cam-x)) rotateZ(var(--book-lean))
-    rotateY(var(--cam-y));
+  transform: translate(0, 0)
+    matrix3d(
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      calc(var(--depth-x) * -1),
+      var(--depth-y),
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    )
+    rotateZ(0deg) rotateY(0deg);
   transition: transform var(--transition-duration-slow) var(--ease-out);
-}
-
-.book__link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  text-decoration: none;
 }
 
 .book__face {
@@ -63,9 +73,10 @@
 
 .book__spine-title {
   position: absolute;
-  top: 0;
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   font-weight: bold;
+  line-height: 1;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   text-size-adjust: none;
@@ -105,19 +116,15 @@
 
 /*
  * Swing the book open so its cover faces the reader. `rotateY(-90deg)` puts the
- * cover plane flat to the camera; shifting left by half the depth keeps the
- * opened cover roughly where the closed book was.
- *
- * After a tap only `.book--revealed` counts: phones can keep `:hover` and focus
- * on a book when the visitor taps elsewhere, which would leave it open.
+ * cover plane flat to the reader, starting at the middle of the spine;
+ * `--open-shift` then moves it sideways. By default that centres the cover on
+ * the closed book.
  */
-.book--revealed,
-.book:has(:focus-visible),
-.bookshelf:not(.bookshelf--touch) .book:hover,
-.bookshelf:not(.bookshelf--touch) .book:focus-within {
+.book--open {
   z-index: 100;
-  transform: translate3d(calc(var(--half-depth) * -1), -10px, 0) rotateX(0deg)
-    rotateZ(-4deg) rotateY(-90deg);
+  transform: translate(var(--open-shift, calc(var(--half-depth) * -1)), -10px)
+    matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) rotateZ(-4deg)
+    rotateY(-90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
