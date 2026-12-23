@@ -15,15 +15,15 @@ import { MediaSkeleton } from "../../shared/ui/Spinner";
 import { TechBadgeList } from "../../shared/ui/TechBadge";
 
 /**
- * On wide screens a hovered card grows to the left, up and down, over its
- * neighbours and into the page margin, so that its preview is larger while its
- * text stays in place. The zoom is limited by the margin available at each
- * width. `--grown-inset` is the area of the grown card: its media panel (26rem
- * wide, as tall as the card) scaled from the middle of its right edge.
+ * On wide screens the media panel of a hovered card grows to the left, up and
+ * down, over the neighbouring cards and into the page margin, while the rest of
+ * the card stays as it is. The zoom is limited by the margin available at each
+ * width. `--preview-inset` is the area of the grown panel (26rem wide, as tall as
+ * the card), which is scaled from the middle of its right edge.
  */
-const CARD_GROWTH = cx(
+const PREVIEW_GROWTH = cx(
   "[--preview-zoom:1] xl:hover:[--preview-zoom:1.15] min-[90rem]:hover:[--preview-zoom:1.35]",
-  "[--grown-inset:calc(50%*(1-var(--preview-zoom)))_0_calc(50%*(1-var(--preview-zoom)))_calc(26rem*(1-var(--preview-zoom)))]",
+  "[--preview-inset:calc(50%*(1-var(--preview-zoom)))_calc(100%-26rem)_calc(50%*(1-var(--preview-zoom)))_calc(26rem*(1-var(--preview-zoom)))]",
 );
 
 /**
@@ -61,22 +61,13 @@ function ProjectItem({ project }: { project: ProjectData }) {
       // would move the text.
       className={cx(
         "group isolate overflow-hidden xl:overflow-visible",
-        "xl:transition-[z-index] xl:duration-slow xl:focus-within:translate-y-0 xl:focus-within:scale-100 xl:hover:z-10 xl:hover:translate-y-0 xl:hover:scale-100",
-        CARD_GROWTH,
-        project.featured && "max-xl:ring-1 max-xl:ring-accent-500/40",
+        "xl:transition-[z-index,border-color,box-shadow] xl:duration-slow xl:focus-within:translate-y-0 xl:focus-within:scale-100 xl:hover:z-10 xl:hover:translate-y-0 xl:hover:scale-100",
+        PREVIEW_GROWTH,
+        project.featured && "ring-1 ring-accent-500/40",
       )}
       onPointerEnter={onHover(true)}
       onPointerLeave={onHover(false)}
     >
-      {/* The surface that grows, over the card's own. */}
-      <span
-        aria-hidden="true"
-        className={cx(
-          "absolute inset-(--grown-inset) -z-10 -m-px hidden rounded-lg border border-edge-subtle bg-surface-1 shadow-card transition-[inset,border-color,box-shadow] duration-slow ease-out group-focus-within:border-accent-500/60 group-hover:border-accent-500/60 group-hover:shadow-raised xl:block",
-          project.featured && "ring-1 ring-accent-500/40",
-        )}
-      />
-
       <div className="flex flex-col lg:flex-row">
         {/*
           The captures range from tall phone screenshots to wide architecture
@@ -86,7 +77,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
           height keeps its place while it loads.
         */}
         <div className="relative aspect-video w-full shrink-0 md:aspect-auto lg:w-[26rem] lg:self-stretch">
-          <div className="relative h-full w-full origin-right bg-surface-2 p-2 transition-[scale] duration-slow ease-out md:min-h-80 lg:min-h-0 xl:rounded-l-lg xl:group-hover:scale-(--preview-zoom)">
+          <div className="relative h-full w-full origin-right bg-surface-2 p-2 transition-[scale,border-radius,box-shadow] duration-slow ease-out md:min-h-80 lg:min-h-0 xl:rounded-l-lg xl:group-hover:scale-(--preview-zoom) xl:group-hover:rounded-lg xl:group-hover:shadow-raised xl:group-hover:ring-1 xl:group-hover:ring-accent-500/60">
             {stillLoading ? (
               <MediaSkeleton className="absolute inset-0" />
             ) : null}
@@ -166,13 +157,14 @@ function ProjectItem({ project }: { project: ProjectData }) {
             ) : null}
 
             {project.link ? (
-              // `after:` turns the whole card into the link's hit area.
+              // `after:` turns the whole card into the link's hit area, and
+              // `before:` adds the part of the grown preview outside it.
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackLink(project.link, "projects")}
-                className="min-w-0 text-content-1 no-underline after:absolute after:inset-(--grown-inset) after:content-[''] hover:text-accent-300"
+                className="min-w-0 text-content-1 no-underline after:absolute after:inset-0 after:content-[''] hover:text-accent-300 xl:before:absolute xl:before:inset-(--preview-inset) xl:before:content-['']"
               >
                 {project.title}
               </a>

@@ -32,10 +32,10 @@ A card SHALL show its whole demo image without cropping, above the text on phone
 
 #### Scenario: Enlarge the preview on desktop
 - **WHEN** the visitor hovers a card with a mouse on a screen at least 1280px wide
-- **THEN** the whole card grows to the left, up and down, over the cards around it, until its preview is 1.15 times larger, or 1.35 times on a screen at least 1440px wide
-- **AND** its text and the other cards stay in place, and the preview does not cover the text
-- **AND** the card returns to its size when the pointer leaves
-- **AND** clicking anywhere on the enlarged card opens the project link
+- **THEN** its preview grows to the left, up and down, over the cards around it, until it is 1.15 times larger, or 1.35 times on a screen at least 1440px wide
+- **AND** the rest of the card and the other cards keep their place and size, and the preview does not cover the text
+- **AND** the preview returns to its size when the pointer leaves
+- **AND** clicking anywhere on the card or its enlarged preview opens the project link
 
 #### Scenario: Hover on narrower screens
 - **WHEN** the visitor hovers a card on a screen narrower than 1280px

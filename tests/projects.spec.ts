@@ -236,7 +236,7 @@ for (const { width, zoom } of [
 }
 
 for (const width of [1280, 1440]) {
-  test.describe(`the text of a hovered card at ${width}px`, () => {
+  test.describe(`the details of a hovered card at ${width}px`, () => {
     test.skip(({ isMobile }) => isMobile, "Phones have no hover");
     test.use({ viewport: { width, height: 800 } });
 
@@ -250,6 +250,7 @@ for (const width of [1280, 1440]) {
       const imageAtRest = (await image.boundingBox())!;
       const textAtRest = await description.boundingBox();
       const nextAtRest = await next.boundingBox();
+      const cardAtRest = (await project.boundingBox())!;
 
       // The card's link lies over the text.
       await description.hover({ force: true });
@@ -261,6 +262,13 @@ for (const width of [1280, 1440]) {
       expect(enlarged.x + enlarged.width).toBeLessThanOrEqual(textAtRest!.x);
       expect(await description.boundingBox()).toEqual(textAtRest);
       expect(await next.boundingBox()).toEqual(nextAtRest);
+
+      // Only the preview grows: right below the details is not the card.
+      await page.mouse.move(
+        textAtRest!.x + 20,
+        cardAtRest.y + cardAtRest.height + 5,
+      );
+      await expect(project.getByLabel("PictoTrainer demo")).toHaveCount(0);
     });
   });
 }
