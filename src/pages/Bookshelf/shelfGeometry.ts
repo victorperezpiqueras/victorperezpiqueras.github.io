@@ -1,128 +1,137 @@
-import { DEFAULT_BOOK_DEPTH, type BookData } from "../../models/BookData";
+import type { BookData } from "../../models/BookData";
+import { bookVolume, DEPTH_SHIFT } from "./Book/bookGeometry";
 
 /**
  * Geometry of the 3D shelf.
  *
- * Every book's height, spine thickness and depth come from `data.json` in px, so
- * the *only* safe way to fit a shelf on a narrow screen is to scale the whole
- * scene uniformly — scaling axes independently would distort proportions that are
- * meant to match the physical books.
+ * Every book's size comes from its real dimensions, so the *only* safe way to
+ * fit a shelf on a narrow screen is to scale the whole scene uniformly — scaling
+ * axes independently would distort proportions that are meant to match the
+ * physical books.
  *
- * Three choices keep the scene coherent:
- *
- *  - the **camera** (`CAMERA`) is applied identically to every book and to the
- *    board, each in its own 3D context. Rotating the row as a whole instead would
- *    make books further along it recede, and Chromium loses pointer events inside
- *    a shared `preserve-3d` subtree;
- *  - the projection is **orthographic** (no `perspective` anywhere), so every
- *    book on the row is seen from exactly the same angle and at the same size,
- *    however far along the row it sits;
- *  - the camera has **no z-rotation**, so horizontal lines stay horizontal and
- *    the shelf reads as level. The tilt you see on the books is `BOOK_LEAN`, and
- *    it pivots on each book's *base*, which is why their feet stay on the board.
+ * The board is drawn with the same projection as the books (`DEPTH_SHIFT`):
+ * anything that runs along the shelf is horizontal on screen, and only depth
+ * moves a point right and up. The books lean, but the board stays level.
  */
 
-/** Applied to each book and the board. No z term — the shelf stays level. */
-export const CAMERA = { x: -10, y: -20 } as const;
+/** How far the books lean to the left, in degrees. */
+const BOOK_LEAN = 15;
 
-/** Lean of each book, in degrees, pivoting on its own base. */
-export const BOOK_LEAN = -15;
+const LEAN_RADIANS = (BOOK_LEAN * Math.PI) / 180;
 
-/** Thickness of the shelf board, in px — the front edge you actually see. */
-export const PLANK_THICKNESS = 14;
+/** Thickness of the shelf board, in px — its front edge holds the title. */
+const PLANK_THICKNESS = 34;
 
-/** Horizontal spacing between two spines, in px. */
-export const BOOK_GAP = 5;
+/** Horizontal gap between two leaning spines, in px. */
+const BOOK_GAP = 5;
 
 /** How far the board sticks out past the first and last book, in px. */
-export const PLANK_OVERHANG = 28;
+const PLANK_OVERHANG = 28;
 
-/** Slack around the projected scene so glows and hover states aren't clipped. */
-export const SCENE_PADDING = 18;
+/** How far the board sticks out in front of the spines, in px of depth. */
+const PLANK_LIP = 40;
 
-const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
-const sin = (degrees: number) => Math.abs(Math.sin(toRadians(degrees)));
+/** Slack around the projected scene for the light and open covers. */
+const SCENE_PADDING = 18;
 
-const px = (value: string | undefined, fallback: number) => {
-  const parsed = Number.parseFloat(value ?? "");
-  return Number.isFinite(parsed) ? parsed : fallback;
-};
-
-const DEFAULT_DEPTH = px(DEFAULT_BOOK_DEPTH, 190);
-
-export const bookDepth = (book: BookData) => px(book.depth, DEFAULT_DEPTH);
-
-export type SceneBox = {
+export type ShelfScene = {
   /** Projected width of the whole scene, in px (unscaled). */
   width: number;
   /** Projected height of the whole scene, in px (unscaled). */
   height: number;
-  /** Width of the row of books before any rotation, in px. */
-  contentWidth: number;
-  /** Tallest book, in px — this is the row's height. */
-  rowHeight: number;
-  /** Depth of the board, in px. */
-  plankDepth: number;
-  /** Distance from the scene's bottom edge up to the books' baseline, in px. */
-  baselineOffset: number;
-  /** Room the lean needs to the left of the row, in px. */
-  leanOverhang: number;
+  /** Lengths and angles that `Bookshelf.css` draws the shelf with. */
+  cssVars: Record<`--${string}`, string>;
+  /** One per book, in the same order. */
+  books: {
+    /** Width of the part of the shelf that opens the book, in px. */
+    areaWidth: number;
+    /** Moves the open cover sideways from the left of its spine, in px. */
+    openShift: number;
+    /** Projected width of the closed cover, in px. */
+    side: number;
+  }[];
 };
 
-/**
- * Projected bounding box of one shelf at scale 1.
- *
- * The allowances, each a plain projection of a known angle:
- *  - leaning a book by `BOOK_LEAN` swings its top `h · sin(lean)` to the left;
- *  - the camera's `y` turn projects the last cover `depth · sin y` to the right;
- *  - the camera's `x` tip shows `depth · sin x` of the top page block above the
- *    books, and the same amount of the board's surface below them;
- *  - pivoting on the base dips the outer bottom corner `w · sin(lean) / 2`.
- *
- * They are upper bounds on purpose: over-allowing costs a little whitespace,
- * under-allowing would clip a rotated cover.
- */
-export function measureScene(books: BookData[]): SceneBox {
-  if (books.length === 0) {
+/** Projected layout of one shelf with at least one book, at scale 1. */
+export function measureScene(books: BookData[]): ShelfScene {
+  const volumes = books.map((book) => bookVolume(book.size));
+
+  // A leaning spine takes up more of the shelf than its thickness.
+  const areaWidths = volumes.map(
+    ({ thickness }) => thickness / Math.cos(LEAN_RADIANS) + BOOK_GAP,
+  );
+  const contentWidth = areaWidths.reduce((sum, width) => sum + width, 0);
+  const rowHeight = Math.max(
+    ...volumes.map(
+      ({ height, thickness }) =>
+        height * Math.cos(LEAN_RADIANS) + thickness * Math.sin(LEAN_RADIANS),
+    ),
+  );
+  const maxDepth = Math.max(...volumes.map(({ depth }) => depth));
+
+  const topProjection = maxDepth * DEPTH_SHIFT.y;
+  const plankDrop = PLANK_LIP * DEPTH_SHIFT.y;
+  const plankDepth = maxDepth + PLANK_LIP;
+
+  // Where the scene starts and ends, measured from the left of the row. It has
+  // to be at least as wide as an open cover.
+  const plankLeft = -(PLANK_OVERHANG + PLANK_LIP * DEPTH_SHIFT.x);
+  // The top of the first book can lean out past the board.
+  const left = Math.min(
+    plankLeft,
+    BOOK_GAP / 2 - volumes[0].height * Math.sin(LEAN_RADIANS),
+  );
+  const right = Math.max(
+    contentWidth + PLANK_OVERHANG + maxDepth * DEPTH_SHIFT.x,
+    left + maxDepth,
+  );
+
+  let areaLeft = 0;
+  const placedBooks = volumes.map(({ depth }, index) => {
+    const areaWidth = areaWidths[index];
+    const bookLeft = areaLeft + BOOK_GAP / 2;
+    const center = areaLeft + areaWidth / 2;
+    areaLeft += areaWidth;
+    // Centred on the closed book, unless that would leave the scene.
+    const coverLeft = Math.min(
+      Math.max(center - depth / 2, left),
+      right - depth,
+    );
     return {
-      width: 1,
-      height: 1,
-      contentWidth: 1,
-      rowHeight: 1,
-      plankDepth: 1,
-      baselineOffset: 0,
-      leanOverhang: 0,
+      areaWidth,
+      openShift: coverLeft - bookLeft,
+      side: depth * DEPTH_SHIFT.x,
     };
-  }
+  });
 
-  const widths = books.map((book) => px(book.spine.width, 0));
-  const contentWidth =
-    widths.reduce((sum, width) => sum + width, 0) +
-    BOOK_GAP * Math.max(0, books.length - 1);
-
-  const maxWidth = Math.max(...widths);
-  const rowHeight = Math.max(...books.map((book) => px(book.height, 0)));
-  const plankDepth = Math.max(...books.map(bookDepth));
-
-  const leanOverhang = rowHeight * sin(BOOK_LEAN);
-  const baseDip = (maxWidth * sin(BOOK_LEAN)) / 2;
-  const coverProjection = plankDepth * sin(CAMERA.y);
-  const tipProjection = plankDepth * sin(CAMERA.x);
-  const plankProjection = tipProjection + PLANK_THICKNESS;
+  const px = (value: number) => `${value}px`;
+  const width = right - left + SCENE_PADDING * 2;
+  const height =
+    topProjection + rowHeight + plankDrop + PLANK_THICKNESS + SCENE_PADDING * 2;
 
   return {
-    width:
-      contentWidth +
-      leanOverhang +
-      coverProjection +
-      PLANK_OVERHANG * 2 +
-      SCENE_PADDING * 2,
-    height:
-      rowHeight + tipProjection + baseDip + plankProjection + SCENE_PADDING * 2,
-    contentWidth,
-    rowHeight,
-    plankDepth,
-    baselineOffset: plankProjection + baseDip + SCENE_PADDING,
-    leanOverhang,
+    width,
+    height,
+    cssVars: {
+      "--scene-w": px(width),
+      "--scene-h": px(height),
+      "--row-left": px(SCENE_PADDING - left),
+      "--content-w": px(contentWidth),
+      "--row-h": px(rowHeight),
+      "--top-projection": px(topProjection),
+      "--baseline": px(plankDrop + PLANK_THICKNESS + SCENE_PADDING),
+      "--book-gap": px(BOOK_GAP),
+      "--book-lean": `${-BOOK_LEAN}deg`,
+      "--lean-shift": px((rowHeight / 2) * Math.tan(LEAN_RADIANS)),
+      "--plank-left": px(plankLeft),
+      "--plank-w": px(contentWidth + PLANK_OVERHANG * 2),
+      "--plank-drop": px(plankDrop),
+      "--plank-thickness": px(PLANK_THICKNESS),
+      "--plank-rise": px(plankDepth * DEPTH_SHIFT.y),
+      "--plank-run": px(plankDepth * DEPTH_SHIFT.x),
+      "--plank-side-skew": `${-Math.atan(DEPTH_SHIFT.y / DEPTH_SHIFT.x)}rad`,
+      "--plank-top-skew": `${-Math.atan(DEPTH_SHIFT.x / DEPTH_SHIFT.y)}rad`,
+    },
+    books: placedBooks,
   };
 }

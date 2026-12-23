@@ -2,45 +2,25 @@
  * A shelf is a fixed-size 3D scene scaled uniformly to fit its column.
  *
  *  .shelf              layout box; its height is the *scaled* scene height, so
- *                      the next shelf sits directly below. (A `transform` doesn't
- *                      affect layout, which is why the old code clawed the space
- *                      back with `margin-top: -500px`.)
+ *                      the next shelf sits directly below, because a `transform`
+ *                      doesn't affect layout.
  *  .shelf__scene       the scene at its natural size, scaled by --scale.
  *  .shelf__stage       plain box whose bottom edge is the baseline.
  *  .shelf__row         the books: flex, bottom-aligned.
- *  .shelf__plank       the board's top surface, hinged on that baseline.
- *  .shelf__plank-front its front edge, folded back down to vertical.
+ *  .shelf__link        one book's link, and the area of the shelf that opens it.
+ *  .shelf__plank       the board, a solid with three visible faces.
+ *  .shelf__plank-front its front edge, a plain rectangle.
+ *  .shelf__label       the shelf's title, on that edge.
+ *  .shelf__plank-top   its top surface, going back from that edge.
+ *  .shelf__plank-side  its right end, which joins the other two.
  *
- * Each book and the board carry the camera themselves (see Book.css) — the row
- * is deliberately *not* a shared 3D context, both because Chromium loses pointer
- * events inside one and because per-element transforms guarantee every book is
- * seen from exactly the same angle.
- *
- * No `perspective` anywhere: the projection is orthographic on purpose, so two
- * books with the same dimensions look identical wherever they sit on the row. The
- * camera has no z-rotation either, so the board's back edge stays horizontal and
- * the shelf reads as level.
+ * The board uses the same oblique projection as the books (see Book.css), where
+ * the edge that faces the reader is not distorted. That is what keeps it level.
  */
 
 .shelf {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  transition: transform var(--transition-duration-base) var(--ease-out);
-}
-
-/* Hovering a label picks out its shelf: both grow. */
-.shelf-label {
-  transform-origin: left center;
-  transition: transform var(--transition-duration-base) var(--ease-out);
-}
-
-.shelf-label:hover {
-  transform: scale(1.1);
-}
-
-.shelf-label:hover + .shelf {
-  transform: scale(1.02);
 }
 
 .shelf__scene {
@@ -58,73 +38,138 @@
 .shelf__stage {
   position: absolute;
   bottom: var(--baseline);
-  left: calc(var(--scene-pad) + var(--lean-overhang));
+  left: var(--row-left);
   width: var(--content-w);
   height: var(--row-h);
 }
 
 .shelf__row {
   display: flex;
-  /* This one line replaces the per-book `bottom` offsets the old code computed
-     in a useEffect via document.getElementById. */
-  align-items: flex-end;
   height: 100%;
-  gap: var(--book-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.shelf__item {
+  position: relative;
+}
+
+/*
+ * The areas lean like the books, so at half height they lie to the left of the
+ * books' feet. The link is moved there too: assistive technology and automated
+ * clicks aim at the centre of its box, which must be in its own area.
+ */
+.shelf__link {
+  position: relative;
+  left: calc(var(--lean-shift) * -1);
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  width: var(--area-w);
+  height: 100%;
+  /* Padding rather than a gap, so there is no dead space between two areas. */
+  padding: 0 calc(var(--book-gap) / 2);
+  text-decoration: none;
+}
+
+/*
+ * The area that opens a book: its resting position, over the full height of the
+ * shelf, slanted like the books. Areas lie above every book, so an open cover
+ * can't block the next one.
+ */
+.shelf__link::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--top-projection) * -1) 0 0;
+  z-index: 200;
+  /* Slanted around the middle of the row, where the link is already in place. */
+  transform-origin: 0 calc(100% - var(--row-h) / 2);
+  transform: skewX(calc(var(--book-lean) * -1));
+}
+
+/* Nothing covers the side of the last book, so it belongs to its area. */
+.shelf__item:last-child .shelf__link::after {
+  right: calc(var(--book-side) * -1);
+}
+
+.shelf__link .book {
+  left: var(--lean-shift);
+  pointer-events: none;
+}
+
+/*
+ * A second tap opens the page, and it can land anywhere on the visible cover,
+ * so after a tap the open book lies above the areas.
+ */
+.bookshelf--touch .shelf__link .book--open {
+  z-index: 300;
+  pointer-events: auto;
+}
+
 .shelf__plank {
   position: absolute;
-  /* Hinged on the row's baseline: the surface the books stand on *is* their
-     baseline, so no offset needs tuning. */
-  top: 100%;
-  left: calc(var(--plank-overhang) * -1);
-  right: calc(var(--plank-overhang) * -1);
-  height: var(--plank-depth);
-  transform-origin: center top;
-  /* Same camera as the books, then laid flat. The hinge sits on the rotation
-     axis of both camera rotations, so the board's back edge stays exactly on the
-     baseline and stays horizontal. */
-  transform: rotateX(var(--cam-x)) rotateY(var(--cam-y)) rotateX(90deg);
-  transform-style: preserve-3d;
-  background: linear-gradient(
-    180deg,
-    rgb(226 232 240 / 0.55) 0%,
-    rgb(148 163 184 / 0.16) 55%,
-    rgb(148 163 184 / 0) 100%
-  );
+  top: calc(100% + var(--plank-drop));
+  left: var(--plank-left);
+  width: var(--plank-w);
+  height: var(--plank-thickness);
+  /* A filter, not a box shadow: it follows the outline of all three faces. */
+  filter: drop-shadow(0 0 1px var(--shelf-glow))
+    drop-shadow(0 0 14px --alpha(var(--shelf-glow) / 55%));
 }
 
+/* The faces are opaque and share one material, lit from above. */
 .shelf__plank-front {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: var(--plank-thickness);
-  transform-origin: center top;
-  transform: rotateX(-90deg);
-  border-radius: 0 0 3px 3px;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(
     180deg,
-    rgb(248 250 252 / 0.95) 0%,
-    rgb(203 213 225 / 0.9) 60%,
-    rgb(100 116 139 / 0.85) 100%
+    var(--color-surface-3),
+    var(--color-surface-2)
   );
-  box-shadow: 0 6px 26px 4px var(--shelf-glow, rgb(255 255 255 / 0.4));
-  transition: box-shadow var(--transition-duration-base) var(--ease-out);
 }
 
-.shelf:hover .shelf__plank-front,
-.shelf:focus-within .shelf__plank-front {
-  box-shadow: 0 8px 40px 10px var(--shelf-glow, rgb(255 255 255 / 0.5));
+.shelf__plank-top {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: var(--plank-rise);
+  transform-origin: bottom left;
+  transform: skewX(var(--plank-top-skew));
+  background: linear-gradient(
+    0deg,
+    var(--color-edge-strong),
+    var(--color-edge-subtle)
+  );
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .shelf,
-  .shelf-label,
-  .shelf__plank-front {
-    transition: none;
-  }
+.shelf__plank-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--plank-run);
+  transform-origin: top left;
+  transform: skewY(var(--plank-side-skew));
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-1),
+    var(--color-surface-0)
+  );
+}
+
+.shelf__label {
+  margin: 0;
+  color: var(--shelf-glow);
+  /* The scene shrinks on phones, so the text grows to stay readable. */
+  font-size: max(16px, 12px / var(--scale, 1));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 0 12px --alpha(var(--shelf-glow) / 60%);
 }

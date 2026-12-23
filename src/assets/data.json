@@ -71,7 +71,11 @@
             "position": "Software Engineer (Internship)",
             "shortPosition": "Intern",
             "description": "Full stack development of a web application for real-time home sensor management and monitoring.",
-            "labels": ["angular", "flask", "python"],
+            "labels": [
+              "angular",
+              "flask",
+              "python"
+            ],
             "color": "#818990",
             "type": "dev",
             "category": "internship"
@@ -82,7 +86,12 @@
             "position": "Software Engineer (Internship)",
             "shortPosition": "Intern",
             "description": "Full stack development of a web application for the creation and management of dynamic forms to control incidents in companies.",
-            "labels": ["angular", "aws", "serverless", "python"],
+            "labels": [
+              "angular",
+              "aws",
+              "serverless",
+              "python"
+            ],
             "color": "#818990",
             "type": "dev",
             "category": "internship"
@@ -98,7 +107,9 @@
             "position": "Researcher",
             "shortPosition": "R&D",
             "description": "Designed and evaluated multi-objective optimization algorithms as part of R&D projects, using Python, Pandas, Numpy and Matplotlib.",
-            "labels": ["python"],
+            "labels": [
+              "python"
+            ],
             "color": "#0DCAF0",
             "type": "rdi",
             "category": "rdi"
@@ -114,7 +125,12 @@
             "position": "Software Engineer & Scrum Master",
             "shortPosition": "SE+SM",
             "description": "At TMConnected, I contributed to the development of the MCO railway maintenance platform, a high-volume cloud SaaS used by 1,500+ users across 160+ companies, monitoring over 1,000 machines and processing millions of annual cloud events across AWS Lambda, multi-terabyte S3 storage, and extensive reporting pipelines. I delivered new product modules using AWS, Python, microservices, ETLs, Angular, and microfrontends, and led key initiatives such as a near real-time notification service handling 800k+ logs per year and a maintenance management module built with microfrontends and hexagonal architecture to improve scalability and maintainability. I introduced feature flags and CI/CD improvements that reduced delivery times from months to weeks, and as Scrum Master, I strengthened engineering practices by facilitating agile ceremonies, coaching developers, establishing flow metrics, promoting pair programming, and adding unit-testing foundations to enhance the reliability of a core revenue-generating product.",
-            "labels": ["angular", "aws", "serverless", "python"],
+            "labels": [
+              "angular",
+              "aws",
+              "serverless",
+              "python"
+            ],
             "color": "#3183FD",
             "type": "dev",
             "category": "dev"
@@ -130,7 +146,13 @@
             "position": "Senior Software Engineer",
             "shortPosition": "Senior SE",
             "description": "I led the technical development of a serverless web and mobile application for technical assistance services, transforming a prototype into a production-ready product using Python, Angular, and Flutter. I improved reliability by refactoring the subscription and billing workflow, resolving critical bugs, standardizing backend and frontend structures, and implementing CI/CD pipelines for all components, including automated Google Play releases, enabling weekly, minutes-to-production deployments. I also directed the creation of a new billing platform designed from scratch with Python, Angular, and AWS CDK, applying hexagonal architecture, achieving over 80% test coverage, automating its cloud infrastructure, and delivering an integration-ready API for invoice synchronization with public administration systems. Across both products, I took ownership of architecture, backlog refinement, engineering standards, and CI/CD workflows.",
-            "labels": ["angular", "flutter", "aws", "serverless", "python"],
+            "labels": [
+              "angular",
+              "flutter",
+              "aws",
+              "serverless",
+              "python"
+            ],
             "color": "#0E9F6E",
             "type": "dev",
             "category": "dev"
@@ -146,7 +168,10 @@
             "position": "Software Engineer",
             "shortPosition": "SE",
             "description": "In Progress...",
-            "labels": ["aws", "python"],
+            "labels": [
+              "aws",
+              "python"
+            ],
             "color": "#ffd000",
             "type": "dev",
             "category": "dev"
@@ -188,7 +213,14 @@
       "link": "https://github.com/victorperezpiqueras/bombergame",
       "demoFile": "elbombas",
       "hasDemo": true,
-      "tags": ["javascript", "html", "css", "bootstrap", "nodejs", "mongodb"]
+      "tags": [
+        "javascript",
+        "html",
+        "css",
+        "bootstrap",
+        "nodejs",
+        "mongodb"
+      ]
     },
     {
       "title": "PictoTrainer",
@@ -196,7 +228,11 @@
       "link": "https://github.com/victorperezpiqueras/PictoTrainer",
       "demoFile": "pictotrainer",
       "hasDemo": true,
-      "tags": ["angular", "nodejs", "mysql"]
+      "tags": [
+        "angular",
+        "nodejs",
+        "mysql"
+      ]
     },
     {
       "title": "X-Wing VR",
@@ -204,7 +240,10 @@
       "link": null,
       "demoFile": "xwing",
       "hasDemo": true,
-      "tags": ["ue4", "cardboard"]
+      "tags": [
+        "ue4",
+        "cardboard"
+      ]
     },
     {
       "title": "World in Miniature",
@@ -212,7 +251,10 @@
       "link": "https://github.com/victorperezpiqueras/VIVE_WorldInMiniature",
       "demoFile": "wim",
       "hasDemo": true,
-      "tags": ["ue4", "vive"]
+      "tags": [
+        "ue4",
+        "vive"
+      ]
     },
     {
       "title": "PuerTICas",
@@ -220,7 +262,13 @@
       "link": "https://github.com/NiceUCs/puerTICas",
       "demoFile": "puerticas",
       "hasDemo": true,
-      "tags": ["angular", "serverless", "aws", "python", "raspberrypi3"]
+      "tags": [
+        "angular",
+        "serverless",
+        "aws",
+        "python",
+        "raspberrypi3"
+      ]
     },
     {
       "title": "ProjectION",
@@ -229,14 +277,25 @@
       "link": null,
       "demoFile": "projection",
       "hasDemo": true,
-      "tags": ["angular", "nodejs", "mysql", "aws", "python", "flask"]
+      "tags": [
+        "angular",
+        "nodejs",
+        "mysql",
+        "aws",
+        "python",
+        "flask"
+      ]
     },
     {
       "title": "Journal Paper AutoChecker",
       "description": "Track the status of your research papers by scraping them daily, and notifies you via email/Telegram when there are updates.",
       "link": "https://github.com/victorperezpiqueras/journal-paper-auto-checker",
       "demoFile": "journal_paper_autochecker",
-      "tags": ["python", "aws", "serverless"]
+      "tags": [
+        "python",
+        "aws",
+        "serverless"
+      ]
     },
     {
       "title": "Development Analyzer",
@@ -244,7 +303,11 @@
       "link": "https://github.com/victorperezpiqueras/development-analyzer",
       "demoFile": "development_analyzer",
       "hasDemo": true,
-      "tags": ["python", "aws", "serverless"]
+      "tags": [
+        "python",
+        "aws",
+        "serverless"
+      ]
     },
     {
       "title": "Unfollower Finder",
@@ -252,7 +315,10 @@
       "link": "https://github.com/victorperezpiqueras/unfollower-finder",
       "demoFile": "unfollower_finder",
       "hasDemo": true,
-      "tags": ["svelte", "tailwind"]
+      "tags": [
+        "svelte",
+        "tailwind"
+      ]
     },
     {
       "title": "Clash Tactics",
@@ -262,7 +328,11 @@
       "isNotRepo": true,
       "demoFile": "clash_tactics",
       "hasDemo": true,
-      "tags": ["python", "aws", "flutter"]
+      "tags": [
+        "python",
+        "aws",
+        "flutter"
+      ]
     },
     {
       "title": "Guerra de Invierno",
@@ -271,7 +341,11 @@
       "link": "https://board-wargames-web.vercel.app",
       "isNotRepo": true,
       "demoFile": "guerra_de_invierno",
-      "tags": ["typescript", "react", "supabase"]
+      "tags": [
+        "typescript",
+        "react",
+        "supabase"
+      ]
     },
     {
       "title": "Summoner's Path",
@@ -279,7 +353,12 @@
       "link": "https://lol-elo-ladder.vercel.app",
       "isNotRepo": true,
       "demoFile": "summoners_path",
-      "tags": ["nextjs", "typescript", "tailwind", "supabase"]
+      "tags": [
+        "nextjs",
+        "typescript",
+        "tailwind",
+        "supabase"
+      ]
     }
   ],
   "achievements": [
@@ -341,325 +420,393 @@
   "library": [
     {
       "title": "The Phoenix Project",
+      "link": "https://itrevolution.com/the-phoenix-project/",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_phoenix.png",
-      "height": "280px",
+      "size": {
+        "heightMm": 231,
+        "widthMm": 163,
+        "thicknessMm": 32
+      },
       "spine": {
         "text": "The Phoenix Project",
-        "color": "white",
-        "width": "50px",
-        "fontSize": "1.2em",
-        "fontFamily": "monospace",
-        "textColor": "black",
-        "textShadow": "1px 1px #ffffff",
-        "marginTitle": "8px",
-        "marginTop": "35px"
-      },
-      "link": "https://itrevolution.com/the-phoenix-project/",
-      "tags": ["agilityDevops"]
+        "background": "white",
+        "color": "black",
+        "font": "monospace",
+        "fontSize": 6,
+        "start": 13
+      }
     },
     {
       "title": "The Unicorn Project",
+      "link": "https://itrevolution.com/the-unicorn-project/",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_unicorn.jpg",
-      "height": "290px",
+      "size": {
+        "heightMm": 236,
+        "widthMm": 162,
+        "thicknessMm": 30
+      },
       "spine": {
         "text": "The Unicorn Project",
-        "color": "rgb(226, 226, 226)",
-        "width": "50px",
-        "fontSize": "1.2em",
-        "fontFamily": "monospace",
-        "textColor": "rgb(228, 0, 190)",
-        "textShadow": null,
-        "marginTitle": "8px",
-        "marginTop": "35px"
-      },
-      "link": "https://itrevolution.com/the-unicorn-project/",
-      "tags": ["agilityDevops"]
+        "background": "rgb(226, 226, 226)",
+        "color": "rgb(228, 0, 190)",
+        "font": "monospace",
+        "fontSize": 5.5,
+        "start": 13
+      }
     },
     {
       "title": "The DevOps Handbook",
+      "link": "https://www.amazon.com/DevOps-Handbook-World-Class-Reliability-Organizations/dp/1942788002",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_devops.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 228,
+        "widthMm": 152,
+        "thicknessMm": 27
+      },
       "spine": {
         "text": "The DevOps Handbook",
-        "color": "rgb(255, 187, 0)",
-        "width": "40px",
-        "fontSize": "1.1em",
-        "fontFamily": "monospace",
-        "textColor": "rgb(255, 255, 255)",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "5px",
-        "marginTop": "20px"
-      },
-      "link": "https://www.amazon.com/DevOps-Handbook-World-Class-Reliability-Organizations/dp/1942788002",
-      "tags": ["agilityDevops"]
+        "background": "rgb(255, 187, 0)",
+        "color": "rgb(255, 255, 255)",
+        "shadow": "#000000",
+        "font": "monospace",
+        "fontSize": 6,
+        "start": 8
+      }
     },
     {
       "title": "Fixing Your Scrum: Practical Solutions to Common Scrum Problems",
+      "link": "https://www.amazon.com/Fixing-Your-Scrum-Practical-Solutions/dp/1680506978",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_fixing_your_scrum.jpg",
-      "height": "270px",
+      "size": {
+        "heightMm": 235,
+        "widthMm": 190,
+        "thicknessMm": 14
+      },
       "spine": {
         "text": "Fixing Your Scrum",
-        "color": "#fff",
-        "width": "20px",
-        "fontSize": "0.8em",
-        "fontFamily": "monospace",
-        "textColor": "black",
-        "marginTitle": "-1px",
-        "marginTop": "50px"
-      },
-      "link": "https://www.amazon.com/Fixing-Your-Scrum-Practical-Solutions/dp/1680506978",
-      "tags": ["agilityDevops"]
+        "background": "#fff",
+        "color": "black",
+        "font": "monospace",
+        "fontSize": 4.2,
+        "start": 19
+      }
     },
     {
       "title": "The Professional Scrum Team",
+      "link": "https://www.scrum.org/resources/professional-scrum-team",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_prof_scrum_team.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 178,
+        "thicknessMm": 13
+      },
       "spine": {
         "text": "THE PROFESSIONAL SCRUM TEAM",
-        "color": "#5DBD59",
-        "width": "20px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "white",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "0px",
-        "marginTop": "40px"
-      },
-      "link": "https://www.scrum.org/resources/professional-scrum-team",
-      "tags": ["agilityDevops"]
+        "background": "#5DBD59",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 3.8,
+        "start": 13
+      }
     },
     {
       "title": "Mastering Professional Scrum",
+      "link": "https://www.scrum.org/resources/mastering-professional-scrum-book",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_mastering_prof_scrum.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 178,
+        "thicknessMm": 13
+      },
       "spine": {
         "text": "MASTERING PROFESSIONAL SCRUM",
-        "color": "#D05F25",
-        "width": "20px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "white",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "0px",
-        "marginTop": "40px"
-      },
-      "link": "https://www.scrum.org/resources/mastering-professional-scrum-book",
-      "tags": ["agilityDevops"]
+        "background": "#D05F25",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 3.6,
+        "start": 13
+      }
     },
     {
       "title": "Zombie Scrum Survival Guide",
+      "link": "https://www.scrum.org/resources/zombie-scrum-survival-guide",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_zombie_scrum_survival_guide.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 178,
+        "thicknessMm": 20
+      },
       "spine": {
         "text": "ZOMBIE SCRUM SURVIVAL GUIDE",
-        "color": "#FCEF00",
-        "width": "30px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "#fff",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "5px",
-        "marginTop": "20px"
-      },
-      "link": "https://www.scrum.org/resources/zombie-scrum-survival-guide",
-      "tags": ["agilityDevops"]
+        "background": "#FCEF00",
+        "color": "#fff",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 4,
+        "start": 9
+      }
     },
     {
       "title": "The Professional Agile Leaders",
+      "link": "https://www.scrum.org/resources/professional-agile-leader",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_professional_agile_leader.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 178,
+        "thicknessMm": 12
+      },
       "spine": {
         "text": "THE PROFESSIONAL AGILE LEADER",
-        "color": "#2E92B6",
-        "width": "20px",
-        "fontSize": "0.5em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "white",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "0px",
-        "marginTop": "40px"
-      },
-      "link": "https://www.scrum.org/resources/professional-agile-leader",
-      "tags": ["agilityDevops"]
+        "background": "#2E92B6",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 3.4,
+        "start": 13
+      }
     },
     {
       "title": "The Professional Product Owner",
+      "link": "https://www.scrum.org/resources/professional-scrum-product-owner-book",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_professional_product_owner.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 178,
+        "thicknessMm": 20
+      },
       "spine": {
         "text": "THE PROFESSIONAL PRODUCT OWNER",
-        "color": "#7C1569",
-        "width": "30px",
-        "fontSize": "0.5em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "#fff",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "5px",
-        "marginTop": "20px"
-      },
-      "link": "https://www.scrum.org/resources/professional-scrum-product-owner-book",
-      "tags": ["agilityDevops"]
+        "background": "#7C1569",
+        "color": "#fff",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 3.8,
+        "start": 9
+      }
     },
     {
       "title": "Practical Product Management for Product Owners",
+      "link": "https://www.scrum.org/resources/practical-product-management-for-product-owners",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_practical_product_management.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 235,
+        "widthMm": 178,
+        "thicknessMm": 27
+      },
       "spine": {
         "text": "PRACTICAL PRODUCT MANAGEMENT FOR PRODUCT OWNERS",
-        "color": "#9B2012",
-        "width": "32px",
-        "fontSize": "0.4em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "#fff",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "8px",
-        "marginTop": "15px"
-      },
-      "link": "https://www.scrum.org/resources/practical-product-management-for-product-owners",
-      "tags": ["agilityDevops"]
+        "background": "#9B2012",
+        "color": "#fff",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 2.7,
+        "start": 6
+      }
     },
     {
       "title": "When Will It Be Done?",
+      "link": "https://actionableagile.com/resources/publications/wwibd/",
+      "tags": [
+        "agilityDevops"
+      ],
       "cover": "book_wwibd.jpg",
-      "height": "265px",
+      "size": {
+        "heightMm": 229,
+        "widthMm": 152,
+        "thicknessMm": 18
+      },
       "spine": {
         "text": "When Will It Be Done?",
-        "color": "black",
-        "width": "30px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Times New Roman', Times, serif",
-        "textColor": "white",
-        "textShadow": null,
-        "marginTitle": "1px",
-        "marginTop": "40px"
-      },
-      "link": "https://actionableagile.com/resources/publications/wwibd/",
-      "tags": ["agilityDevops"]
+        "background": "black",
+        "color": "white",
+        "font": "'Times New Roman', Times, serif",
+        "fontSize": 4.6,
+        "start": 15
+      }
     },
     {
       "title": "Clean Code",
+      "link": "https://www.oreilly.com/library/view/clean-code-a/9780136083238/",
+      "tags": [
+        "software"
+      ],
       "cover": "book_cleancode.jpg",
-      "height": "265px",
+      "size": {
+        "heightMm": 231,
+        "widthMm": 177,
+        "thicknessMm": 23
+      },
       "spine": {
         "text": "Clean Code",
-        "color": "rgb(235, 235, 235)",
-        "width": "40px",
-        "fontSize": "0.9em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "rgb(37, 37, 37)",
-        "textShadow": null,
-        "marginTitle": "5px",
-        "marginTop": "60px"
-      },
-      "link": "https://www.oreilly.com/library/view/clean-code-a/9780136083238/",
-      "tags": ["software"]
+        "background": "rgb(235, 235, 235)",
+        "color": "rgb(37, 37, 37)",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 5.5,
+        "start": 22
+      }
     },
     {
       "title": "The Pragmatic Programmer",
-      "cover": "book_pragmatic_programmer.jpg",
-      "height": "270px",
-      "spine": {
-        "text": "The Pragmatic \nProgrammer",
-        "color": "#A18A80",
-        "width": "25px",
-        "fontSize": "0.8em",
-        "fontFamily": "'Times New Roman', Times, serif",
-        "textColor": "#fff",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "1px",
-        "marginTop": "25px"
-      },
       "link": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
-      "tags": ["software"]
+      "tags": [
+        "software"
+      ],
+      "cover": "book_pragmatic_programmer.jpg",
+      "size": {
+        "heightMm": 234,
+        "widthMm": 191,
+        "thicknessMm": 23
+      },
+      "spine": {
+        "text": "The Pragmatic Programmer",
+        "background": "#A18A80",
+        "color": "#fff",
+        "shadow": "#000000",
+        "font": "'Times New Roman', Times, serif",
+        "fontSize": 5,
+        "start": 9
+      }
     },
     {
       "title": "A Philosophy of Software Design",
+      "link": "https://www.amazon.com/Philosophy-Software-Design-John-Ousterhout/dp/1732102201",
+      "tags": [
+        "software"
+      ],
       "cover": "book_philosophy_sw_design.jpg",
-      "height": "250px",
+      "size": {
+        "heightMm": 203,
+        "widthMm": 165,
+        "thicknessMm": 11
+      },
       "spine": {
         "text": "A PHILOSOPHY OF SOFTWARE DESIGN",
-        "color": "#7AC4CE",
-        "width": "20px",
-        "fontSize": "0.45em",
-        "fontFamily": "'Roboto', sans-serif",
-        "textColor": "white",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "1px",
-        "marginTop": "20px"
-      },
-      "link": "https://www.amazon.com/Philosophy-Software-Design-John-Ousterhout/dp/1732102201",
-      "tags": ["software"]
+        "background": "#7AC4CE",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 3.3,
+        "start": 8
+      }
     },
     {
       "title": "Adaptive Code",
+      "link": "https://www.amazon.com/Adaptive-Code-principles-Developer-Practices/dp/1509302581",
+      "tags": [
+        "software"
+      ],
       "cover": "book_adaptive.jpg",
-      "height": "260px",
+      "size": {
+        "heightMm": 226,
+        "widthMm": 185,
+        "thicknessMm": 25
+      },
       "spine": {
         "text": "Adaptive Code",
-        "color": "rgb(104, 97, 77)",
-        "width": "40px",
-        "fontSize": "0.9em",
+        "background": "rgb(104, 97, 77)",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Open Sans', sans-serif",
         "fontWeight": "lighter",
-        "fontFamily": "'Open Sans', sans-serif",
-        "textColor": "white",
-        "textShadow": "2px 2px #000000",
-        "marginTitle": "5px",
-        "marginTop": "30px"
-      },
-      "link": "https://www.amazon.com/Adaptive-Code-principles-Developer-Practices/dp/1509302581",
-      "tags": ["software"]
+        "fontSize": 5.5,
+        "start": 12
+      }
     },
     {
       "title": "Refactoring",
+      "link": "https://martinfowler.com/books/refactoring.html",
+      "tags": [
+        "software"
+      ],
       "cover": "book_refactoring.jpg",
-      "height": "290px",
+      "size": {
+        "heightMm": 232,
+        "widthMm": 187,
+        "thicknessMm": 20
+      },
       "spine": {
         "text": "REFACTORING",
-        "color": "rgb(27, 27, 27)",
-        "width": "20px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Times New Roman', Times, serif",
-        "textColor": "white",
-        "textShadow": "1px 1px #000000",
-        "marginTitle": "0px",
-        "marginTop": "50px"
-      },
-      "link": "https://martinfowler.com/books/refactoring.html",
-      "tags": ["software"]
+        "background": "rgb(27, 27, 27)",
+        "color": "white",
+        "shadow": "#000000",
+        "font": "'Times New Roman', Times, serif",
+        "fontSize": 5,
+        "start": 17
+      }
     },
     {
       "title": "Tidy First?",
+      "link": "https://www.amazon.com/Tidy-First-Personal-Exercise-Empirical/dp/1098151240",
+      "tags": [
+        "software"
+      ],
       "cover": "book_tidy_first.jpg",
-      "height": "260px",
+      "size": {
+        "heightMm": 233,
+        "widthMm": 178,
+        "thicknessMm": 8
+      },
       "spine": {
         "text": "Tidy First?",
-        "color": "rgb(255, 255, 255)",
-        "width": "12px",
-        "fontSize": "0.4em",
-        "fontFamily": "'Times New Roman', Times, serif",
-        "textColor": "black",
-        "marginTitle": "-0px",
-        "marginTop": "40px"
-      },
-      "link": "https://www.amazon.com/Tidy-First-Personal-Exercise-Empirical/dp/1098151240",
-      "tags": ["software"]
+        "background": "rgb(255, 255, 255)",
+        "color": "black",
+        "font": "'Times New Roman', Times, serif",
+        "fontSize": 2.2,
+        "start": 15
+      }
     },
     {
       "title": "The Software Engineer's Guidebook",
+      "link": "https://www.engguidebook.com",
+      "tags": [
+        "software"
+      ],
       "cover": "book_sw_engineers_guidebook.jpg",
-      "height": "260px",
+      "size": {
+        "heightMm": 254,
+        "widthMm": 178,
+        "thicknessMm": 27
+      },
       "spine": {
         "text": "The Software Engineer's Guidebook",
-        "color": "#212832",
-        "width": "32px",
-        "fontSize": "0.6em",
-        "fontFamily": "'Quicksand', sans-serif",
-        "textColor": "white",
-        "marginTitle": "5px",
-        "marginTop": "40px"
-      },
-      "link": "https://www.engguidebook.com",
-      "tags": ["pending"]
+        "background": "#212832",
+        "color": "white",
+        "font": "'Quicksand', sans-serif",
+        "fontSize": 3.8,
+        "start": 14
+      }
     }
   ],
   "resume": "cv.pdf",
