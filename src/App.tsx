@@ -1,200 +1,156 @@
-import "./App.css";
-import portfolio from "./assets/portfolio.jpg";
-import { AiFillGithub } from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaOrcid } from "react-icons/fa";
-import SocialIcon from "./shared/components/SocialIcon/SocialIcon";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { BsAward, BsFillBookmarkFill } from "react-icons/bs";
+import { FaFlask, FaLaptopCode, FaUser } from "react-icons/fa";
 
-import Box from "@mui/material/Box";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import TabPanel from "./shared/components/TabPanel/TabPanel";
+import rawData from "./assets/data.json";
+import type { PortfolioData } from "./models/PortfolioData";
+import { trackEvent } from "./shared/lib/analytics";
+import { Header } from "./shared/ui/Header";
+import { ScrollToTopButton } from "./shared/ui/ScrollToTopButton";
+import {
+  SectionNav,
+  SectionPanel,
+  type SectionMeta,
+} from "./shared/ui/SectionNav";
+
 import AboutMe from "./pages/AboutMe/AboutMe";
-import Projects from "./pages/Projects/Projects";
-import Bookshelf from "./pages/Bookshelf/Bookshelf";
-import Resume from "./pages/Resume/Resume";
-import data from "./assets/data.json";
-import { PortfolioData } from "./models/PortfolioData";
 import Achievements from "./pages/Achievements/Achievements";
-import { useState, SyntheticEvent } from "react";
+import Bookshelf from "./pages/Bookshelf/Bookshelf";
+import Projects from "./pages/Projects/Projects";
 import Research from "./pages/Research/Research";
-import ScrollToTopButton from "./shared/components/ScrollToTopButton/ScrollToTopButton";
-import useAnalyticsEventTracker from "./shared/GoogleTagManager";
-import { isMobileScreen } from "./shared/isMobile";
-import StackedBadges from "./shared/components/StackedBadges/StackedBadges";
+
+const data = rawData as PortfolioData;
+
+type Section = SectionMeta & { render: () => ReactNode };
+
+/**
+ * Single source of truth for the sections.
+ *
+ * Both the nav and the panels are derived from this list and keyed by `id`, so
+ * ordering is no longer load-bearing — the previous numeric tab indices meant
+ * hiding one tab silently desynchronised it from its panel.
+ */
+const SECTIONS: Section[] = [
+  {
+    id: "about",
+    label: "About me",
+    shortLabel: "About",
+    icon: <FaUser />,
+    render: () => <AboutMe aboutData={data.aboutMe} />,
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    icon: <FaLaptopCode />,
+    render: () => <Projects projects={data.projects} />,
+  },
+  {
+    id: "achievements",
+    label: "Achievements",
+    shortLabel: "Awards",
+    icon: <BsAward />,
+    render: () => <Achievements achievements={data.achievements} />,
+  },
+  {
+    id: "research",
+    label: "Research",
+    icon: <FaFlask />,
+    render: () => <Research researches={data.researches} />,
+  },
+  {
+    id: "bookshelf",
+    label: "Bookshelf",
+    shortLabel: "Books",
+    icon: <BsFillBookmarkFill />,
+    render: () => <Bookshelf books={data.library} />,
+  },
+];
+
+const isSectionId = (value: string): boolean =>
+  SECTIONS.some((section) => section.id === value);
+
+/** The hash makes sections linkable and survives a reload. */
+const sectionFromHash = (): string => {
+  const hash = window.location.hash.replace("#", "");
+  return isSectionId(hash) ? hash : SECTIONS[0].id;
+};
 
 function App() {
-  const [value, setValue] = useState(0);
-  const portfolioData = data as PortfolioData;
-  const menuMappings = {
-    0: "about",
-    1: "projects",
-    2: "achievements",
-    3: "resume",
-    4: "research",
-    5: "bookshelf",
-  };
-  const handleChange = (event: SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-    useAnalyticsEventTracker({
-      category: "link",
-      action: "open from menu",
-      label: menuMappings[newValue],
-    });
-  };
+  const [activeId, setActiveId] = useState(sectionFromHash);
 
-  const onClickHeaderLink = (link: string, event?) => {
-    if (isMobileScreen()) {
-      // on mobiles open link on second click
-      if (!!event && !IsHoveringLink) {
-        event.preventDefault();
-        setIsHoveringLink(true);
-      } else if (!!event && IsHoveringLink) {
-        setIsHoveringLink(false);
-      }
+  // Back/forward and pasted links should both land on the right section.
+  useEffect(() => {
+    const onHashChange = () => setActiveId(sectionFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const selectSection = useCallback((id: string) => {
+    setActiveId(id);
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(null, "", `#${id}`);
     }
-    useAnalyticsEventTracker({
-      category: "link",
-      action: `open ${link}`,
-      label: "header",
-    });
-  };
+    trackEvent({ category: "link", action: "open from menu", label: id });
+  }, []);
 
-  const handleClickOutside = (event) => {
-    // cancel hoveredLink states on click outside
-    if (!IsHoveringLink) return;
-    setIsHoveringLink(false);
-  };
+  // The hash names the active section, so following the link's own hash would
+  // select an unknown section. Only the focus moves.
+  const skipToContent = useCallback((event: MouseEvent) => {
+    event.preventDefault();
+    document.getElementById("section-content")?.focus();
+  }, []);
 
-  const onClickHeaderLinkAuto = (link: string) => {
-    onClickHeaderLink(link);
-  };
-
-  const [IsHoveringLink, setIsHoveringLink] = useState(false);
-  const handleMouseOver = () => {
-    setIsHoveringLink(true);
-  };
-  const handleMouseOut = () => {
-    setIsHoveringLink(false);
-  };
+  const compactHeader = activeId !== "about";
 
   return (
-    <div className="App" onClick={handleClickOutside}>
-      <div className="container flex flex-col justify-center">
-        <div className="justify-center py-8 mt-4 xs:h-72 md:h-52 flex xs:flex-col md:flex-row items-center bg-green-500 rounded">
-          <div className="flex w-30 h-30 ml-8 justify-center">
-            <img
-              className="aspect-square w-28 lg:w-48 rounded-full drop-shadow-md ring-4 ring-gray-300"
-              src={portfolio}
-              alt="Rounded avatar"
-            />
-          </div>
+    <>
+      <a
+        href="#section-content"
+        onClick={skipToContent}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-content-1"
+      >
+        Skip to content
+      </a>
 
-          <div className="container basis-3/5 pb-1">
-            <p className="flex justify-center text-center mt-1 text-black font-bold text-3xl md:text-4xl lg:text-5xl">
-              {portfolioData.header.name}
-            </p>
+      <Header
+        header={data.header}
+        cv={data.resume}
+        email={data.aboutMe.contactInfo.email}
+        compact={compactHeader}
+      />
 
-            <p className="flex justify-center text-center font-bold text-base md:text-xl lg:text-2xl">
-              {portfolioData.header.title}
-            </p>
+      <div className={compactHeader ? "mt-3 sm:mt-4" : "mt-6 sm:mt-8"}>
+        <SectionNav
+          sections={SECTIONS}
+          activeId={activeId}
+          onChange={selectSection}
+        />
 
-            <div className="container flex justify-center space-x-4">
-              <SocialIcon
-                cssClasses={"bg-blue-700"}
-                link={"https://www.linkedin.com/in/victorperezpiqueras/"}
-                icon={
-                  <FaLinkedinIn
-                    color="white"
-                    onClick={() =>
-                      onClickHeaderLinkAuto("open linkedin profile")
-                    }
-                  />
-                }
-              />
-
-              <SocialIcon
-                cssClasses={"bg-black"}
-                link={"https://github.com/victorperezpiqueras"}
-                icon={
-                  <AiFillGithub
-                    color="white"
-                    onClick={() => onClickHeaderLinkAuto("open github profile")}
-                  />
-                }
-              />
-
-              <SocialIcon
-                cssClasses={"bg-green-400"}
-                link={"https://orcid.org/0000-0002-2305-5755"}
-                icon={
-                  <FaOrcid
-                    color="white"
-                    onClick={() => onClickHeaderLinkAuto("open orcid profile")}
-                  />
-                }
-              />
-
-              <div className="whitespace-nowrap">
-                {portfolioData.header.badgeStacks.map((stack, index) => (
-                  <StackedBadges badges={stack.badges} index={index} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col w-full">
-          <Box
-            className="w-11/12 md:w-2/3"
-            sx={{
-              bgcolor: "white",
-              alignSelf: "center",
-              borderRadius: "10px",
-              marginTop: "20px",
-              paddingLeft: "20px",
-              paddingRight: "20px",
-            }}
-          >
-            <Tabs
-              value={value}
-              onChange={handleChange}
-              variant="scrollable"
-              scrollButtons
-              allowScrollButtonsMobile
-              sx={{ margin: "auto", color: "black" }}
+        <main
+          id="section-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-page scroll-mt-16 px-4 pt-6 pb-20 focus:outline-hidden sm:pt-8"
+        >
+          {SECTIONS.map((section) => (
+            <SectionPanel
+              key={section.id}
+              id={section.id}
+              active={section.id === activeId}
             >
-              <Tab label="About me" />
-              <Tab label="Projects" />
-              <Tab label="Achievements" />
-              <Tab label="Resume" />
-              <Tab label="Research" />
-              {!isMobileScreen() ? <Tab label="Bookshelf" /> : ""}
-            </Tabs>
-          </Box>
-          <div className="w-full items-center">
-            <TabPanel value={value} index={0}>
-              <AboutMe aboutData={portfolioData.aboutMe} />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <Projects projects={portfolioData.projects} />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              <Achievements achievements={portfolioData.achievements} />
-            </TabPanel>
-            <TabPanel value={value} index={3}>
-              <Resume cv={portfolioData.resume} />
-            </TabPanel>
-            <TabPanel value={value} index={4}>
-              <Research researches={portfolioData.researches} />
-            </TabPanel>
-            <TabPanel value={value} index={5}>
-              <Bookshelf books={portfolioData.library} />
-            </TabPanel>
-          </div>
-        </div>
+              {section.render()}
+            </SectionPanel>
+          ))}
+        </main>
       </div>
+
       <ScrollToTopButton />
-    </div>
+    </>
   );
 }
 

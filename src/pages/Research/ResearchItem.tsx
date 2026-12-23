@@ -1,62 +1,63 @@
-import { ResearchData } from "../../models/ResearchData";
-import useAnalyticsEventTracker from "../../shared/GoogleTagManager";
-import "./ResearchItem.css";
+import { FiExternalLink } from "react-icons/fi";
+import type { ResearchData, ResearchType } from "../../models/ResearchData";
+import { Card } from "../../shared/ui/Card";
+import { Chip, type ChipTone } from "../../shared/ui/Chip";
+import { ExternalLink } from "../../shared/ui/ExternalLink";
 
-function getArticleType(type: string) {
-  switch (type) {
-    case "journal":
-      return "bg-purple-500 text-white";
-    case "conference":
-      return "bg-green-400 text-white";
-    case "thesis":
-      return "bg-blue-400 text-white";
-    default:
-      return "bg-gray-300 text-black";
-  }
-}
-
-type ResearchItemProps = {
-  research: ResearchData;
+const TYPE_TONE: Record<ResearchType, ChipTone> = {
+  journal: "violet",
+  conference: "accent",
+  thesis: "sky",
 };
 
-function ResearchItem(props: ResearchItemProps) {
+const titleCase = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
+
+function ResearchItem({ research }: { research: ResearchData }) {
   return (
-    <a
-      href={props.research.url}
-      target="_blank"
-      className={`flex flex-row px-8 py-3 space-y-4 bg-white rounded text-black w-5/6 no-underline research-item ${
-        props.research.url ? "cursor-pointer" : ""
-      } hover:scale-110 transition-all duration-300 ease-in-out`}
-      onClick={() => {
-        if (props.research.url) {
-          useAnalyticsEventTracker({
-            category: "link",
-            action: `open ${props.research.url}`,
-            label: "research",
-          });
-        }
-      }}
+    <Card
+      interactive={Boolean(research.url)}
+      className="isolate w-full overflow-hidden"
     >
-      <div className="flex flex-col">
-        <div className="text-lg flex flex-row">{props.research.title}</div>
-        <span className="text-sm text-gray-400 italic">
-          {props.research.authors}
-        </span>
-        <span className="text-sm font-semibold text-green-500 mt-2">
-          <span
-            className={`${getArticleType(
-              props.research.type,
-            )} text-gray-700 text-xs font-medium inline-flex items-center px-2.5 py-1 rounded mr-2 dark:bg-gray-700 dark:text-gray-300`}
-          >
-            <b>
-              {props.research.type.charAt(0).toUpperCase() +
-                props.research.type.slice(1)}
-            </b>
-          </span>
-          {props.research.conferenceJournalTitle}
-        </span>
+      <div className="flex items-start gap-3 p-4 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <h3 className="m-0 text-base font-semibold text-content-1">
+            <ExternalLink
+              href={research.url}
+              track="research"
+              fallbackAs="span"
+              className="text-content-1 after:absolute after:inset-0 after:content-[''] hover:text-accent-300"
+            >
+              {research.title}
+            </ExternalLink>
+          </h3>
+
+          <p className="m-0 text-sm text-content-3 italic">
+            {research.authors}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Chip tone={TYPE_TONE[research.type] ?? "neutral"}>
+              {titleCase(research.type)}
+            </Chip>
+            <span className="min-w-0 text-sm text-content-2">
+              {research.conferenceJournalTitle}
+            </span>
+            {/* The year was in the data but never shown. */}
+            <span className="text-sm text-content-3 tabular-nums">
+              {research.year}
+            </span>
+          </div>
+        </div>
+
+        {research.url ? (
+          <FiExternalLink
+            aria-hidden="true"
+            className="mt-1 shrink-0 text-accent-400"
+          />
+        ) : null}
       </div>
-    </a>
+    </Card>
   );
 }
 

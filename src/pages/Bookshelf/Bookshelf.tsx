@@ -1,153 +1,146 @@
-import { useEffect, useState } from "react";
-import Book from "./Book/Book";
-import { BookData } from "../../models/BookData";
+import { useMemo, type CSSProperties } from "react";
+import type { BookData, BookTag } from "../../models/BookData";
+import { useElementWidth } from "../../shared/hooks/useElementWidth";
+import { cx } from "../../shared/lib/cx";
+import ShelfBook from "./ShelfBook";
+import { measureScene, type ShelfScene } from "./shelfGeometry";
+import { useOpenBook } from "./useOpenBook";
 import "./Bookshelf.css";
 
-type BookshelfProps = {
-  books: BookData[];
-};
-
-type TagType = {
-  shadowColor: string;
-  bgColor: string;
+type TagStyle = {
   label: string;
+  /** Colour of the title and of the light around the board. */
+  glow: string;
 };
 
-function Bookshelf(props: BookshelfProps) {
-  const [isHovering, setIsHovering] = useState({});
-  const handleMouseOver = (id) => {
-    setIsHovering({ ...isHovering, [id]: true });
-  };
-  const handleMouseOut = (id) => {
-    setIsHovering({ ...isHovering, [id]: false });
-  };
+const TAG_STYLES: Record<BookTag, TagStyle> = {
+  agilityDevops: {
+    label: "Product & Delivery",
+    glow: "var(--color-hue-amber)",
+  },
+  software: {
+    label: "Software",
+    glow: "var(--color-hue-sky)",
+  },
+  pending: {
+    label: "In Progress",
+    glow: "var(--color-content-2)",
+  },
+};
 
-  // all books have one tag, find all unique tags
-  const tags = props.books
-    .map((book) => book.tags)
-    .flat()
-    .filter((tag, index, self) => self.indexOf(tag) === index);
+const TAG_ORDER = Object.keys(TAG_STYLES) as BookTag[];
 
-  const TAG_TYPES: { [key: string]: TagType } = {
-    agilityDevops: {
-      shadowColor: "rgba(234, 179, 8, 0.9)",
-      bgColor: "from-yellow-500 via-yellow-400 to-yellow-100",
-      label: "Agility & DevOps",
-    },
-    software: {
-      shadowColor: "rgba(59, 130, 246, 0.9)",
-      bgColor: "from-blue-500 via-blue-400 to-blue-100",
-      label: "Software",
-    },
-    pending: {
-      shadowColor: "rgba(129, 128, 129, 0.9)",
-      bgColor: "from-gray-500 via-gray-400 to-gray-100",
-      label: "In Progress",
-    },
-  };
+type ShelfProps = {
+  label: string;
+  books: BookData[];
+  scene: ShelfScene;
+  glow: string;
+  /** Shared across every shelf so books are the same size throughout. */
+  scale: number;
+  /** Shared left offset, so all shelves line up as one bookcase. */
+  offsetLeft: number;
+  openBook: ReturnType<typeof useOpenBook>;
+};
 
-  // group books by tag
-  const booksByTag = Object.keys(TAG_TYPES).map((tag) => {
-    return {
-      tag,
-      books: props.books.filter((book) => book.tags.includes(tag)),
-      tagType: TAG_TYPES[tag],
-    };
-  });
-
-  function alignBooksBottom(books: BookData[], tag: string) {
-    //calculate max height of books
-    let maxHeight = 0;
-    for (let i = 0; i < books.length; i++) {
-      const height = Number(books[i].height.split("px")[0]);
-      if (height > maxHeight) {
-        maxHeight = height;
+function Shelf({
+  label,
+  books,
+  scene,
+  glow,
+  scale,
+  offsetLeft,
+  openBook,
+}: ShelfProps) {
+  return (
+    <div
+      className="shelf"
+      style={
+        {
+          ...scene.cssVars,
+          // The layout height is the *scaled* scene height, so shelves stack
+          // naturally instead of needing negative margins.
+          height: `${Math.round(scene.height * scale)}px`,
+          "--scale": scale,
+          "--scene-left": `${Math.round(offsetLeft)}px`,
+          "--shelf-glow": glow,
+        } as CSSProperties
       }
-    }
-    // set margin-right of html books
-    const marginRight = 35;
-    for (let i = 0; i < books.length; i++) {
-      let book: HTMLElement | null = document.getElementById(
-        `book-${i}-${tag}`
-      );
-      if (book) {
-        book.style.marginRight = `${
-          Number(books[i].spine.width.split("px")[0]) - marginRight
-        }px`;
-      }
-    }
+    >
+      <div className="shelf__scene">
+        <div className="shelf__stage">
+          <div className="shelf__plank">
+            <div className="shelf__plank-top" />
+            <div className="shelf__plank-side" />
+            <div className="shelf__plank-front">
+              <h3 className="shelf__label">{label}</h3>
+            </div>
+          </div>
+          <ul className="shelf__row">
+            {books.map((book, index) => (
+              <ShelfBook
+                key={book.title}
+                book={book}
+                placement={scene.books[index]}
+                openBook={openBook}
+              />
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-    //set bottom property of book to maxheight - book.height
-    for (let i = 0; i < books.length; i++) {
-      let book: HTMLElement | null = document.getElementById(
-        `book-${i}-${tag}`
-      );
-      let child: HTMLElement | null | undefined =
-        book?.querySelector(".side.spine");
-      let height = child?.style.height;
-      if (book && height) {
-        (
-          document.querySelector(`#book-${i}-${tag}`) as HTMLElement
-        ).style.bottom = `${Number(height.split("px")[0]) - maxHeight}px`;
-      }
-    }
-  }
-  useEffect(() => {
-    // for each tag, align books
-    booksByTag.forEach((tag) => {
-      alignBooksBottom(tag.books, tag.tag);
-    });
-  }, []);
+/**
+ * The 3D bookshelf.
+ *
+ * Each group is a scene at its natural size, and *one* uniform scale — derived
+ * from the widest group and the column's measured width — is applied to all of
+ * them. That keeps every book's real-life proportions intact and keeps a thin
+ * book on one shelf the same size as a thin book on another, whatever the
+ * viewport. All three shelves share a left edge so they read as one bookcase.
+ */
+function Bookshelf({ books }: { books: BookData[] }) {
+  const [containerRef, available] = useElementWidth<HTMLDivElement>();
+  const openBook = useOpenBook();
+
+  const groups = useMemo(
+    () =>
+      TAG_ORDER.map((tag) => ({
+        tag,
+        style: TAG_STYLES[tag],
+        books: books.filter((book) => book.tags.includes(tag)),
+      }))
+        .filter((group) => group.books.length > 0)
+        .map((group) => ({ ...group, scene: measureScene(group.books) })),
+    [books],
+  );
+
+  const widest = Math.max(1, ...groups.map((group) => group.scene.width));
+  const scale = available > 0 ? Math.min(1, available / widest) : 1;
+  const offsetLeft = Math.max(0, (available - widest * scale) / 2);
 
   return (
-    <div className="container flex flex-column items-center justify-center p-4 mb-4">
-      {
-        //display all books grouped by their tag
-        booksByTag.map((tagGroup, tagIndex: number) => (
-          <div
-            style={{
-              marginTop: `${tagIndex === 0 ? "0px" : "-500px"}`,
-            }}
-          >
-            <div className="bookshelf flex flex-row align-bottom mt-4">
-              {tagGroup.books.map((book: BookData, index: number) => (
-                <Book
-                  bookData={book}
-                  index={`${index}-${tagGroup.tag}`}
-                  key={`${index}-${tagGroup.tag}`}
-                />
-              ))}
-            </div>
-            <div
-              className={`transition ease-in-out duration-300 hover:cursor-pointer flex relative bg-white 
-              rounded text-white text-2xl p-2 items-center justify-center
-              ${tagGroup.tagType.bgColor} bg-gradient-to-r ${
-                isHovering[tagGroup.tag] ? "scale-125" : ""
-              } `}
-              onMouseOver={(e) => handleMouseOver(tagGroup.tag)}
-              onMouseOut={(e) => handleMouseOut(tagGroup.tag)}
-              style={{
-                width: "250px",
-                height: "50px",
-                zIndex: 20,
-                right: "35%", // <-- reduce this to move the tag closer to the books
-                top: "0%",
-                boxShadow: `0px 0px 18px 4px ${tagGroup.tagType.shadowColor}`,
-              }}
-            >
-              {tagGroup.tagType.label}
-            </div>
-            <div
-              className={`box bg-white ${
-                isHovering[tagGroup.tag] ? "box-hover" : ""
-              }`}
-              style={{
-                marginLeft: "-50px", // <-- reduce this to move the books to the left
-              }}
-            ></div>
-          </div>
-        ))
-      }
+    <div
+      ref={containerRef}
+      className={cx(
+        "bookshelf flex flex-col gap-8",
+        openBook.usingTouch && "bookshelf--touch",
+      )}
+    >
+      {groups.map((group) => (
+        <section key={group.tag}>
+          <Shelf
+            label={group.style.label}
+            books={group.books}
+            scene={group.scene}
+            glow={group.style.glow}
+            scale={scale}
+            offsetLeft={offsetLeft}
+            openBook={openBook}
+          />
+        </section>
+      ))}
     </div>
   );
 }

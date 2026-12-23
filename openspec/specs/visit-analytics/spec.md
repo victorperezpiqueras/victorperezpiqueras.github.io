@@ -13,19 +13,27 @@ The site SHALL report an event with the section name when the visitor selects a 
 - **THEN** an "open from menu" event labelled "projects" is reported
 
 ### Requirement: Link events
-The site SHALL report an event with the destination and the section it was opened from when the visitor opens a social profile, project, achievement, publication or book, and when they open a certification badge on a viewport of 768px or wider.
+The site SHALL report an event with the destination and the section it was opened from when the visitor opens a social profile, project, achievement, publication, book or certification badge.
 
 #### Scenario: Open a project
 - **WHEN** the visitor opens a project link
 - **THEN** an event with the project link, labelled "projects", is reported
 
-#### Scenario: First tap on a project on mobile
-- **WHEN** a tap only highlights a project card
+#### Scenario: Preview a project on touch
+- **WHEN** a tap only plays or stops the demo of a project
 - **THEN** no event is reported
 
-### Requirement: CV download events
-The site SHALL report an event when the visitor downloads the CV.
+#### Scenario: Show a book cover on touch
+- **WHEN** a tap only shows the cover of a book
+- **THEN** no event is reported
+
+### Requirement: CV events
+The site SHALL report an event when the visitor downloads the CV or opens it in a new tab.
 
 #### Scenario: Download the CV
 - **WHEN** the visitor activates the download button
-- **THEN** a "download cv" event labelled "resume" is reported
+- **THEN** a "download cv" event labelled "header" is reported
+
+#### Scenario: Open the CV in a new tab
+- **WHEN** the visitor activates the control that opens the CV in a new tab
+- **THEN** an "open cv in new tab" event labelled "header" is reported

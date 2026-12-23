@@ -1,24 +1,20 @@
 # resume Specification
 
 ## Purpose
-Defines the Resume section, where visitors read and download the CV.
+Defines how visitors open and download the CV from the page header.
 
 ## Requirements
 
 ### Requirement: Download the CV
-The section SHALL offer a button that downloads the CV as a PDF on every screen size.
+The header SHALL offer a control that downloads the CV as a PDF, in every section and on every screen size.
 
 #### Scenario: Download
-- **WHEN** the visitor activates the download button
+- **WHEN** the visitor activates the download control
 - **THEN** the CV is downloaded as a PDF file
 
-### Requirement: Read the CV in the page
-The section SHALL embed the CV on viewports of 768px or wider.
+### Requirement: Open the CV in a new tab
+The header SHALL offer a button that opens the CV in a new tab, in every section and on every screen size.
 
-#### Scenario: Desktop
-- **WHEN** the section is opened on a viewport of 768px or wider
-- **THEN** the CV is readable inside the page
-
-#### Scenario: Mobile
-- **WHEN** the section is opened on a viewport narrower than 768px
-- **THEN** only the download button is shown
+#### Scenario: Open
+- **WHEN** the visitor activates the button
+- **THEN** the CV opens in a new tab

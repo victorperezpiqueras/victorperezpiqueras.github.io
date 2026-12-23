@@ -10,19 +10,62 @@ The section SHALL show one card per project, newest first, with title, descripti
 
 #### Scenario: Project order
 - **WHEN** a project is added at the end of the project list in the content file
-- **THEN** its card is displayed first
+- **THEN** its card is displayed before the other projects, featured or not
+
+### Requirement: Featured projects
+A project marked as featured in the content file SHALL stand out with a "Featured" label and a highlighted edge on its card, and SHALL keep its place in the list.
+
+#### Scenario: Feature a project
+- **WHEN** a project is marked as featured in the content file
+- **THEN** its card shows the "Featured" label and a highlighted edge, in the same position
+
+#### Scenario: Project that is not featured
+- **WHEN** a project is not marked as featured
+- **THEN** its card is displayed without the label or the highlighted edge
+
+### Requirement: Preview size
+A card SHALL show its whole demo image without cropping, above the text on phones and tablets and beside it on wider screens, and SHALL NOT make the page scroll sideways.
+
+#### Scenario: Preview at rest
+- **WHEN** a card is displayed
+- **THEN** its image is at least 624px wide on a 768px screen and at least 384px wide on a 1280px screen
+
+#### Scenario: Enlarge the preview on desktop
+- **WHEN** the visitor hovers a card with a mouse on a screen at least 1280px wide
+- **THEN** its preview grows to the left, up and down, over the cards around it, until it is 1.15 times larger, or 1.35 times on a screen at least 1440px wide
+- **AND** the rest of the card and the other cards keep their place and size, and the preview does not cover the text
+- **AND** with the page at the top, the preview of the first card stays clear of the section tabs
+- **AND** the preview returns to its size when the pointer leaves
+- **AND** clicking anywhere on the card or its enlarged preview opens the project link
+
+#### Scenario: Hover on narrower screens
+- **WHEN** the visitor hovers a card on a screen narrower than 1280px
+- **THEN** its preview is not enlarged beyond the card's own highlight
 
 ### Requirement: Animated demo preview
-A card SHALL show a still image by default and its animated demo while it is highlighted. One card at most SHALL be highlighted at a time.
+A card SHALL show a still image by default and its animated demo on request: while hovered with a mouse, or through a Preview button on touch screens. The demo SHALL be a muted video that loops and plays inside the card, and SHALL NOT be downloaded before it is requested.
 
 #### Scenario: Preview on desktop
 - **WHEN** the visitor hovers a card
 - **THEN** the card is highlighted and its animated demo replaces the still image
 - **AND** the still image returns when the pointer leaves the card
 
+#### Scenario: Preview on touch
+- **WHEN** the visitor taps the Preview button of a card
+- **THEN** its animated demo replaces the still image and the button changes to Stop
+- **AND** the still image returns when the visitor taps Stop
+
 #### Scenario: Project without an animated demo
-- **WHEN** a highlighted project has no animated demo
-- **THEN** its still image remains displayed
+- **WHEN** a project is not marked in the content file as having a demo
+- **THEN** its card shows no Preview button, and hovering it keeps the still image and requests nothing
+
+#### Scenario: Demo that fails to load
+- **WHEN** the visitor requests a demo and its video cannot be loaded
+- **THEN** the still image remains displayed
+
+#### Scenario: Demo of another shape than the still image
+- **WHEN** a requested demo has loaded
+- **THEN** only the demo is visible, and until then only the still image is
 
 #### Scenario: Image loading
 - **WHEN** the demo image of a card has not loaded yet
@@ -31,18 +74,9 @@ A card SHALL show a still image by default and its animated demo while it is hig
 ### Requirement: Project link
 A card SHALL open the project link in a new tab when the project has one.
 
-#### Scenario: Open on desktop
-- **WHEN** the visitor clicks the card of a project with a link on a viewport of 768px or wider
-- **THEN** the link opens in a new tab
-
-#### Scenario: Open on mobile
-- **WHEN** the visitor taps a card on a viewport narrower than 768px
-- **THEN** the first tap only highlights the card and plays its demo
-- **AND** a second tap opens the project link in a new tab
-
-#### Scenario: Dismiss on mobile
-- **WHEN** a card is highlighted and the visitor taps outside it
-- **THEN** the card is no longer highlighted
+#### Scenario: Open a project
+- **WHEN** the visitor clicks or taps the card of a project with a link, outside the Preview button
+- **THEN** the link opens in a new tab on the first click or tap
 
 #### Scenario: Project without a link
 - **WHEN** the visitor activates the card of a project without a link

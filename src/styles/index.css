@@ -1,0 +1,128 @@
+@import "tailwindcss" source("..");
+@import "./tokens.css";
+
+/* Apply hover styles even where the browser reports no hover: some touch
+   devices have a mouse attached. */
+@custom-variant hover (&:hover);
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Keep anchored content clear of the section nav, which is at the bottom on
+       phones. */
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+
+    @variant max-md {
+      scroll-padding-top: 1rem;
+      scroll-padding-bottom: calc(var(--nav-height) + 1rem);
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface-0);
+    color: var(--color-content-1);
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Nothing in this layout should ever scroll sideways. */
+    overflow-x: hidden;
+    /* With enlarged text a long word can be wider than a phone. */
+    overflow-wrap: break-word;
+    /* The page extends under the notch (`viewport-fit=cover`); content doesn't. */
+    padding-inline: env(safe-area-inset-left, 0px)
+      env(safe-area-inset-right, 0px);
+
+    @variant max-md {
+      padding-bottom: var(--nav-height);
+    }
+  }
+
+  /* One consistent focus treatment for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: --alpha(var(--color-accent-500) / 35%);
+    color: var(--color-content-1);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Images should never be the reason a layout overflows. */
+  img,
+  svg,
+  video,
+  iframe,
+  embed,
+  object {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+/* Respect iOS home-bar / notch insets for fixed elements. */
+@utility safe-b {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility safe-l {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+@utility safe-r {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Bottom offset that keeps fixed elements clear of the bottom section nav. */
+@utility bottom-above-nav {
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+
+  @variant max-md {
+    /* The nav height already includes the inset. */
+    bottom: calc(1rem + var(--nav-height));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

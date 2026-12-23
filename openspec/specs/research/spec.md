@@ -6,7 +6,7 @@ Defines the Research section: the list of academic publications.
 ## Requirements
 
 ### Requirement: Publication list
-The section SHALL list published research newest first, each with title, authors, venue and a label for its type (journal, conference or thesis). Types SHALL be visually distinguishable from each other.
+The section SHALL list published research newest first, each with title, authors, venue, year and a label for its type (journal, conference or thesis). Types SHALL be visually distinguishable from each other.
 
 #### Scenario: Publication order
 - **WHEN** a publication is added at the end of the research list in the content file

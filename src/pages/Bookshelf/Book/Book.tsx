@@ -1,91 +1,60 @@
-import { BookData } from "../../../models/BookData";
-import useAnalyticsEventTracker from "../../../shared/GoogleTagManager";
+import type { CSSProperties } from "react";
+import type { BookData } from "../../../models/BookData";
+import { bookCoverUrl } from "../../../shared/lib/assets";
+import { cx } from "../../../shared/lib/cx";
+import { bookVolume, DEPTH_SHIFT } from "./bookGeometry";
 import "./Book.css";
 
-type BookDataProps = {
-  bookData: BookData;
-  index: string;
-  threeD?: boolean;
+type BookProps = {
+  book: BookData;
+  /** Turned so that its cover faces the reader. */
+  open: boolean;
 };
 
-function Book(props: BookDataProps) {
+/** One 3D book, drawn only from its data. It knows nothing about the shelf. */
+function Book({ book, open }: BookProps) {
+  const { spine } = book;
+  const { height, depth, thickness } = bookVolume(book.size);
+
   return (
-    <div
-      className="book z-40"
-      id={`book-${props.index}`}
-      onClick={() => {
-        if (props.bookData.link) {
-          useAnalyticsEventTracker({
-            category: "link",
-            action: `open ${props.bookData.link}`,
-            label: "bookshelf",
-          });
-        }
-      }}
+    <span
+      className={cx("book", open && "book--open")}
+      style={
+        {
+          "--book-h": `${height}px`,
+          "--spine-w": `${thickness}px`,
+          "--book-depth": `${depth}px`,
+          "--depth-x": DEPTH_SHIFT.x,
+          "--depth-y": DEPTH_SHIFT.y,
+        } as CSSProperties
+      }
     >
-      <div
-        className="side spine"
-        style={{
-          height: props.bookData.height,
-          width: props.bookData.spine.width,
-          backgroundColor: props.bookData.spine.color,
-        }}
+      <span
+        className="book__face book__spine"
+        style={{ background: spine.background }}
       >
         <span
-          className="spine-title"
+          className="book__spine-title"
           style={{
-            fontSize: props.bookData.spine.fontSize,
-            fontFamily: props.bookData.spine.fontFamily,
-            color: props.bookData.spine.textColor,
-            fontWeight: props.bookData.spine.fontWeight,
-            textShadow: props.bookData.spine.textShadow,
-            margin: props.bookData.spine.marginTitle,
-            marginTop: props.bookData.spine.marginTop,
+            top: `${spine.start}%`,
+            fontSize: `calc(var(--book-h) * ${spine.fontSize / 100})`,
+            fontFamily: spine.font,
+            fontWeight: spine.fontWeight,
+            color: spine.color,
+            textShadow: spine.shadow && `0.07em 0.07em ${spine.shadow}`,
           }}
         >
-          {props.bookData.spine.text}
+          {spine.text}
         </span>
-      </div>
-      <div
-        className="side top"
-        style={{
-          height: "190px", // height of the books face without img//props.bookData.width,
-          width: props.bookData.spine.width,
-        }}
-      ></div>
-      <a
-        className="side cover link"
-        href={props.bookData.link}
-        target="_blank"
-        style={{
-          backgroundImage: `url(${
-            new URL(
-              `../../../assets/bookCovers/${props.bookData.cover}`,
-              import.meta.url
-            ).href
-          })`,
-          height: props.bookData.height,
-          width: props.bookData.width,
-          left: props.bookData.spine.width,
-        }}
-      >
-        <div
-          className="side cover"
-          style={{
-            height: props.bookData.height,
-            width: props.bookData.width,
-            left: props.bookData.spine.width,
-          }}
-        ></div>
-      </a>
-      <div
-        className="side bot"
-        style={{
-          top: props.bookData.height,
-          width: props.bookData.spine.width,
-        }}
-      ></div>
-    </div>
+      </span>
+
+      <span
+        className="book__face book__cover"
+        style={{ backgroundImage: `url(${bookCoverUrl(book.cover)})` }}
+      />
+      <span className="book__face book__top" />
+      <span className="book__face book__bot" />
+    </span>
   );
 }
 

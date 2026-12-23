@@ -1,3 +1,69 @@
 # Portfolio
 
 [![CI/CD](https://github.com/victorperezpiqueras/victorperezpiqueras.github.io/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/victorperezpiqueras/victorperezpiqueras.github.io/actions/workflows/ci-cd.yml)
+
+Personal portfolio — <https://victorperezpiqueras.github.io>
+
+React 19 + TypeScript + Vite, styled entirely with Tailwind CSS. Mobile-first,
+dark-only, and driven by a single content file.
+
+## Scripts
+
+| Command                     | What it does                             |
+| --------------------------- | ---------------------------------------- |
+| `npm start` / `npm run dev` | Dev server                               |
+| `npm run build`             | Production build into `dist/`            |
+| `npm run preview`           | Serve the production build locally       |
+| `npm run typecheck`         | `tsc --noEmit` (strict)                  |
+| `npm run lint`              | ESLint (TS, react-hooks, jsx-a11y)       |
+| `npm test`                  | Browser tests (Playwright)               |
+| `npm run format`            | Prettier write · `format:check` verifies |
+
+CI runs `format:check`, `lint`, `typecheck`, `build` and `test` on every PR and
+every push to `main`. If they all pass, a push to `main` also deploys `dist/` to
+the `gh-pages` branch.
+
+The tests in [`tests`](tests) check the behaviour described in
+[`openspec/specs`](openspec/specs) at 375px (touch) and 1280px. They build the
+site first and answer every external request locally, so nothing reaches Google
+Analytics. Run `npx playwright install chromium` once before the first run.
+
+## Editing content
+
+All copy lives in [`src/assets/data.json`](src/assets/data.json); the components
+only render it. The shapes are typed in [`src/models`](src/models), so a mismatch
+fails `npm run typecheck` rather than breaking silently.
+
+- **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
+  a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
+  capture. Tags must match a key in `TECH_LABELS` (`src/shared/ui/TechBadge.tsx`) and a matching PNG in
+  `src/assets/techIcons/`.
+- **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
+  or square images are shown whole, landscape ones fill the frame.
+- **Library** — `cover` is a filename in `src/assets/bookCovers/`. `size` is the
+  physical book in millimetres: height, cover width and thickness (the width of
+  the spine, which booksellers list as the third dimension). In `spine`, `fontSize` and `start` (where the text begins,
+  from the top) are percentages of the book's height. `npm test` checks that the
+  text fits. See
+  [`src/pages/Bookshelf/Book/bookGeometry.ts`](src/pages/Bookshelf/Book/bookGeometry.ts).
+- **Research** — set `published: false` to hide an entry without deleting it.
+
+## Layout of the source
+
+```
+src/
+  assets/           content (data.json), images, cv.pdf
+  models/           types for data.json
+  pages/            one folder per section
+  shared/
+    hooks/          useMediaQuery, useElementWidth, useInView, useCopyToClipboard
+    lib/            analytics, date formatting, asset URLs
+    ui/             design-system primitives (Card, Chip, Timeline, Tooltip, …)
+  styles/
+    tokens.css      the design tokens — colours, radii, shadows, motion
+    index.css       Tailwind layers + base element styles
+```
+
+Design tokens are the Tailwind theme, defined in CSS in `src/styles/tokens.css`.
+Its colours give the `surface-*`, `content-*`, `accent-*`, `edge-*` and `hue-*`
+utilities. Change a colour there and it changes everywhere.

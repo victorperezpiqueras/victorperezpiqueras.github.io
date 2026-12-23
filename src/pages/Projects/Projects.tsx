@@ -1,26 +1,20 @@
-import { useState } from "react";
-import { ProjectData } from "../../models/ProjectData";
+import type { ProjectData } from "../../models/ProjectData";
 import ProjectItem from "./ProjectItem";
-import "./Projects.css";
 
-type ProjectsProps = {
-  projects: ProjectData[];
-};
-
-function Projects(props: ProjectsProps) {
-  let [hoveredProjectTitle, setHoveredProjectTitle] = useState(null);
-  const projects = [...props.projects].reverse();
+function Projects({ projects }: { projects: ProjectData[] }) {
+  // Newest first, without reversing the array from data.json in place.
+  const newestFirst = [...projects].reverse();
 
   return (
-    <div className="container flex flex-col items-center">
-      {projects.map((project) => (
-        <ProjectItem
-          project={project}
-          hoveredProjectTitle={hoveredProjectTitle}
-          setHoveredProjectTitle={setHoveredProjectTitle}
-        />
+    // The top padding keeps the first card's enlarged preview clear of the
+    // section tabs, at the width where previews grow the most.
+    <ul className="m-0 flex list-none flex-col gap-5 p-0 min-[90rem]:pt-6">
+      {newestFirst.map((project) => (
+        <li key={project.title}>
+          <ProjectItem project={project} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

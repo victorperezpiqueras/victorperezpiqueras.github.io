@@ -42,11 +42,11 @@ The section SHALL list each language with its description and a rating out of fi
 The section SHALL show a bar in which each role takes a width proportional to its duration, with one flag for each accumulated year and one for the next year to reach.
 
 #### Scenario: Inspect a role
-- **WHEN** the visitor hovers a role on desktop, or taps it on a viewport narrower than 768px
-- **THEN** a tooltip shows the position and its duration in years and months
+- **WHEN** the visitor hovers a role with a mouse, focuses it with the keyboard, or taps it on a touch screen
+- **THEN** a tooltip shows the position, its dates and its duration in years and months
 
 #### Scenario: Inspect a year flag
-- **WHEN** the visitor hovers a flag
+- **WHEN** the visitor hovers or taps a flag
 - **THEN** a tooltip shows the number of years it marks
 
 #### Scenario: Consecutive entries of the same role

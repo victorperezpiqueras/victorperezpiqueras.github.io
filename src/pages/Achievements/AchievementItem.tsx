@@ -1,72 +1,75 @@
 import { useState } from "react";
-import { AchievementData } from "../../models/AchievementsData";
-import LoadingSpinner from "../../shared/components/LoadingSpinner/LoadingSpinner";
-import useAnalyticsEventTracker from "../../shared/GoogleTagManager";
+import { FiExternalLink } from "react-icons/fi";
+import type { AchievementData } from "../../models/AchievementsData";
+import { achievementUrl } from "../../shared/lib/assets";
+import { cx } from "../../shared/lib/cx";
+import { Card } from "../../shared/ui/Card";
+import { ExternalLink } from "../../shared/ui/ExternalLink";
+import { MediaSkeleton } from "../../shared/ui/Spinner";
 
-type AchievementProps = {
-  achievement: AchievementData;
-};
-
-function AchievementItem(props: AchievementProps) {
+function AchievementItem({ achievement }: { achievement: AchievementData }) {
   const [loading, setLoading] = useState(true);
-  const [displayFullImage, setDisplayFullImage] = useState(false);
+  // Certificates are portrait/square and should be shown whole; photos are
+  // landscape and look better cropped to fill.
+  const [containImage, setContainImage] = useState(false);
 
-  function getImageSize(imageData) {
-    const width = imageData.nativeEvent.srcElement.width;
-    const height = imageData.nativeEvent.srcElement.height;
-    // display full if ratio is less than 1:1 (not h-rectangular)
-    setDisplayFullImage(width / height <= 1);
-  }
-
-  const { achievement } = props;
   return (
-    <div className="m-2.5 max-w-sm rounded-lg shadow-md">
-      <a
-        href={achievement.url}
-        target="_blank"
-        onClick={() => {
-          if (props.achievement.url) {
-            useAnalyticsEventTracker({
-              category: "link",
-              action: `open ${props.achievement.url}`,
-              label: "achievements",
-            });
-          }
-        }}
-      >
-        {loading && <LoadingSpinner size="xl" />}
+    <Card
+      interactive={Boolean(achievement.url)}
+      className="isolate flex h-full w-full flex-col overflow-hidden"
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-2">
+        {loading ? <MediaSkeleton className="absolute inset-0" /> : null}
         <img
-          className={`rounded-t-lg w-96 h-72 ${
-            displayFullImage ? "object-contain" : "object-cover"
-          }  bg-white ${achievement.url ? "hover:brightness-75" : ""} ${
-            loading ? "hidden" : "visible"
-          }`}
-          src={
-            new URL(
-              `../../assets/achievements/${achievement.image}`,
-              import.meta.url
-            ).href
-          }
-          alt=""
-          onLoad={(imageData) => {
+          src={achievementUrl(achievement.image)}
+          alt={achievement.title}
+          loading="lazy"
+          decoding="async"
+          onLoad={(event) => {
+            const { naturalWidth, naturalHeight } = event.currentTarget;
+            // Measured from the intrinsic size, not the rendered size — the old
+            // check read `srcElement.width`, which changes with the layout.
+            setContainImage(naturalWidth / naturalHeight <= 1);
             setLoading(false);
-            getImageSize(imageData);
           }}
           onError={() => setLoading(false)}
+          className={cx(
+            "h-full w-full transition-opacity duration-base",
+            containImage ? "object-contain p-2" : "object-cover",
+            loading ? "opacity-0" : "opacity-100",
+            achievement.url && "hover:brightness-110",
+          )}
         />
-      </a>
-      <div className="bg-green-500 h-1"></div>
-      <div className="bg-white px-4 pt-4 pb-2 items-start rounded-b-lg">
-        <p
-          className="mb-3 font-normal text-gray-700"
-          style={{
-            minHeight: "60px",
-          }}
-        >
-          {achievement.title}
-        </p>
       </div>
-    </div>
+
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-linear-to-r/srgb from-accent-500/70 to-transparent"
+      />
+
+      <div className="flex flex-1 items-start gap-2 p-4">
+        <p className="m-0 flex-1 text-sm text-content-2">
+          {achievement.url ? (
+            <ExternalLink
+              href={achievement.url}
+              track="achievements"
+              fallbackAs="span"
+              className="text-content-2 after:absolute after:inset-0 after:content-[''] hover:text-content-1"
+            >
+              {achievement.title}
+            </ExternalLink>
+          ) : (
+            achievement.title
+          )}
+        </p>
+        {achievement.url ? (
+          <FiExternalLink
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-accent-400"
+          />
+        ) : null}
+      </div>
+    </Card>
   );
 }
 
