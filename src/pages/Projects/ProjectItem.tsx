@@ -15,12 +15,16 @@ import { MediaSkeleton } from "../../shared/ui/Spinner";
 import { TechBadgeList } from "../../shared/ui/TechBadge";
 
 /**
- * Enlarges the preview over the card's text on hover. It grows to the right, so
- * it stays within the page, and only where there is room for it. Clicks go
- * through to the card's link.
+ * On wide screens a hovered card grows to the left, up and down, over its
+ * neighbours and into the page margin, so that its preview is larger while its
+ * text stays in place. The zoom is limited by the margin available at each
+ * width. `--grown-inset` is the area of the grown card: its media panel (26rem
+ * wide, as tall as the card) scaled from the middle of its right edge.
  */
-const PREVIEW_ZOOM =
-  "pointer-events-none origin-left xl:group-hover:z-10 xl:group-hover:scale-135";
+const CARD_GROWTH = cx(
+  "[--preview-zoom:1] xl:hover:[--preview-zoom:1.15] min-[90rem]:hover:[--preview-zoom:1.35]",
+  "[--grown-inset:calc(50%*(1-var(--preview-zoom)))_0_calc(50%*(1-var(--preview-zoom)))_calc(26rem*(1-var(--preview-zoom)))]",
+);
 
 /**
  * Project card.
@@ -38,7 +42,7 @@ const PREVIEW_ZOOM =
  */
 function ProjectItem({ project }: { project: ProjectData }) {
   const [stillLoading, setStillLoading] = useState(true);
-  const [playing, setPlaying] = useState(false);
+  const [demo, setDemo] = useState<"off" | "loading" | "playing">("off");
   const isTouch = useIsTouch();
 
   // Hover previews wherever hovering is a real gesture — a hybrid laptop can
@@ -46,23 +50,33 @@ function ProjectItem({ project }: { project: ProjectData }) {
   // decides, not the media query.
   const onHover = (next: boolean) => (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
-    setPlaying(next);
+    setDemo(next ? "loading" : "off");
   };
 
   return (
     <Card
       interactive
       // `group` drives the media zoom below; the card's own lift + zoom comes
-      // from Card's `interactive` variant.
+      // from Card's `interactive` variant, except on wide screens, where it
+      // would move the text.
       className={cx(
-        // On wide screens the hovered preview grows past the card, over its
-        // neighbours.
-        "group isolate overflow-hidden xl:overflow-visible xl:hover:z-10",
-        project.featured && "ring-1 ring-accent-500/40",
+        "group isolate overflow-hidden xl:overflow-visible",
+        "xl:transition-[z-index] xl:duration-slow xl:focus-within:translate-y-0 xl:focus-within:scale-100 xl:hover:z-10 xl:hover:translate-y-0 xl:hover:scale-100",
+        CARD_GROWTH,
+        project.featured && "max-xl:ring-1 max-xl:ring-accent-500/40",
       )}
       onPointerEnter={onHover(true)}
       onPointerLeave={onHover(false)}
     >
+      {/* The surface that grows, over the card's own. */}
+      <span
+        aria-hidden="true"
+        className={cx(
+          "absolute inset-(--grown-inset) -z-10 -m-px hidden rounded-lg border border-edge-subtle bg-surface-1 shadow-card transition-[inset,border-color,box-shadow] duration-slow ease-out group-focus-within:border-accent-500/60 group-hover:border-accent-500/60 group-hover:shadow-raised xl:block",
+          project.featured && "ring-1 ring-accent-500/40",
+        )}
+      />
+
       <div className="flex flex-col lg:flex-row">
         {/*
           The captures range from tall phone screenshots to wide architecture
@@ -71,53 +85,61 @@ function ProjectItem({ project }: { project: ProjectData }) {
           From `md` up the panel follows the height of its capture; the minimum
           height keeps its place while it loads.
         */}
-        <div className="relative aspect-video w-full shrink-0 bg-surface-2 p-2 md:aspect-auto md:min-h-80 lg:min-h-0 lg:w-[26rem] lg:self-stretch xl:rounded-l-lg">
-          {stillLoading ? <MediaSkeleton className="absolute inset-0" /> : null}
+        <div className="relative aspect-video w-full shrink-0 md:aspect-auto lg:w-[26rem] lg:self-stretch">
+          <div className="relative h-full w-full origin-right bg-surface-2 p-2 transition-[scale] duration-slow ease-out md:min-h-80 lg:min-h-0 xl:rounded-l-lg xl:group-hover:scale-(--preview-zoom)">
+            {stillLoading ? (
+              <MediaSkeleton className="absolute inset-0" />
+            ) : null}
 
-          <img
-            src={projectStillUrl(project.demoFile)}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            decoding="async"
-            onLoad={() => setStillLoading(false)}
-            onError={() => setStillLoading(false)}
-            className={cx(
-              "h-full w-full rounded-sm object-contain transition-[opacity,scale] duration-slow ease-out",
-              PREVIEW_ZOOM,
-              stillLoading ? "opacity-0" : "opacity-100",
-            )}
-          />
-
-          {project.hasDemo && playing ? (
-            <video
-              src={projectVideoUrl(project.demoFile)}
-              aria-label={`${project.title} demo animation`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              // A video that fails to load leaves the still in view.
-              onError={() => setPlaying(false)}
+            <img
+              src={projectStillUrl(project.demoFile)}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setStillLoading(false)}
+              onError={() => setStillLoading(false)}
               className={cx(
-                "absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] animate-fade-in rounded-sm object-contain transition-[scale] duration-slow ease-out",
-                PREVIEW_ZOOM,
+                "h-full w-full rounded-sm object-contain transition-opacity duration-slow ease-out",
+                stillLoading ? "opacity-0" : "opacity-100",
+                // Its shape can differ from the video's, so it would show
+                // around it.
+                demo === "playing" && "invisible",
               )}
             />
-          ) : null}
+
+            {project.hasDemo && demo !== "off" ? (
+              <video
+                src={projectVideoUrl(project.demoFile)}
+                aria-label={`${project.title} demo animation`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                // The still stays in view until the video has a frame to show.
+                onLoadedData={() => setDemo("playing")}
+                // A video that fails to load leaves the still in view.
+                onError={() => setDemo("off")}
+                className={cx(
+                  "absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-sm object-contain",
+                  demo === "loading" && "invisible",
+                )}
+              />
+            ) : null}
+          </div>
 
           {project.hasDemo && isTouch ? (
             <button
               type="button"
-              onClick={() => setPlaying((v) => !v)}
-              aria-pressed={playing}
+              onClick={() => setDemo(demo === "off" ? "loading" : "off")}
+              aria-pressed={demo !== "off"}
               className="absolute right-2 bottom-2 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-md bg-surface-0/80 px-2.5 text-xs font-semibold text-content-1 backdrop-blur-xs"
             >
-              {playing ? (
+              {demo !== "off" ? (
                 <MdOutlinePause aria-hidden="true" />
               ) : (
                 <HiPlay aria-hidden="true" />
               )}
-              {playing ? "Stop" : "Preview"}
+              {demo !== "off" ? "Stop" : "Preview"}
             </button>
           ) : null}
         </div>
@@ -150,7 +172,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackLink(project.link, "projects")}
-                className="min-w-0 text-content-1 no-underline after:absolute after:inset-0 after:content-[''] hover:text-accent-300"
+                className="min-w-0 text-content-1 no-underline after:absolute after:inset-(--grown-inset) after:content-[''] hover:text-accent-300"
               >
                 {project.title}
               </a>

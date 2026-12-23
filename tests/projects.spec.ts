@@ -205,23 +205,28 @@ for (const { width, minWidth, minHeight } of [
 
 for (const { width, zoom } of [
   { width: 768, zoom: 1 },
-  { width: 1280, zoom: 1.35 },
+  { width: 1280, zoom: 1.15 },
+  { width: 1440, zoom: 1.35 },
 ]) {
   test.describe(`hovering a card at ${width}px`, () => {
     test.skip(({ isMobile }) => isMobile, "Phones have no hover");
     test.use({ viewport: { width, height: 800 } });
 
-    test(`scales its preview by ${zoom} without scrolling sideways`, async ({
-      page,
-    }) => {
+    test(`scales its preview by ${zoom} within the page`, async ({ page }) => {
       const project = card(page, "PictoTrainer");
-      const image = project.getByRole("img", { name: / screenshot$/ });
+      const image = project.getByAltText(/ screenshot$/);
       await expectImagesToLoad(image);
+      const atRest = (await image.boundingBox())!;
 
       await project.getByRole("heading").hover();
 
       await expect(project.getByLabel("PictoTrainer demo")).toBeVisible();
-      await expect(image).toHaveCSS("scale", zoom === 1 ? "none" : `${zoom}`);
+      // Below 1280px the whole card grows slightly instead.
+      const growth = zoom === 1 ? 1.02 : zoom;
+      await expect
+        .poll(async () => (await image.boundingBox())!.width / atRest.width)
+        .toBeCloseTo(growth, 2);
+      expect((await image.boundingBox())!.x).toBeGreaterThanOrEqual(0);
       const contentWidth = await page.evaluate(
         () => document.documentElement.scrollWidth,
       );
@@ -229,6 +234,61 @@ for (const { width, zoom } of [
     });
   });
 }
+
+for (const width of [1280, 1440]) {
+  test.describe(`the text of a hovered card at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, "Phones have no hover");
+    test.use({ viewport: { width, height: 800 } });
+
+    test("stays in place and uncovered", async ({ page }) => {
+      const project = card(page, "PictoTrainer");
+      const next = card(page, "El Bombas");
+      const image = project.getByAltText(/ screenshot$/);
+      const description = project.getByRole("paragraph");
+      await expectImagesToLoad(page.getByRole("img", { name: / screenshot$/ }));
+      await project.scrollIntoViewIfNeeded();
+      const imageAtRest = (await image.boundingBox())!;
+      const textAtRest = await description.boundingBox();
+      const nextAtRest = await next.boundingBox();
+
+      // The card's link lies over the text.
+      await description.hover({ force: true });
+      await expect
+        .poll(async () => (await image.boundingBox())!.width)
+        .toBeGreaterThan(imageAtRest.width * 1.14);
+
+      const enlarged = (await image.boundingBox())!;
+      expect(enlarged.x + enlarged.width).toBeLessThanOrEqual(textAtRest!.x);
+      expect(await description.boundingBox()).toEqual(textAtRest);
+      expect(await next.boundingBox()).toEqual(nextAtRest);
+    });
+  });
+}
+
+test("the still and the demo are never shown together", async ({
+  page,
+  isMobile,
+}) => {
+  const project = card(page, "Unfollower Finder");
+  const still = project.getByAltText(/ screenshot$/);
+  const demo = project.getByLabel("Unfollower Finder demo");
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\.mp4$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  if (isMobile) await project.getByRole("button", { name: "Preview" }).tap();
+  else await project.hover();
+
+  await expect(demo).toBeAttached();
+  await expect(demo).toBeHidden();
+  await expect(still).toBeVisible();
+  release();
+  await expect(demo).toBeVisible();
+  await expect(still).toBeHidden();
+});
 
 test("a project opens from its enlarged preview", async ({
   page,
@@ -239,13 +299,20 @@ test("a project opens from its enlarged preview", async ({
     (project) => project.hasDemo && project.link,
   )!;
   const project = card(page, title);
-  const image = project.getByRole("img", { name: / screenshot$/ });
+  const image = project.getByAltText(/ screenshot$/);
+  await expectImagesToLoad(image);
+  const atRest = (await image.boundingBox())!;
   await image.hover({ force: true });
-  await expect(image).toHaveCSS("scale", "1.35");
+  await expect
+    .poll(async () => (await image.boundingBox())!.width / atRest.width)
+    .toBeCloseTo(1.15, 2);
 
   const popup = page.waitForEvent("popup");
+  // On the part of the preview that is outside the card at rest.
   const box = (await image.boundingBox())!;
-  await page.mouse.click(box.x + box.width - 20, box.y + box.height / 2);
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.down();
+  await page.mouse.up();
 
   await expect(await popup).toHaveURL(new URL(link!).href);
 });
