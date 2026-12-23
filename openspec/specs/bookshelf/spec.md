@@ -23,6 +23,29 @@ The section SHALL group the books in labelled shelves, in this order: Agility & 
 - **WHEN** the visitor hovers a shelf label
 - **THEN** the label and its shelf are enlarged
 
+### Requirement: Level shelves
+The books SHALL stand upright on a board whose front edge is horizontal.
+
+#### Scenario: Any screen size
+- **WHEN** the Bookshelf is opened on a mobile or a desktop viewport
+- **THEN** the front edge of every board is horizontal
+
+### Requirement: Books at real scale
+Each book SHALL be drawn from its real height, cover width and page count, at one scale shared by every book.
+
+#### Scenario: Relative sizes
+- **WHEN** two books are displayed
+- **THEN** their heights and cover widths keep the proportion of the physical books
+- **AND** the one with more pages is thicker
+
+#### Scenario: Spine text
+- **WHEN** a book is displayed
+- **THEN** its title fits inside its spine
+
+#### Scenario: Add a book
+- **WHEN** the owner adds an entry with its real size and a cover image to the content
+- **THEN** the book is displayed without any change to code or styles
+
 ### Requirement: 3D books
 Each book SHALL be drawn as a 3D volume that shows its title on the spine and reveals its cover on hover, on keyboard focus or on a first tap. The pointer in use SHALL decide the behaviour, so a device with both a mouse and a touch screen supports both.
 
@@ -30,8 +53,13 @@ Each book SHALL be drawn as a 3D volume that shows its title on the spine and re
 - **WHEN** the visitor hovers a book with a mouse, or focuses it with the keyboard
 - **THEN** the book turns to show its cover
 
+#### Scenario: Move along a shelf
+- **WHEN** the visitor moves the mouse along a shelf, in either direction
+- **THEN** the book whose resting position is under the pointer opens, even if the cover of another open book is over it
+- **AND** every book opens in turn and only one is open at a time
+
 #### Scenario: Open a book
-- **WHEN** the visitor clicks any part of a book, or activates it with the keyboard
+- **WHEN** the visitor clicks while a book is open, or activates a book with the keyboard
 - **THEN** the page of that book opens in a new tab
 
 #### Scenario: First tap on a book
@@ -39,7 +67,7 @@ Each book SHALL be drawn as a 3D volume that shows its title on the spine and re
 - **THEN** the book turns to show its cover and no page opens
 
 #### Scenario: Second tap on a book
-- **WHEN** the visitor taps the open book again
+- **WHEN** the visitor taps any part of the open book, including its cover over other books
 - **THEN** the page of that book opens in a new tab
 
 #### Scenario: Tap elsewhere

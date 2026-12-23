@@ -40,10 +40,12 @@ fails `npm run typecheck` rather than breaking silently.
   `src/assets/techIcons/`.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.
-- **Library** — `height`, `spine.width` and the optional `depth` are the book's
-  real-world dimensions; the 3D shelf scales every book by one shared factor so
-  those proportions hold at any viewport width. See
-  [`src/pages/Bookshelf/shelfGeometry.ts`](src/pages/Bookshelf/shelfGeometry.ts).
+- **Library** — `cover` is a filename in `src/assets/bookCovers/`. `size` is the
+  physical book: height and cover width in millimetres, and its page count, which
+  gives the thickness. In `spine`, `fontSize` and `start` (where the text begins,
+  from the top) are percentages of the book's height. `npm test` checks that the
+  text fits. See
+  [`src/pages/Bookshelf/Book/bookGeometry.ts`](src/pages/Bookshelf/Book/bookGeometry.ts).
 - **Research** — set `published: false` to hide an entry without deleting it.
 
 ## Layout of the source
