@@ -19,8 +19,8 @@ const BOOK_LEAN = 15;
 
 const LEAN_RADIANS = (BOOK_LEAN * Math.PI) / 180;
 
-/** Thickness of the shelf board, in px — the front edge you actually see. */
-const PLANK_THICKNESS = 14;
+/** Thickness of the shelf board, in px — its front edge holds the title. */
+const PLANK_THICKNESS = 38;
 
 /** Horizontal gap between two leaning spines, in px. */
 const BOOK_GAP = 5;
@@ -31,7 +31,7 @@ const PLANK_OVERHANG = 28;
 /** How far the board sticks out in front of the spines, in px of depth. */
 const PLANK_LIP = 40;
 
-/** Slack around the projected scene so glows and hover states aren't clipped. */
+/** Slack around the projected scene for glows and hover states. */
 const SCENE_PADDING = 18;
 
 export type ShelfScene = {

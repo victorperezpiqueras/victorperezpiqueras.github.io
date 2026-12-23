@@ -9,6 +9,7 @@
  *  .shelf__row         the books: flex, bottom-aligned.
  *  .shelf__link        one book's link, and the area of the shelf that opens it.
  *  .shelf__plank       the board's front edge, a plain rectangle.
+ *  .shelf__label       the shelf's title, on that edge.
  *  .shelf__plank-top   its top surface, going back from that edge.
  *
  * The board uses the same oblique projection as the books (see Book.css), where
@@ -18,21 +19,11 @@
 .shelf {
   position: relative;
   width: 100%;
-  overflow: hidden;
   transition: transform var(--transition-duration-base) var(--ease-out);
 }
 
 /* Hovering a label picks out its shelf: both grow. */
-.shelf-label {
-  transform-origin: left center;
-  transition: transform var(--transition-duration-base) var(--ease-out);
-}
-
-.shelf-label:hover {
-  transform: scale(1.1);
-}
-
-.shelf-label:hover + .shelf {
+.shelf:has(.shelf__label:hover) {
   transform: scale(1.02);
 }
 
@@ -147,6 +138,9 @@
 .shelf__plank-front {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
   border-radius: 0 0 3px 3px;
   background: linear-gradient(
     180deg,
@@ -158,6 +152,28 @@
   transition: box-shadow var(--transition-duration-base) var(--ease-out);
 }
 
+.shelf__label {
+  margin: 0;
+  color: #0f172a;
+  /* The scene shrinks on phones, so the text grows to stay readable. */
+  font-size: max(18px, 13px / var(--scale, 1));
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 0 10px var(--shelf-glow);
+  transform-origin: left center;
+  transition: transform var(--transition-duration-base) var(--ease-out);
+}
+
+.shelf__label:hover {
+  transform: scale(1.1);
+}
+
+.shelf__count {
+  margin-left: 0.5em;
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
 .shelf:hover .shelf__plank-front,
 .shelf:focus-within .shelf__plank-front {
   box-shadow: 0 8px 40px 10px var(--shelf-glow, rgb(255 255 255 / 0.5));
@@ -165,7 +181,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shelf,
-  .shelf-label,
+  .shelf__label,
   .shelf__plank-front {
     transition: none;
   }

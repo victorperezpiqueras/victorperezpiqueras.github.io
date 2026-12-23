@@ -13,7 +13,7 @@ The Bookshelf SHALL be available at every viewport width, with the shelves scale
 - **THEN** every shelf fits the width without sideways scrolling
 
 ### Requirement: Shelves by topic
-The section SHALL group the books in labelled shelves, in this order: Agility & DevOps, Software, In Progress.
+The section SHALL group the books in labelled shelves, in this order: Agility & DevOps, Software, In Progress. The label SHALL be on the front edge of the board, and a shelf without books SHALL NOT be displayed.
 
 #### Scenario: Book placement
 - **WHEN** a book is tagged with one of the shelf topics

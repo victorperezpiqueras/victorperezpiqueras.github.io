@@ -12,30 +12,27 @@ type TagStyle = {
   label: string;
   /** Colour of the board's glow. */
   glow: string;
-  chip: string;
 };
 
 const TAG_STYLES: Record<BookTag, TagStyle> = {
   agilityDevops: {
     label: "Agility & DevOps",
     glow: "rgb(251 191 36 / 0.5)",
-    chip: "bg-hue-amber/15 text-hue-amber ring-hue-amber/40",
   },
   software: {
     label: "Software",
     glow: "rgb(96 165 250 / 0.5)",
-    chip: "bg-hue-sky/15 text-hue-sky ring-hue-sky/40",
   },
   pending: {
     label: "In Progress",
     glow: "rgb(148 163 184 / 0.45)",
-    chip: "bg-surface-2 text-content-2 ring-edge-strong",
   },
 };
 
 const TAG_ORDER = Object.keys(TAG_STYLES) as BookTag[];
 
 type ShelfProps = {
+  label: string;
   books: BookData[];
   scene: ShelfScene;
   glow: string;
@@ -47,6 +44,7 @@ type ShelfProps = {
 };
 
 function Shelf({
+  label,
   books,
   scene,
   glow,
@@ -71,9 +69,14 @@ function Shelf({
     >
       <div className="shelf__scene">
         <div className="shelf__stage">
-          <div className="shelf__plank" aria-hidden="true">
+          <div className="shelf__plank">
             <div className="shelf__plank-top" />
-            <div className="shelf__plank-front" />
+            <div className="shelf__plank-front">
+              <h3 className="shelf__label">
+                {label}
+                <span className="shelf__count">{books.length}</span>
+              </h3>
+            </div>
           </div>
           <ul className="shelf__row">
             {books.map((book, index) => (
@@ -125,7 +128,7 @@ function Bookshelf({ books }: { books: BookData[] }) {
     <div
       ref={containerRef}
       className={cx(
-        "bookshelf flex flex-col gap-5",
+        "bookshelf flex flex-col gap-8",
         openBook.usingTouch && "bookshelf--touch",
       )}
     >
@@ -137,16 +140,9 @@ function Bookshelf({ books }: { books: BookData[] }) {
       </p>
 
       {groups.map((group) => (
-        <section key={group.tag} className="flex flex-col gap-2">
-          <h3
-            className={`shelf-label m-0 w-fit rounded-md px-3 py-1.5 text-base font-semibold ring-1 ring-inset ${group.style.chip}`}
-          >
-            {group.style.label}
-            <span className="ml-2 text-xs font-normal opacity-70">
-              {group.books.length}
-            </span>
-          </h3>
+        <section key={group.tag}>
           <Shelf
+            label={group.style.label}
             books={group.books}
             scene={group.scene}
             glow={group.style.glow}

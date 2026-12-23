@@ -4,7 +4,6 @@ import { data, expect, openSection, test } from "./fixtures";
 const SHELVES = [
   { label: "Agility & DevOps", tag: "agilityDevops" },
   { label: "Software", tag: "software" },
-  { label: "In Progress", tag: "pending" },
 ];
 
 const shelf = (page: Page, label: string) =>
@@ -42,7 +41,7 @@ test("a click opens a book in a new tab", async ({
   expectNewTab,
 }) => {
   test.skip(isMobile, "On touch, the first tap shows the cover");
-  const { title, link } = bookOn("pending");
+  const { title, link } = bookOn("agilityDevops");
 
   await expectNewTab(page.getByRole("link", { name: title }), link);
 });
@@ -68,7 +67,9 @@ test("the first tap shows the cover and the second opens the book", async ({
 test("tapping elsewhere closes the open book", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Tapping needs a touch screen");
   const first = page.getByRole("link", { name: bookOn("software").title });
-  const second = page.getByRole("link", { name: bookOn("pending").title });
+  const second = page.getByRole("link", {
+    name: bookOn("agilityDevops").title,
+  });
   const firstResting = await turn(first);
   const secondResting = await turn(second);
 
@@ -89,7 +90,7 @@ test("a mouse on a touch screen turns a book and opens it with one click", async
   isMobile,
 }) => {
   test.skip(!isMobile, "Covers a mouse attached to a touch device");
-  const { title, link } = bookOn("pending");
+  const { title, link } = bookOn("agilityDevops");
   const book = page.getByRole("link", { name: title });
   const resting = await turn(book);
 
@@ -133,7 +134,7 @@ test("the instructions fit the input", async ({ page, isMobile }) => {
 
 test("hovering a book turns it", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones have no hover");
-  const book = shelf(page, "In Progress").getByRole("link");
+  const book = page.getByRole("link", { name: bookOn("software").title });
   const resting = await turn(book);
 
   await book.hover();
@@ -157,6 +158,39 @@ test("hovering a label enlarges it and its shelf", async ({
 
   await expect.poll(() => width(label)).toBeGreaterThan(labelWidth);
   await expect.poll(() => width(plank)).toBeGreaterThan(plankWidth);
+});
+
+test("the title of a shelf is on its board", async ({ page }) => {
+  for (const { label } of SHELVES) {
+    const section = shelf(page, label);
+    const title = (await section.getByRole("heading").boundingBox())!;
+    const board = (await section.locator(".shelf__plank-front").boundingBox())!;
+    expect(title.x).toBeGreaterThanOrEqual(board.x);
+    expect(title.y).toBeGreaterThanOrEqual(board.y);
+    expect(title.x + title.width).toBeLessThanOrEqual(board.x + board.width);
+    expect(title.y + title.height).toBeLessThanOrEqual(board.y + board.height);
+  }
+});
+
+test("nothing cuts off the glow of a board", async ({ page }) => {
+  for (const { label } of SHELVES) {
+    const clippedBy = await shelf(page, label)
+      .locator(".shelf__plank-front")
+      .evaluate((front) => {
+        const clipping: string[] = [];
+        for (
+          let el = front.parentElement;
+          el && el !== document.body;
+          el = el.parentElement
+        ) {
+          if (getComputedStyle(el).overflow !== "visible") {
+            clipping.push(el.className);
+          }
+        }
+        return clipping;
+      });
+    expect(clippedBy).toEqual([]);
+  }
 });
 
 test("the front edge of the board is horizontal", async ({ page }) => {
