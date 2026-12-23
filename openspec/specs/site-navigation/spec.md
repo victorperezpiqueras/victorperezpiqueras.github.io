@@ -40,14 +40,23 @@ The full header SHALL link to the owner's LinkedIn, GitHub and ORCID profiles, e
 ### Requirement: Certification badge stacks
 The full header SHALL show the certification badges grouped in stacks, each badge linking to its public credential in a new tab.
 
-#### Scenario: Expand and open on desktop
-- **WHEN** the visitor hovers a stack, whose badges overlap, on a viewport of 768px or wider
-- **THEN** the badges of that stack spread out
-- **AND** clicking a badge opens its credential in a new tab
+#### Scenario: Stacks at rest
+- **WHEN** the visitor is not interacting with a stack
+- **THEN** its badges overlap, and every second badge sits slightly higher than the others
 
-#### Scenario: Open on mobile
-- **WHEN** the visitor taps a badge on a viewport narrower than 768px, where badges sit side by side
-- **THEN** its credential opens in a new tab on the first tap
+#### Scenario: Expand and open with a mouse or keyboard
+- **WHEN** the visitor hovers a stack or moves the keyboard focus into it
+- **THEN** the badges of that stack spread out and grow, without moving the content below the header
+- **AND** activating a badge opens its credential in a new tab
+
+#### Scenario: Expand and open on touch
+- **WHEN** the visitor taps a stack that is not expanded
+- **THEN** it expands as on hover, and no credential opens
+- **AND** tapping a badge of the expanded stack opens its credential in a new tab
+
+#### Scenario: Close on touch
+- **WHEN** the visitor taps outside an expanded stack
+- **THEN** the stack returns to rest
 
 ### Requirement: Section tabs
 The site SHALL organise its content in tabs, in this order: About me, Projects, Achievements, Research, Bookshelf. Only the selected section SHALL be displayed.

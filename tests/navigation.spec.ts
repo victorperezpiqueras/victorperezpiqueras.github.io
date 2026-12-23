@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { data, expect, openSection, SECTION_IDS, test } from "./fixtures";
 
 test("opens on About me and lists the sections in order", async ({ page }) => {
@@ -120,18 +120,160 @@ test("social links open in a new tab", async ({ page, expectNewTab }) => {
   }
 });
 
-test("certification badges open on the first activation", async ({
+/** Where each badge of a stack is drawn. */
+async function badgeBoxes(stack: Locator) {
+  const badges = await stack.getByRole("listitem").all();
+  return Promise.all(badges.map(async (badge) => (await badge.boundingBox())!));
+}
+
+async function expectExpanded(stack: Locator, restingWidth: number) {
+  await expect(async () => {
+    const boxes = await badgeBoxes(stack);
+    for (const [index, box] of boxes.entries()) {
+      expect(box.width).toBeGreaterThan(restingWidth * 1.15);
+      if (index > 0) {
+        const previous = boxes[index - 1];
+        expect(box.x).toBeGreaterThanOrEqual(previous.x + previous.width);
+      }
+    }
+  }).toPass({ timeout: 5000 });
+}
+
+async function expectAtRest(stack: Locator, restingWidth: number) {
+  await expect(async () => {
+    const boxes = await badgeBoxes(stack);
+    for (const [index, box] of boxes.entries()) {
+      expect(box.width).toBeCloseTo(restingWidth, 0);
+      if (index > 0) {
+        const previous = boxes[index - 1];
+        expect(box.x).toBeLessThan(previous.x + previous.width);
+      }
+    }
+  }).toPass({ timeout: 5000 });
+}
+
+test("certification badges overlap and alternate in height", async ({
   page,
-  expectNewTab,
 }) => {
   await page.goto("/");
 
-  for (const stack of data.header.badgeStacks) {
-    const badge = stack.badges[stack.badges.length - 1];
+  for (const { label } of data.header.badgeStacks) {
+    const stack = page.getByRole("list", { name: label });
+    const boxes = await badgeBoxes(stack);
+    await expectAtRest(stack, boxes[0].width);
+    for (const [index, box] of boxes.entries()) {
+      expect(box.y + box.height).toBeCloseTo(
+        boxes[0].y + boxes[0].height - (index % 2) * 3,
+        1,
+      );
+    }
+  }
+});
+
+test("hovering a badge stack expands it, and a click opens the badge", async ({
+  page,
+  isMobile,
+  expectNewTab,
+}) => {
+  test.skip(isMobile, "Phones have no hover");
+  await page.goto("/");
+
+  for (const { label, badges } of data.header.badgeStacks) {
+    const stack = page.getByRole("list", { name: label });
+    const [{ width }] = await badgeBoxes(stack);
+
+    await stack.hover();
+    await expectExpanded(stack, width);
     await expectNewTab(
-      page.getByRole("link", { name: badge.label, exact: true }),
-      badge.url,
+      page.getByRole("link", { name: badges[0].label, exact: true }),
+      badges[0].url,
     );
+
+    await page.mouse.move(0, 0);
+    await expectAtRest(stack, width);
+  }
+});
+
+test("the first tap expands a badge stack and the second opens the badge", async ({
+  page,
+  isMobile,
+  expectNewTab,
+}) => {
+  test.skip(!isMobile, "With a mouse, hovering expands the stack");
+  await page.goto("/");
+  const popups: Page[] = [];
+  page.on("popup", (popup) => popups.push(popup));
+
+  for (const [index, { label, badges }] of data.header.badgeStacks.entries()) {
+    const stack = page.getByRole("list", { name: label });
+    const [{ width }] = await badgeBoxes(stack);
+    const badge = page.getByRole("link", {
+      name: badges[badges.length - 1].label,
+      exact: true,
+    });
+
+    await badge.tap();
+    await expectExpanded(stack, width);
+    expect(popups).toHaveLength(index);
+
+    await expectNewTab(badge, badges[badges.length - 1].url);
+
+    await page.getByRole("heading", { level: 1 }).tap();
+    await expectAtRest(stack, width);
+  }
+});
+
+test("tapping another badge stack closes the open one", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Touch only");
+  await page.goto("/");
+  const [first, second] = data.header.badgeStacks.map(({ label }) =>
+    page.getByRole("list", { name: label }),
+  );
+  const [{ width }] = await badgeBoxes(first);
+
+  await first.getByRole("link").first().tap();
+  await expectExpanded(first, width);
+  await second.getByRole("link").last().tap();
+
+  await expectExpanded(second, width);
+  await expectAtRest(first, width);
+});
+
+test("the keyboard expands a badge stack and opens a badge", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const { label, badges } = data.header.badgeStacks[0];
+  const stack = page.getByRole("list", { name: label });
+  const [{ width }] = await badgeBoxes(stack);
+
+  await page.getByRole("link", { name: "ORCID record" }).focus();
+  await page.keyboard.press("Tab");
+  await expectExpanded(stack, width);
+
+  const popup = page.waitForEvent("popup");
+  await page.keyboard.press("Enter");
+  await expect(await popup).toHaveURL(badges[0].url);
+});
+
+test("expanding a badge stack does not move the page", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const panel = page.locator("#panel-about");
+  const { y } = (await panel.boundingBox())!;
+
+  for (const { label } of data.header.badgeStacks) {
+    const stack = page.getByRole("list", { name: label });
+    const [{ width }] = await badgeBoxes(stack);
+    if (isMobile) await stack.getByRole("link").first().tap();
+    else await stack.hover();
+    await expectExpanded(stack, width);
+    expect((await panel.boundingBox())!.y).toBeCloseTo(y, 0);
   }
 });
 
