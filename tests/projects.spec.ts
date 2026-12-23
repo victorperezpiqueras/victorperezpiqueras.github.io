@@ -36,17 +36,13 @@ test.beforeEach(async ({ page }) => {
   await openSection(page, "projects");
 });
 
-test("projects are listed featured first, then newest first, with their image", async ({
+test("projects are listed newest first, featured or not, with their image", async ({
   page,
 }) => {
   const newestFirst = [...data.projects].reverse();
-  const ordered = [
-    ...newestFirst.filter((project) => project.featured),
-    ...newestFirst.filter((project) => !project.featured),
-  ];
 
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(
-    ordered.map((project) => project.title),
+    newestFirst.map((project) => project.title),
   );
   await expectImagesToLoad(page.getByRole("img", { name: / screenshot$/ }));
 });
