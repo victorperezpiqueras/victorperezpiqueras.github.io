@@ -174,13 +174,13 @@ test("the front edge of the board is horizontal", async ({ page }) => {
   }
 });
 
-test("moving the mouse along a shelf opens every book in turn", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "Phones have no hover");
+for (const { label, tag } of SHELVES) {
+  test(`moving the mouse along the ${label} shelf opens every book in turn`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Phones have no hover");
 
-  for (const { label, tag } of SHELVES) {
     const titles = data.library
       .filter((book) => book.tags.includes(tag))
       .map((book) => book.title);
@@ -206,8 +206,8 @@ test("moving the mouse along a shelf opens every book in turn", async ({
 
     expect(await sweep(x + 1, x + width - 1)).toEqual(titles);
     expect(await sweep(x + width - 1, x + 1)).toEqual([...titles].reverse());
-  }
-});
+  });
+}
 
 test("a click opens the page of the open book, even under another cover", async ({
   page,
