@@ -166,15 +166,15 @@ test("nothing cuts off the glow of a board", async ({ page }) => {
 
 test("the faces of a board meet at its edges", async ({ page }) => {
   for (const { label } of SHELVES) {
-    const box = async (face: string) =>
-      (await shelf(page, label)
-        .locator(`.shelf__plank-${face}`)
-        .boundingBox())!;
-    const [front, top, side] = [
-      await box("front"),
-      await box("top"),
-      await box("side"),
-    ];
+    // Measured in one go, because the section moves while it fades in.
+    const [front, top, side] = await shelf(page, label).evaluate((el) =>
+      ["front", "top", "side"].map((face) => {
+        const { x, y, width, height } = el
+          .querySelector(`.shelf__plank-${face}`)!
+          .getBoundingClientRect();
+        return { x, y, width, height };
+      }),
+    );
     expect(top.x).toBeCloseTo(front.x, 0);
     expect(top.y + top.height).toBeCloseTo(front.y, 0);
     expect(side.x).toBeCloseTo(front.x + front.width, 0);
