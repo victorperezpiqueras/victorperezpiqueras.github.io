@@ -5,6 +5,9 @@ on:
     branches:
       - main
   pull_request:
+  # Publishes the releases of bookshelf-3d when nothing else is pushed.
+  schedule:
+    - cron: "0 5 * * *"
 
 jobs:
   build:
@@ -23,6 +26,10 @@ jobs:
 
       - name: Install NPM packages
         run: npm ci
+
+      # npm ci installs the version in package-lock.json, which can be older.
+      - name: Update bookshelf-3d to its latest release
+        run: npm update bookshelf-3d
 
       - name: Check formatting
         run: npm run format:check

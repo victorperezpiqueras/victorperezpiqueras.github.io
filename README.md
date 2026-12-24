@@ -60,7 +60,9 @@ fails `npm run typecheck` rather than breaking silently.
   the spine, which booksellers list as the third dimension). In `spine`, `fontSize` and `start` (where the text begins,
   from the top) are percentages of the book's height. `npm test` checks that the
   text fits. The shelves are drawn by
-  [bookshelf-3d](https://github.com/victorperezpiqueras/bookshelf-3d).
+  [bookshelf-3d](https://github.com/victorperezpiqueras/bookshelf-3d). Every CI
+  build uses its latest release, and a daily one publishes it. To get it locally, run
+  `npm update bookshelf-3d`.
 - **Research** — set `published: false` to hide an entry without deleting it.
 
 ## CV
