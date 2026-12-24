@@ -108,6 +108,37 @@ test("arrow, Home and End keys change section", async ({ page }) => {
   }
 });
 
+test.describe("switching section after scrolling down", () => {
+  const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
+
+  test.beforeEach(async ({ page }) => {
+    await openSection(page, "about");
+    await page.evaluate(() =>
+      window.scrollTo({ top: 1000, behavior: "instant" }),
+    );
+    expect(await scrollY(page)).toBeGreaterThan(500);
+  });
+
+  // The position is read once, without waiting: an animated scroll would still
+  // be on its way to the top.
+  test("jumps to the top from a tab", async ({ page, activate }) => {
+    await activate(page.locator("#tab-projects"));
+
+    expect(await scrollY(page)).toBe(0);
+    await expect(page.locator("#panel-projects")).toBeVisible();
+    await expect(page.locator("#tab-projects")).toBeFocused();
+  });
+
+  test("jumps to the top with the keyboard", async ({ page }) => {
+    await page.locator("#tab-about").focus();
+    await page.keyboard.press("ArrowRight");
+
+    expect(await scrollY(page)).toBe(0);
+    await expect(page.locator("#panel-projects")).toBeVisible();
+    await expect(page.locator("#tab-projects")).toBeFocused();
+  });
+});
+
 test("social links open in a new tab", async ({ page, expectNewTab }) => {
   await page.goto("/");
 
