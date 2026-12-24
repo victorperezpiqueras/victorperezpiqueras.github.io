@@ -1008,7 +1008,7 @@
     "hardSkills": [
       {
         "area": "Backend",
-        "items": "Python, Flask, Django, NodeJS, REST APIs, ETLs, clean and hexagonal architecture, queues, event bus."
+        "items": "Python, Flask, Django, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
       },
       {
         "area": "Frontend",
@@ -1024,7 +1024,7 @@
       },
       {
         "area": "AI",
-        "items": "GitHub Agentic Workflows."
+        "items": "Claude Code, GitHub Copilot, GitHub Agentic Workflows."
       },
       {
         "area": "Tools",
