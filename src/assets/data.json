@@ -149,7 +149,7 @@
               "Developed new modules of the MCO railway maintenance platform at TMConnected, a cloud SaaS serving 1500+ users across 160+ companies and handling millions of cloud events annually, using AWS, Python, microservices, ETLs, Angular and microfrontends.",
               "Led the development of a notification service, processing 800k+ near real-time logs annually, and a maintenance management module built with microfrontends and hexagonal architecture.",
               "Introduced feature flags and CI/CD enhancements, reducing feature delivery from months to weeks.",
-              "As Scrum Master, improved engineering practices by coaching developers, establishing flow metrics, adopting pair programming, and adding unit testing foundations to new projects."
+              "As Scrum Master, coached developers, established flow metrics, adopted pair programming, and added unit testing to new projects."
             ],
             "labels": [
               "angular",
@@ -203,9 +203,10 @@
             "position": "Software Engineer",
             "shortPosition": "SE",
             "highlights": [
-              "In Progress..."
+              "Developed the TrustWorks product full stack, and brought its core libraries and infrastructure up to date.",
+              "Led the adoption of AI in the engineering team.",
+              "Introduced automated agentic workflows that speed up development, bug triage and QA validation."
             ],
-            "cvHighlights": [],
             "labels": [
               "aws",
               "python"
