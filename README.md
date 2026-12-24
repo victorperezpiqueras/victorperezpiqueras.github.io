@@ -59,8 +59,8 @@ fails `npm run typecheck` rather than breaking silently.
   physical book in millimetres: height, cover width and thickness (the width of
   the spine, which booksellers list as the third dimension). In `spine`, `fontSize` and `start` (where the text begins,
   from the top) are percentages of the book's height. `npm test` checks that the
-  text fits. See
-  [`src/pages/Bookshelf/Book/bookGeometry.ts`](src/pages/Bookshelf/Book/bookGeometry.ts).
+  text fits. The shelves are drawn by
+  [bookshelf-3d](https://github.com/victorperezpiqueras/bookshelf-3d).
 - **Research** — set `published: false` to hide an entry without deleting it.
 
 ## CV
@@ -83,7 +83,7 @@ src/
   models/           types for data.json
   pages/            one folder per section
   shared/
-    hooks/          useMediaQuery, useElementWidth, useInView, useCopyToClipboard
+    hooks/          useMediaQuery, useInView, useCopyToClipboard
     lib/            analytics, date formatting, asset URLs
     ui/             design-system primitives (Card, Chip, Timeline, Tooltip, …)
   styles/
