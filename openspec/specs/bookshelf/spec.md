@@ -70,3 +70,10 @@ Each book SHALL be drawn as a 3D volume that shows its title on the spine and re
 - **WHEN** a book was opened by a tap and the visitor taps outside it
 - **THEN** the book closes
 - **AND** if the tap was on another book, that one shows its cover
+
+### Requirement: Link to the repository
+The section SHALL display a card under the shelves that says the bookshelf is open source and links to its repository.
+
+#### Scenario: Open the repository
+- **WHEN** the visitor activates the card
+- **THEN** the repository of the bookshelf opens in a new tab

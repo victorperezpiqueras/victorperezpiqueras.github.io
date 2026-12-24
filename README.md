@@ -73,6 +73,8 @@ fails `npm run typecheck` rather than breaking silently.
   `npm run images`. It resizes it, converts it to WebP and deletes the original, so
   use the `.webp` name in `data.json`. `npm test` fails if an image is over the
   limits of its folder, in [`scripts/imageLimits.json`](scripts/imageLimits.json).
+- **Bookshelf repository** — `bookshelfRepo` has the texts and the link of the card
+  under the shelves.
 - **Research** — set `published: false` to hide an entry without deleting it.
 
 ## CV

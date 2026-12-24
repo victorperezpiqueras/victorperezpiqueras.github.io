@@ -13,7 +13,7 @@ The site SHALL report an event with the section name when the visitor selects a 
 - **THEN** an "open from menu" event labelled "projects" is reported
 
 ### Requirement: Link events
-The site SHALL report an event with the destination and the section it was opened from when the visitor opens a social profile, project, achievement, publication, book or certification badge.
+The site SHALL report an event with the destination and the section it was opened from when the visitor opens a social profile, project, achievement, publication, book, bookshelf repository or certification badge.
 
 #### Scenario: Open a project
 - **WHEN** the visitor opens a project link

@@ -68,7 +68,7 @@ const SECTIONS: Section[] = [
     label: "Bookshelf",
     shortLabel: "Books",
     icon: <BsFillBookmarkFill />,
-    render: () => <Bookshelf books={data.library} />,
+    render: () => <Bookshelf books={data.library} repo={data.bookshelfRepo} />,
   },
 ];
 
