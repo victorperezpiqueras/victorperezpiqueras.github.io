@@ -1,0 +1,370 @@
+/* The measurements come from the original PowerPoint design, in points. */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --accent: #00cc99;
+  --rail: #d9d9d9;
+  --heading: "Libre Franklin", sans-serif;
+  /* Rokkitt looks smaller than the design's Rockwell, so its sizes are 10% larger. */
+  --body: "Rokkitt", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: #000;
+  font-family: var(--heading);
+  font-weight: 700;
+  /* Libre Franklin's spaces are so narrow that PDF readers can miss them. */
+  word-spacing: 0.1em;
+  print-color-adjust: exact;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+.cv {
+  width: 595.28pt;
+  height: 841.89pt;
+  padding-bottom: 14pt;
+}
+
+/* Positioned, so the PDF's text follows the order of the page. */
+header,
+section {
+  position: relative;
+}
+
+/* Header */
+
+header {
+  height: 128pt;
+}
+
+.banner {
+  position: absolute;
+  top: 24.1pt;
+  left: 103.4pt;
+  width: 461.3pt;
+  height: 72pt;
+  padding-right: 14pt;
+  background: var(--accent);
+  text-align: right;
+}
+
+h1 {
+  margin-top: 7pt;
+  font-size: 25.2pt;
+  line-height: 34pt;
+  text-transform: uppercase;
+}
+
+.banner p {
+  margin-top: 3pt;
+  font-size: 11.2pt;
+  line-height: 15pt;
+}
+
+.portrait {
+  position: absolute;
+  top: 9pt;
+  left: 11.8pt;
+  width: 141.7pt;
+  height: 141.7pt;
+  border: 7pt solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  mask-image: radial-gradient(closest-side, #000 88%, transparent);
+}
+
+address {
+  position: absolute;
+  top: 102pt;
+  right: 44.4pt;
+  display: flex;
+  gap: 9pt;
+  height: 18pt;
+  font-size: 7.4pt;
+  font-style: normal;
+}
+
+address a {
+  display: flex;
+  gap: 4pt;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+address img {
+  width: 13pt;
+}
+
+address .github {
+  width: 17.7pt;
+}
+
+.profile span {
+  color: #0000ff;
+  text-decoration: underline;
+}
+
+/* Sections */
+
+h2 {
+  font-size: 12.5pt;
+  line-height: 20pt;
+  text-transform: uppercase;
+}
+
+h2::after {
+  display: block;
+  height: 5.2pt;
+  margin-top: 2pt;
+  background: var(--accent);
+  box-shadow: 0 1pt 1.5pt rgb(0 0 0 / 35%);
+  content: "";
+}
+
+.date {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.rail {
+  position: relative;
+}
+
+.rail::before {
+  position: absolute;
+  width: 3.6pt;
+  background: var(--rail);
+  box-shadow: 0 1pt 1.5pt rgb(0 0 0 / 25%);
+  content: "";
+}
+
+.about h2 {
+  width: 189pt;
+  margin-left: 373.4pt;
+  padding-right: 4pt;
+  text-align: right;
+}
+
+.about h2::after {
+  margin-right: -4pt;
+}
+
+.about p {
+  margin: 7pt 42pt 0 35.3pt;
+  font-family: var(--body);
+  font-size: 9.7pt;
+  font-weight: 400;
+  word-spacing: 0;
+  line-height: 10.8pt;
+}
+
+.experience {
+  margin-top: 9pt;
+}
+
+.experience h2 {
+  width: 300.1pt;
+  margin-left: 28.5pt;
+}
+
+.experience > ol {
+  margin-top: 8pt;
+  padding: 0 44.4pt 1pt 49.7pt;
+}
+
+.experience > ol::before {
+  top: 0;
+  bottom: 0;
+  left: 32.6pt;
+}
+
+.experience > ol > li {
+  position: relative;
+}
+
+.experience > ol > li + li {
+  margin-top: 6.5pt;
+}
+
+.experience img {
+  position: absolute;
+  top: -1pt;
+  left: -21.6pt;
+  width: 21.5pt;
+}
+
+h3 {
+  display: flex;
+  font-size: 8.4pt;
+  line-height: 13pt;
+}
+
+.company {
+  color: #595959;
+  font-size: 7.4pt;
+  line-height: 12pt;
+}
+
+/* Lists with bullets */
+
+.experience ul,
+.hard-skills ul,
+.soft-skills ul {
+  font-family: var(--body);
+  font-weight: 400;
+  word-spacing: 0;
+}
+
+.experience li li,
+.hard-skills li,
+.soft-skills li {
+  padding-left: 13.5pt;
+  text-indent: -13.5pt;
+}
+
+.experience li li::before,
+.hard-skills li::before,
+.soft-skills li::before {
+  display: inline-block;
+  width: 13.5pt;
+  font-family: var(--heading);
+  text-indent: 0;
+  content: "•";
+}
+
+.experience li li:only-child {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.experience li li:only-child::before {
+  content: none;
+}
+
+.experience ul {
+  margin-top: 2pt;
+  font-size: 8.8pt;
+  line-height: 9.7pt;
+}
+
+/* Lower half */
+
+.columns {
+  display: grid;
+  grid-template-columns: 185.4pt 321.7pt;
+  column-gap: 21.4pt;
+  align-items: start;
+  margin: 10pt 0 0 24.4pt;
+}
+
+.hard-skills ul {
+  margin: 7pt 0 0 8pt;
+  font-size: 9.9pt;
+  line-height: 11pt;
+}
+
+.hard-skills li + li {
+  margin-top: 5.2pt;
+}
+
+.soft-skills {
+  margin-top: 5pt;
+}
+
+.soft-skills ul {
+  margin: 11pt 0 0 8pt;
+  font-size: 11pt;
+  line-height: 12.1pt;
+}
+
+.columns .rail::before {
+  top: 18pt;
+  bottom: 0;
+}
+
+.columns .rail h2 {
+  margin-left: 21.6pt;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 20.3pt;
+  padding-right: 1pt;
+  font-size: 8.4pt;
+}
+
+.icons {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: 24pt;
+  margin: 0 8.6pt 0 -10.2pt;
+}
+
+.icons img {
+  width: 17pt;
+}
+
+.icons.stacked {
+  height: 21pt;
+}
+
+.stacked img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.stacked img + img {
+  top: 4pt;
+  left: 6pt;
+}
+
+.certifications ul {
+  margin-top: 6pt;
+}
+
+.education,
+.achievements {
+  margin-top: 2pt;
+}
+
+.education ul {
+  margin-top: 5pt;
+}
+
+.education .row {
+  height: 18.5pt;
+}
+
+.achievements ul {
+  margin-top: 3pt;
+}

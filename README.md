@@ -12,7 +12,8 @@ dark-only, and driven by a single content file.
 | Command                     | What it does                             |
 | --------------------------- | ---------------------------------------- |
 | `npm start` / `npm run dev` | Dev server                               |
-| `npm run build`             | Production build into `dist/`            |
+| `npm run cv`                | Generates the CV PDF from its template   |
+| `npm run build`             | Generates the CV and builds into `dist/` |
 | `npm run preview`           | Serve the production build locally       |
 | `npm run typecheck`         | `tsc --noEmit` (strict)                  |
 | `npm run lint`              | ESLint (TS, react-hooks, jsx-a11y)       |
@@ -26,7 +27,10 @@ the `gh-pages` branch.
 The tests in [`tests`](tests) check the behaviour described in
 [`openspec/specs`](openspec/specs) at 375px (touch) and 1280px. They build the
 site first and answer every external request locally, so nothing reaches Google
-Analytics. Run `npx playwright install chromium` once before the first run.
+Analytics.
+
+The CV and the tests need a browser: run `npx playwright install chromium` once
+before the first build.
 
 ## Editing content
 
@@ -34,6 +38,11 @@ All copy lives in [`src/assets/data.json`](src/assets/data.json); the components
 only render it. The shapes are typed in [`src/models`](src/models), so a mismatch
 fails `npm run typecheck` rather than breaking silently.
 
+- **Experience** — `highlights` are shown on the website and in the CV. Add
+  `cvHighlights` with a shorter version when they don't fit in the CV.
+- **CV** — see [below](#cv). `cvTitle` is the one-line version of an entry for the
+  CV. Achievements are only in the CV if they have a `cv` title and year. The
+  skills are in `cv`.
 - **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
   a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
   capture. Tags must match a key in `TECHNOLOGIES`
@@ -53,11 +62,23 @@ fails `npm run typecheck` rather than breaking silently.
   [`src/pages/Bookshelf/Book/bookGeometry.ts`](src/pages/Bookshelf/Book/bookGeometry.ts).
 - **Research** — set `published: false` to hide an entry without deleting it.
 
+## CV
+
+The CV is generated from `data.json` too, so it is never edited by hand.
+[`cv/Cv.tsx`](cv/Cv.tsx) and [`cv/cv.css`](cv/cv.css) are its template, and
+[`cv/generate.ts`](cv/generate.ts) prints it to `src/assets/cv.pdf`, which git
+ignores. Every build regenerates it, and fails if the content doesn't fit on one
+page.
+
+To edit the template, open `/cv/` in the dev server: it updates as you save. The
+"View CV" button only works in the dev server after running `npm run cv` once.
+
 ## Layout of the source
 
 ```
+cv/                 CV template, its images and the PDF generator
 src/
-  assets/           content (data.json), images, cv.pdf
+  assets/           content (data.json), images
   models/           types for data.json
   pages/            one folder per section
   shared/

@@ -33,11 +33,11 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      - name: Install the browser for the CV and the tests
+        run: npx playwright install --with-deps chromium
+
       - name: Build project
         run: npm run build
-
-      - name: Install the test browser
-        run: npx playwright install --with-deps chromium
 
       - name: Browser tests
         run: npm test -- --forbid-only
