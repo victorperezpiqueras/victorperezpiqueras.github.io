@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { EducationType } from "../src/models/AboutMeData";
+import type { EducationData, EducationType } from "../src/models/AboutMeData";
 import type { PortfolioData } from "../src/models/PortfolioData";
 import { toCompanyGroups } from "../src/pages/AboutMe/experience";
-import { badgeUrl } from "../src/shared/lib/assets";
+import { badgeUrl, portraitUrl } from "../src/shared/lib/assets";
 import { formatRange } from "../src/shared/lib/dates";
 import award from "./images/award.png";
 import bach from "./images/bach.png";
@@ -13,7 +13,6 @@ import gmail from "./images/gmail.png";
 import linkedin from "./images/linkedin.png";
 import master from "./images/master.png";
 import phd from "./images/phd.png";
-import portrait from "./images/portrait.jpg";
 
 const EDUCATION_ICONS: Record<EducationType, string> = { bach, master, phd };
 
@@ -22,6 +21,9 @@ const withoutEmoji = (text: string) => text.replace(/^[^\p{L}]+/u, "");
 
 /** `https://github.com/user` → `user`. */
 const userName = (url: string) => url.split("/").filter(Boolean).at(-1);
+
+const degreeTitle = ({ course, shortEntity, honours }: EducationData) =>
+  `${course}, ${shortEntity}${honours ? ` – ${honours} honours` : ""}`;
 
 function Section({
   title,
@@ -81,7 +83,7 @@ export function Cv({ data }: { data: PortfolioData }) {
           <p>{header.title}</p>
         </div>
         <div className="portrait">
-          <img src={portrait} alt="" />
+          <img src={portraitUrl(header.portrait)} alt="" />
         </div>
         <address>
           <a href={`mailto:${email}`}>
@@ -99,11 +101,11 @@ export function Cv({ data }: { data: PortfolioData }) {
         </address>
       </header>
 
-      <Section title="About me" className="about">
+      <Section title={aboutMe.sectionTitles.introduction} className="about">
         <p>{aboutMe.aboutTexts.map(withoutEmoji).join(" ")}</p>
       </Section>
 
-      <Section title="Professional experience" className="experience">
+      <Section title={aboutMe.sectionTitles.experience} className="experience">
         <ol className="rail">
           {jobs.map((job) => (
             <li key={job.startDate}>
@@ -127,7 +129,7 @@ export function Cv({ data }: { data: PortfolioData }) {
 
       <div className="columns">
         <div>
-          <Section title="Hard skills" className="hard-skills">
+          <Section title={cv.sectionTitles.hardSkills} className="hard-skills">
             <ul>
               {cv.hardSkills.map(({ area, items }) => (
                 <li key={area}>
@@ -136,7 +138,7 @@ export function Cv({ data }: { data: PortfolioData }) {
               ))}
             </ul>
           </Section>
-          <Section title="Soft skills" className="soft-skills">
+          <Section title={cv.sectionTitles.softSkills} className="soft-skills">
             <ul>
               {cv.softSkills.map((skill) => (
                 <li key={skill}>{skill}</li>
@@ -146,7 +148,10 @@ export function Cv({ data }: { data: PortfolioData }) {
         </div>
 
         <div className="rail">
-          <Section title="Certifications" className="certifications">
+          <Section
+            title={cv.sectionTitles.certifications}
+            className="certifications"
+          >
             <ul>
               {header.badgeStacks.map((stack) => (
                 <Row
@@ -163,19 +168,25 @@ export function Cv({ data }: { data: PortfolioData }) {
               )}
             </ul>
           </Section>
-          <Section title="Education" className="education">
+          <Section
+            title={aboutMe.sectionTitles.education}
+            className="education"
+          >
             <ul>
               {[...aboutMe.education].reverse().map((item) => (
                 <Row
                   key={item.type}
                   icons={[EDUCATION_ICONS[item.type]]}
-                  title={item.cvTitle}
+                  title={degreeTitle(item)}
                   date={`${item.startDate} – ${item.endDate}`}
                 />
               ))}
             </ul>
           </Section>
-          <Section title="Additional achievements" className="achievements">
+          <Section
+            title={cv.sectionTitles.achievements}
+            className="achievements"
+          >
             <ul>
               {[...achievements]
                 .reverse()

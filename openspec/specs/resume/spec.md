@@ -13,7 +13,7 @@ The header SHALL offer a button that opens the CV, a PDF, in a new tab, in every
 - **THEN** the CV opens in a new tab
 
 ### Requirement: CV generated from the site's content
-The CV SHALL be a single A4 page generated from the content file, with the name, title, contact links, introduction, jobs, skills, certifications, education and awards. Its text SHALL be selectable and read in the order of the page.
+The CV SHALL be a single A4 page generated from the content file, with no text of its own other than dates and the word for honours, and with the same photo as the website. It SHALL show the name, title, contact links, introduction, jobs, skills, certifications, education and awards. Its text SHALL be selectable and read in the order of the page.
 
 #### Scenario: Job in the CV
 - **WHEN** the CV is generated

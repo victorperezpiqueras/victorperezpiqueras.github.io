@@ -2,6 +2,7 @@
   "header": {
     "name": "Víctor Pérez Piqueras",
     "title": "Senior Software Engineer – PhD – Cloud – Agile",
+    "portrait": "portfolio.jpg",
     "profiles": {
       "linkedin": "https://www.linkedin.com/in/victorperezpiqueras/",
       "github": "https://github.com/victorperezpiqueras",
@@ -48,6 +49,11 @@
     ]
   },
   "aboutMe": {
+    "sectionTitles": {
+      "introduction": "About me",
+      "experience": "Professional experience",
+      "education": "Education"
+    },
     "contactInfo": {
       "email": "victorperezpiqueras@gmail.com"
     },
@@ -222,27 +228,29 @@
       {
         "startDate": "2016",
         "endDate": "2020",
-        "course": "Bachellors Bilingual Degree in Computer Science",
-        "cvTitle": "BSc Computer Science (Bilingual), UCLM – 4 honors",
+        "course": "BSc in Computer Science (Bilingual)",
         "entity": "Universidad de Castilla-La Mancha",
-        "description": "Mention in Software Engineering. 4 distinctions with honours.",
+        "shortEntity": "UCLM",
+        "description": "Mention in Software Engineering.",
+        "honours": 4,
         "type": "bach"
       },
       {
         "startDate": "2020",
         "endDate": "2021",
-        "course": "Masters Degree in Computer Science",
-        "cvTitle": "MSc Computer Science, UCLM – 5 honors",
+        "course": "MSc in Computer Science",
         "entity": "Universidad de Castilla-La Mancha",
-        "description": "Multidisciplinary training and management skills. 5 distinctions with honours.",
+        "shortEntity": "UCLM",
+        "description": "Multidisciplinary training and management skills.",
+        "honours": 5,
         "type": "master"
       },
       {
         "startDate": "2021",
         "endDate": "2025",
         "course": "PhD in Advanced Computing Technologies",
-        "cvTitle": "PhD In Advanced Computing Technologies, UCLM",
         "entity": "Universidad de Castilla-La Mancha",
+        "shortEntity": "UCLM",
         "description": "Part-time researcher at the Intelligent Systems and Data Mining Laboratory.",
         "type": "phd"
       }
@@ -988,6 +996,12 @@
     }
   ],
   "cv": {
+    "sectionTitles": {
+      "hardSkills": "Hard skills",
+      "softSkills": "Soft skills",
+      "certifications": "Certifications",
+      "achievements": "Additional achievements"
+    },
     "hardSkills": [
       {
         "area": "Backend",

@@ -102,11 +102,47 @@ test.describe("the CV", () => {
     for (const expected of [
       ...cv.hardSkills.map((skill) => skill.items),
       ...cv.softSkills,
-      ...aboutMe.education.map((item) => item.cvTitle),
+      ...aboutMe.education.map((item) => item.course),
       ...achievements.flatMap((item) => item.cv?.title ?? []),
     ]) {
       expect(text).toContain(normalize(expected));
     }
+  });
+
+  test("has no text of its own", async () => {
+    const allTexts = (value: unknown): string[] => {
+      if (typeof value === "string") return [value];
+      if (value === null || typeof value !== "object") return [];
+      return Object.values(value).flatMap(allTexts);
+    };
+    const { github, linkedin } = data.header.profiles;
+    const texts = [
+      ...allTexts([data.header, data.aboutMe, data.achievements, data.cv]),
+      ...[github, linkedin].map((url) =>
+        url.split("/").filter(Boolean).at(-1)!,
+      ),
+    ]
+      // The CV leaves out the emoji of the introduction.
+      .map((text) =>
+        normalize(text)
+          .replace(/^[^\p{L}\p{N}]+/u, "")
+          .trim(),
+      )
+      // Short labels, like "SE", are also part of other words.
+      .filter((text) => text.length > 3)
+      .sort((a, b) => b.length - a.length);
+
+    const rest = texts.reduce(
+      (text, known) => text.replaceAll(known, " "),
+      await readText(),
+    );
+    const words = rest.match(/\p{L}+/gu) ?? [];
+    const months = /^(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)$/;
+    expect(
+      words.filter(
+        (word) => !["present", "honours"].includes(word) && !months.test(word),
+      ),
+    ).toEqual([]);
   });
 
   test("reads from top to bottom", async () => {
@@ -115,13 +151,13 @@ test.describe("the CV", () => {
       data.header.name,
       data.header.title,
       data.aboutMe.contactInfo.email,
-      "About me",
-      "Professional experience",
-      "Hard skills",
-      "Soft skills",
-      "Certifications",
-      "Education",
-      "Additional achievements",
+      data.aboutMe.sectionTitles.introduction,
+      data.aboutMe.sectionTitles.experience,
+      data.cv.sectionTitles.hardSkills,
+      data.cv.sectionTitles.softSkills,
+      data.cv.sectionTitles.certifications,
+      data.aboutMe.sectionTitles.education,
+      data.cv.sectionTitles.achievements,
     ].map((title) => text.indexOf(normalize(title)));
 
     expect(positions).not.toContain(-1);

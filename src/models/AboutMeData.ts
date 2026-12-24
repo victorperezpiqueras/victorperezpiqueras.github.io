@@ -42,10 +42,12 @@ export type EducationType = "bach" | "master" | "phd";
 
 export type EducationData = {
   course: string;
-  /** One-line version for the CV. */
-  cvTitle: string;
   entity: string;
+  /** Abbreviation for the CV. */
+  shortEntity: string;
   description: string;
+  /** Number of distinctions with honours. */
+  honours?: number;
   /** Year only, e.g. "2016". */
   startDate: string;
   endDate: string;
@@ -53,6 +55,11 @@ export type EducationData = {
 };
 
 export type AboutMeData = {
+  sectionTitles: {
+    introduction: string;
+    experience: string;
+    education: string;
+  };
   contactInfo: ContactInfoData;
   aboutTexts: string[];
   experience: ExperienceData[];

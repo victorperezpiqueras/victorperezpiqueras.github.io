@@ -50,6 +50,17 @@ test("education and experience are listed newest first", async ({ page }) => {
   ]);
 });
 
+test("a degree shows its honours", async ({ page }) => {
+  await page.goto("/");
+
+  for (const { description, honours } of aboutMe.education) {
+    if (!honours) continue;
+    await expect(
+      page.getByText(`${description} ${honours} distinctions with honours.`),
+    ).toBeVisible();
+  }
+});
+
 test("a company with several roles is named once", async ({ page }) => {
   await page.goto("/");
 

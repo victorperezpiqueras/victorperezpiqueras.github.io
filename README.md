@@ -40,9 +40,10 @@ fails `npm run typecheck` rather than breaking silently.
 
 - **Experience** — `highlights` are shown on the website and in the CV. Add
   `cvHighlights` with a shorter version when they don't fit in the CV.
-- **CV** — see [below](#cv). `cvTitle` is the one-line version of an entry for the
-  CV. Achievements are only in the CV if they have a `cv` title and year. The
-  skills are in `cv`.
+- **CV** — see [below](#cv). It shares the photo, texts and section titles with
+  the website. `cvTitle` is the one-line version of an entry that is too long for
+  the CV, and achievements are only in the CV if they have a `cv` title and year.
+  What only the CV shows, like the skills, is in `cv`.
 - **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
   a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
   capture. Tags must match a key in `TECHNOLOGIES`

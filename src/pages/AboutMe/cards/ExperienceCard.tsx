@@ -26,15 +26,17 @@ const ICONS: Record<ExperienceType, typeof FaCode> = {
 };
 
 export function ExperienceCard({
+  title,
   experience,
 }: {
+  title: string;
   experience: ExperienceData[];
 }) {
   const groups = toCompanyGroups(experience);
 
   return (
     <Card>
-      <CardHeader title="Professional experience" icon="💼" />
+      <CardHeader title={title} icon="💼" />
       <CardBody>
         <Timeline>
           {groups.flatMap((group) =>

@@ -20,14 +20,22 @@ import { LanguagesCard } from "./cards/LanguagesCard";
  * never actually sized.)
  */
 function AboutMe({ aboutData }: { aboutData: AboutMeData }) {
+  const { sectionTitles } = aboutData;
+
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
       <div className="contents lg:flex lg:flex-col lg:gap-5">
         <div className="order-1 lg:order-none">
-          <AboutTextCard paragraphs={aboutData.aboutTexts} />
+          <AboutTextCard
+            title={sectionTitles.introduction}
+            paragraphs={aboutData.aboutTexts}
+          />
         </div>
         <div className="order-4 lg:order-none">
-          <EducationCard education={aboutData.education} />
+          <EducationCard
+            title={sectionTitles.education}
+            education={aboutData.education}
+          />
         </div>
         <div className="order-5 lg:order-none">
           <LanguagesCard languages={aboutData.languages} />
@@ -47,7 +55,10 @@ function AboutMe({ aboutData }: { aboutData: AboutMeData }) {
           </Card>
         </div>
         <div className="order-3 lg:order-none">
-          <ExperienceCard experience={aboutData.experience} />
+          <ExperienceCard
+            title={sectionTitles.experience}
+            experience={aboutData.experience}
+          />
         </div>
       </div>
     </div>

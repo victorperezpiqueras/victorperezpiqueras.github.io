@@ -10,14 +10,20 @@ import { cx } from "../../../shared/lib/cx";
  * the whole card `div` carried the `onClick`, so it was unreachable by keyboard
  * and invisible to assistive tech.
  */
-export function AboutTextCard({ paragraphs }: { paragraphs: string[] }) {
+export function AboutTextCard({
+  title,
+  paragraphs,
+}: {
+  title: string;
+  paragraphs: string[];
+}) {
   const [expanded, setExpanded] = useState(true);
   const bodyId = "about-me-text";
 
   return (
     <Card>
       <CardHeader
-        title="About me"
+        title={title}
         icon="🎯"
         onToggle={() => setExpanded((v) => !v)}
         expanded={expanded}

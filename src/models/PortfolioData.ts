@@ -9,6 +9,8 @@ import type { ResearchData } from "./ResearchData";
 export type HeaderData = {
   name: string;
   title: string;
+  /** Filename inside src/assets. */
+  portrait: string;
   profiles: { linkedin: string; github: string; orcid: string };
   badgeStacks: HeaderBadgesStack[];
 };

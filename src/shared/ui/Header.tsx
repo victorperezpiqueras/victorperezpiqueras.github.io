@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn, FaOrcid } from "react-icons/fa";
-import portrait from "../../assets/portfolio.jpg";
 import type { HeaderData } from "../../models/PortfolioData";
+import { portraitUrl } from "../lib/assets";
 import { HeaderActions } from "./HeaderActions";
 import { SocialIcon } from "./SocialIcon";
 import { StackedBadges } from "./StackedBadges";
@@ -50,8 +50,8 @@ export function Header({ header, cv, email, compact }: HeaderProps) {
       <header className="mx-auto w-full max-w-page px-4 pt-3 sm:pt-4">
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-edge-subtle bg-surface-1 p-3 shadow-card sm:px-4">
           <img
-            src={portrait}
-            alt="Víctor Pérez Piqueras"
+            src={portraitUrl(header.portrait)}
+            alt={header.name}
             width={176}
             height={176}
             className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-accent-500/40"
@@ -81,8 +81,8 @@ export function Header({ header, cv, email, compact }: HeaderProps) {
 
         <div className="relative flex flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:gap-6 sm:p-7 sm:text-left">
           <img
-            src={portrait}
-            alt="Víctor Pérez Piqueras"
+            src={portraitUrl(header.portrait)}
+            alt={header.name}
             width={176}
             height={176}
             className="h-24 w-24 shrink-0 rounded-full object-cover ring-4 ring-accent-500/40 sm:h-28 sm:w-28 lg:h-36 lg:w-36"
