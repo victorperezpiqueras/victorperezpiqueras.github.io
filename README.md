@@ -22,7 +22,7 @@ dark-only, and driven by a single content file.
 
 CI runs `format:check`, `lint`, `typecheck`, `build` and `test` on every PR and
 every push to `main`. If they all pass, a push to `main` also deploys `dist/` to
-the `gh-pages` branch.
+GitHub Pages.
 
 The tests in [`tests`](tests) check the behaviour described in
 [`openspec/specs`](openspec/specs) at 375px (touch) and 1280px. They build the
