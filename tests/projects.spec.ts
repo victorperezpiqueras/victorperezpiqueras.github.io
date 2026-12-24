@@ -61,8 +61,11 @@ test("only featured projects are labelled as featured", async ({ page }) => {
   );
 });
 
+const techBadges = (page: Page) =>
+  page.getByRole("listitem").getByRole("listitem");
+
 test("every technology has a badge with an icon", async ({ page }) => {
-  const badges = page.getByRole("listitem").getByRole("listitem");
+  const badges = techBadges(page);
   const tags = data.projects.flatMap((project) => project.tags);
 
   await expect(badges).toHaveCount(tags.length);
@@ -70,6 +73,27 @@ test("every technology has a badge with an icon", async ({ page }) => {
     tags.length,
   );
   await expect(page.getByText("Node.js", { exact: true })).not.toHaveCount(0);
+  await expectImagesToLoad(badges.locator("img"));
+});
+
+test("a technology whose icon can't be loaded shows only its name", async ({
+  page,
+  baseURL,
+}) => {
+  await page.route(
+    (url) => url.origin !== baseURL && url.pathname.includes("nodejs"),
+    (route) => route.abort(),
+  );
+  await page.reload();
+
+  const failed = techBadges(page).filter({ hasText: /^Node\.js$/ });
+  await expect(failed).not.toHaveCount(0);
+  for (const badge of await failed.all()) {
+    await badge.scrollIntoViewIfNeeded();
+    await expect(badge.locator("img")).toHaveCount(0);
+    await expect(badge).toBeVisible();
+  }
+  await expect(techBadges(page).locator("img")).not.toHaveCount(0);
 });
 
 test("the demo plays on request and stops", async ({ page, isMobile }) => {

@@ -6,9 +6,6 @@
  * own tiny helper instead of one generic `assetUrl(path)`.
  */
 
-export const techIconUrl = (tech: string) =>
-  new URL(`../../assets/techIcons/${tech}.png`, import.meta.url).href;
-
 export const badgeUrl = (file: string) =>
   new URL(`../../assets/stackedBadges/${file}`, import.meta.url).href;
 

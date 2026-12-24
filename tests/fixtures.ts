@@ -36,6 +36,12 @@ export const test = base.extend<Fixtures>({
         (url) => url.origin !== baseURL,
         (route) => {
           urls.push(route.request().url());
+          if (route.request().resourceType() === "image") {
+            return route.fulfill({
+              contentType: "image/svg+xml",
+              body: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"/>',
+            });
+          }
           return route.fulfill({ contentType: "text/html", body: "" });
         },
       );
