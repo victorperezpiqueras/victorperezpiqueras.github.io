@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import type { PortfolioData } from "../src/models/PortfolioData";
 import {
   data as rawData,
@@ -68,6 +68,15 @@ test.describe("the CV", () => {
     const [, , width, height] = (await cv.getPage(1)).view;
     expect(Math.abs(width - 595.28)).toBeLessThan(1);
     expect(Math.abs(height - 841.89)).toBeLessThan(1);
+  });
+
+  test("draws the photo without a mask, which some viewers can't show", async () => {
+    const page = await (await openCv()).getPage(1);
+    const { fnArray } = await page.getOperatorList();
+    // The photo is the first image of the page. A mask would put it in a group.
+    const photo = fnArray.indexOf(OPS.paintImageXObject);
+    expect(photo).not.toBe(-1);
+    expect(fnArray.slice(0, photo)).not.toContain(OPS.beginGroup);
   });
 
   test("names every job except internships", async () => {

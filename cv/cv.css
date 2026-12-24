@@ -95,7 +95,12 @@ h1 {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  mask-image: radial-gradient(closest-side, #000 88%, transparent);
+}
+
+/* Fades the photo's edge to white. Some PDF viewers don't draw a photo that has a CSS mask. */
+.portrait .fade {
+  position: absolute;
+  inset: 0;
 }
 
 address {

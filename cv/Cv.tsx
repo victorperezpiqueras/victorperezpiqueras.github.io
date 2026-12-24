@@ -7,6 +7,7 @@ import { formatRange } from "../src/shared/lib/dates";
 import award from "./images/award.png";
 import bach from "./images/bach.png";
 import english from "./images/english.png";
+import fade from "./images/fade.png";
 import flag from "./images/flag.svg";
 import github from "./images/github.png";
 import gmail from "./images/gmail.png";
@@ -84,6 +85,7 @@ export function Cv({ data }: { data: PortfolioData }) {
         </div>
         <div className="portrait">
           <img src={portraitUrl(header.portrait)} alt="" />
+          <img src={fade} alt="" className="fade" />
         </div>
         <address>
           <a href={`mailto:${email}`}>
