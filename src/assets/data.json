@@ -109,8 +109,11 @@
             "labels": [
               "angular",
               "aws",
+              "serverless",
               "python",
-              "dynamodb",
+              "dynamodb"
+            ],
+            "extraLabels": [
               "bitbucket",
               "sqlalchemy"
             ],
@@ -168,6 +171,7 @@
             "labels": [
               "angular",
               "aws",
+              "serverless",
               "python",
               "mysql",
               "dynamodb"
@@ -209,6 +213,7 @@
               "angular",
               "flutter",
               "aws",
+              "serverless",
               "python",
               "postgresql"
             ],
@@ -347,7 +352,8 @@
       "demoFile": "xwing",
       "hasDemo": true,
       "tags": [
-        "ue4"
+        "ue4",
+        "cardboard"
       ]
     },
     {
@@ -357,7 +363,8 @@
       "demoFile": "wim",
       "hasDemo": true,
       "tags": [
-        "ue4"
+        "ue4",
+        "vive"
       ]
     },
     {
@@ -368,6 +375,7 @@
       "hasDemo": true,
       "tags": [
         "angular",
+        "serverless",
         "aws",
         "python",
         "raspberrypi3"
@@ -396,7 +404,8 @@
       ],
       "extraTags": [
         "typescript",
-        "express"
+        "express",
+        "serverless"
       ]
     },
     {
@@ -407,8 +416,11 @@
       "tags": [
         "python",
         "aws",
+        "serverless",
         "selenium",
-        "githubactions",
+        "githubactions"
+      ],
+      "extraTags": [
         "dynamodb",
         "docker"
       ]
@@ -422,7 +434,10 @@
       "tags": [
         "python",
         "aws",
-        "pandas",
+        "serverless",
+        "pandas"
+      ],
+      "extraTags": [
         "numpy",
         "matplotlib",
         "docker"
@@ -1094,7 +1109,7 @@
     "hardSkills": [
       {
         "area": "Backend",
-        "items": "Python, Flask, Django, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
+        "items": "Python, Flask, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
       },
       {
         "area": "Frontend",

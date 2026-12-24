@@ -7,6 +7,13 @@ import { Tooltip } from "./Tooltip";
 const devicon = (path: string) =>
   `https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/${path}.svg`;
 
+/**
+ * Only for the technologies that Devicon has no icon for: Serverless, HTC VIVE
+ * and Google Cardboard. It can't replace Devicon, as it lacks others, like AWS.
+ * https://simpleicons.org/
+ */
+const simpleIcon = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
 type Technology = {
   label: string;
   icon: string;
@@ -100,6 +107,7 @@ const TECHNOLOGIES: Record<string, Technology> = {
     label: "AWS",
     icon: devicon("amazonwebservices/amazonwebservices-plain"),
   },
+  serverless: { label: "Serverless", icon: simpleIcon("serverless") },
   docker: { label: "Docker", icon: devicon("docker/docker-original") },
   kubernetes: {
     label: "Kubernetes",
@@ -157,6 +165,8 @@ const TECHNOLOGIES: Record<string, Technology> = {
     icon: devicon("unrealengine/unrealengine-original"),
     isDark: true,
   },
+  vive: { label: "HTC VIVE", icon: simpleIcon("htcvive") },
+  cardboard: { label: "Google Cardboard", icon: simpleIcon("googlecardboard") },
   raspberrypi3: {
     label: "Raspberry Pi 3",
     icon: devicon("raspberrypi/raspberrypi-original"),

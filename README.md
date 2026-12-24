@@ -55,8 +55,9 @@ fails `npm run typecheck` rather than breaking silently.
   others go in `extraTags` and `extraLabels`, shown behind a "+N" badge, unless
   there are six or fewer in total. Badges are displayed in the order of that list, so the
   order of the tags in `data.json` doesn't matter.
-  Icons load from a CDN, so no image file is needed. They all come from
-  [Devicon](https://devicon.dev/): a technology missing there has no badge. Add
+  Icons load from a CDN, so no image file is needed. They come from
+  [Devicon](https://devicon.dev/). Use [Simple Icons](https://simpleicons.org/)
+  only for a technology missing there, as it doesn't cover all of them either. Add
   `isDark: true` when a single-colour icon is too dark to see on the badge.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.
