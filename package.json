@@ -18,6 +18,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "bookshelf-3d": "github:victorperezpiqueras/bookshelf-3d#303e182bcb042b09cc09df0b33dadf09828e4f29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-ga4": "^3.0.1",
