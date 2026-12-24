@@ -2,7 +2,9 @@ import type { Locator, Page } from "@playwright/test";
 import {
   data,
   expect,
+  expectExtraTechnologies,
   expectImagesToLoad,
+  extraTechnologies,
   openSection,
   test,
 } from "./fixtures";
@@ -62,9 +64,12 @@ test("only featured projects are labelled as featured", async ({ page }) => {
 });
 
 const techBadges = (page: Page) =>
-  page.getByRole("listitem").getByRole("listitem");
+  page
+    .getByRole("listitem")
+    .getByRole("listitem")
+    .filter({ hasNot: extraTechnologies(page) });
 
-test("every technology has a badge with an icon", async ({ page }) => {
+test("every core technology has a badge with an icon", async ({ page }) => {
   const badges = techBadges(page);
   const tags = data.projects.flatMap((project) => project.tags);
 
@@ -74,6 +79,97 @@ test("every technology has a badge with an icon", async ({ page }) => {
   );
   await expect(page.getByText("Node.js", { exact: true })).not.toHaveCount(0);
   await expectImagesToLoad(badges.locator("img"));
+});
+
+test("technologies are ordered by stack layer, whatever the order in the data", async ({
+  page,
+}) => {
+  await expect(card(page, "ProjectION").getByRole("listitem")).toHaveText([
+    "Angular",
+    "Python",
+    "Node.js",
+    "Flask",
+    "AWS",
+    "MySQL",
+    "+9",
+  ]);
+});
+
+test("a project shows its other technologies on request", async ({
+  page,
+  isMobile,
+  activate,
+}) => {
+  await expectExtraTechnologies(
+    page,
+    [...data.projects]
+      .reverse()
+      .map((project) => project.extraTags?.length ?? 0)
+      .filter(Boolean),
+    isMobile,
+  );
+  await page.mouse.move(0, 0);
+  await page.keyboard.press("Escape");
+  const trigger = card(page, "ProjectION").getByRole("button", {
+    name: "+9 more technologies",
+  });
+  await trigger.focus();
+  await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
+    "TypeScript",
+    "Sass",
+    "Angular Material",
+    "Express",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
+    "Serverless",
+    "Heroku",
+  ]);
+
+  // Activating the badge doesn't open the project.
+  await activate(
+    card(page, "Clash Tactics").getByRole("button", { name: /^\+/ }),
+  );
+  expect(page.context().pages()).toHaveLength(1);
+});
+
+test("technologies have the same order in every project and role", async ({
+  page,
+}) => {
+  const badgeLists = page
+    .getByRole("tabpanel")
+    .getByRole("list")
+    .filter({ has: page.locator("li img[width='16']") })
+    .filter({ hasNot: page.getByRole("list") });
+  const readLists = () =>
+    badgeLists.evaluateAll((lists) =>
+      lists.map((list) =>
+        [...list.children]
+          .filter((badge) => !badge.querySelector("button"))
+          .map((badge) => badge.textContent!.trim()),
+      ),
+    );
+
+  await expect(badgeLists).toHaveCount(data.projects.length);
+  const lists = await readLists();
+  await openSection(page, "about");
+  const roles = data.aboutMe.experience.flatMap((entry) =>
+    entry.experiences.map((role) => role.position),
+  );
+  await expect(badgeLists).toHaveCount(roles.length);
+  lists.push(...(await readLists()));
+
+  const pairs = new Set(
+    lists.flatMap((list) =>
+      list.flatMap((first, index) =>
+        list.slice(index + 1).map((second) => `${first} > ${second}`),
+      ),
+    ),
+  );
+  const contradictions = [...pairs].filter((pair) =>
+    pairs.has(pair.split(" > ").reverse().join(" > ")),
+  );
+  expect(contradictions).toEqual([]);
 });
 
 test("a technology whose icon can't be loaded shows only its name", async ({

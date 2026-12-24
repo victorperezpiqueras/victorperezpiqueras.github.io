@@ -11,5 +11,8 @@ export type ProjectData = {
   demoFile: string;
   /** True when the project has a `.mp4` capture. */
   hasDemo?: boolean;
+  /** Core technologies, always shown. */
   tags: string[];
+  /** Other technologies, shown on request. */
+  extraTags?: string[];
 };

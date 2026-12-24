@@ -79,3 +79,30 @@ export async function expectImagesToLoad(images: Locator) {
     await expect(image).not.toHaveJSProperty("naturalWidth", 0);
   }
 }
+
+/** The badges that show the technologies left out of a list, like "+4". */
+export const extraTechnologies = (page: Page) =>
+  page.getByRole("button", { name: /^\+\d+ more technolog(y|ies)$/ });
+
+/** Opens each "+N" badge and checks how many technologies it shows. */
+export async function expectExtraTechnologies(
+  page: Page,
+  counts: number[],
+  isMobile: boolean,
+) {
+  const tooltip = page.getByRole("tooltip");
+  expect(counts).not.toEqual([]);
+  await expect(extraTechnologies(page)).toHaveText(
+    counts.map((count) => `+${count}`),
+  );
+
+  for (const [index, count] of counts.entries()) {
+    const trigger = extraTechnologies(page).nth(index);
+    if (isMobile) await trigger.tap();
+    else await trigger.hover();
+
+    await expect(tooltip.getByRole("listitem")).toHaveCount(count);
+    await expect(tooltip.locator("img")).toHaveCount(count);
+    await expect(tooltip).toBeInViewport({ ratio: 1 });
+  }
+}

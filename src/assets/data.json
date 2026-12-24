@@ -90,7 +90,8 @@
             "labels": [
               "angular",
               "flask",
-              "python"
+              "python",
+              "sqlalchemy"
             ],
             "color": "#818990",
             "type": "dev",
@@ -108,7 +109,12 @@
               "angular",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "dynamodb"
+            ],
+            "extraLabels": [
+              "bitbucket",
+              "sqlalchemy"
             ],
             "color": "#818990",
             "type": "dev",
@@ -128,7 +134,11 @@
               "Designed and evaluated multi-objective optimization algorithms as part of R&D projects, using Python, Pandas, Numpy and Matplotlib."
             ],
             "labels": [
-              "python"
+              "python",
+              "matplotlib",
+              "numpy",
+              "scikitlearn",
+              "pandas"
             ],
             "color": "#0DCAF0",
             "type": "rdi",
@@ -161,7 +171,18 @@
               "angular",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "mysql",
+              "dynamodb"
+            ],
+            "extraLabels": [
+              "typescript",
+              "sqlalchemy",
+              "redis",
+              "openapi",
+              "bitbucket",
+              "jira",
+              "confluence"
             ],
             "color": "#3183FD",
             "type": "dev",
@@ -192,7 +213,20 @@
               "flutter",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "postgresql"
+            ],
+            "extraLabels": [
+              "typescript",
+              "dart",
+              "chartjs",
+              "bun",
+              "sqlalchemy",
+              "openapi",
+              "docker",
+              "pytest",
+              "playwright",
+              "bitbucket"
             ],
             "color": "#0E9F6E",
             "type": "dev",
@@ -216,9 +250,27 @@
             "labels": [
               "react",
               "python",
+              "fastapi",
               "aws",
+              "kubernetes",
+              "postgresql"
+            ],
+            "extraLabels": [
+              "typescript",
+              "zustand",
+              "antdesign",
+              "vite",
+              "sqlalchemy",
+              "redis",
+              "openapi",
+              "pytest",
               "terraform",
-              "kubernetes"
+              "docker",
+              "playwright",
+              "githubactions",
+              "githubcopilot",
+              "claudecode",
+              "linear"
             ],
             "color": "#ffd000",
             "type": "dev",
@@ -268,11 +320,15 @@
       "hasDemo": true,
       "tags": [
         "javascript",
+        "nodejs",
+        "mongodb",
+        "socketio"
+      ],
+      "extraTags": [
         "html",
         "css",
         "bootstrap",
-        "nodejs",
-        "mongodb"
+        "express"
       ]
     },
     {
@@ -284,7 +340,13 @@
       "tags": [
         "angular",
         "nodejs",
-        "mysql"
+        "mysql",
+        "typescript",
+        "express"
+      ],
+      "extraTags": [
+        "angularmaterial",
+        "sass"
       ]
     },
     {
@@ -321,6 +383,13 @@
         "aws",
         "python",
         "raspberrypi3"
+      ],
+      "extraTags": [
+        "ionic",
+        "typescript",
+        "sass",
+        "dynamodb",
+        "githubactions"
       ]
     },
     {
@@ -337,6 +406,17 @@
         "aws",
         "python",
         "flask"
+      ],
+      "extraTags": [
+        "typescript",
+        "sass",
+        "angularmaterial",
+        "express",
+        "pandas",
+        "numpy",
+        "scikitlearn",
+        "serverless",
+        "heroku"
       ]
     },
     {
@@ -347,7 +427,13 @@
       "tags": [
         "python",
         "aws",
-        "serverless"
+        "serverless",
+        "selenium",
+        "githubactions"
+      ],
+      "extraTags": [
+        "dynamodb",
+        "docker"
       ]
     },
     {
@@ -359,7 +445,13 @@
       "tags": [
         "python",
         "aws",
-        "serverless"
+        "serverless",
+        "pandas",
+        "matplotlib"
+      ],
+      "extraTags": [
+        "numpy",
+        "docker"
       ]
     },
     {
@@ -370,7 +462,14 @@
       "hasDemo": true,
       "tags": [
         "svelte",
-        "tailwind"
+        "tailwind",
+        "typescript"
+      ],
+      "extraTags": [
+        "vite",
+        "vitest",
+        "playwright",
+        "githubactions"
       ]
     },
     {
@@ -385,6 +484,14 @@
         "python",
         "aws",
         "flutter"
+      ],
+      "extraTags": [
+        "dart",
+        "typescript",
+        "astro",
+        "pytest",
+        "dynamodb",
+        "githubactions"
       ]
     },
     {
@@ -398,6 +505,13 @@
         "typescript",
         "react",
         "supabase"
+      ],
+      "extraTags": [
+        "vite",
+        "vitest",
+        "playwright",
+        "vercel",
+        "githubactions"
       ]
     },
     {
@@ -408,9 +522,11 @@
       "demoFile": "summoners_path",
       "tags": [
         "nextjs",
+        "react",
         "typescript",
         "tailwind",
-        "supabase"
+        "supabase",
+        "vercel"
       ]
     }
   ],
@@ -1008,7 +1124,7 @@
     "hardSkills": [
       {
         "area": "Backend",
-        "items": "Python, Flask, Django, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
+        "items": "Python, Flask, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
       },
       {
         "area": "Frontend",

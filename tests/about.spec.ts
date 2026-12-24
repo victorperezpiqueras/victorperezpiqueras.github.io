@@ -1,5 +1,12 @@
 import type { Locator, Page } from "@playwright/test";
-import { data, expect, test } from "./fixtures";
+import {
+  data,
+  expect,
+  expectExtraTechnologies,
+  expectImagesToLoad,
+  extraTechnologies,
+  test,
+} from "./fixtures";
 
 const { aboutMe } = data;
 
@@ -384,4 +391,72 @@ test.describe("career progress bar", () => {
       page.getByRole("button", { name: /Present · 1 year and 7 months$/ }),
     ).toHaveCount(1);
   });
+});
+
+test("every core technology of a role has a badge with an icon", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const labels = aboutMe.experience.flatMap((entry) =>
+    entry.experiences.flatMap((role) => role.labels),
+  );
+  const icons = page
+    .getByRole("tabpanel")
+    .getByRole("listitem")
+    .locator("img[width='16']");
+
+  await expect(icons).toHaveCount(labels.length);
+  await expectImagesToLoad(icons);
+});
+
+test("a role shows its other technologies on request", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const experience: {
+    experiences: { startDate: string; extraLabels?: string[] }[];
+  }[] = aboutMe.experience;
+  const newestFirst = experience
+    .flatMap((entry) =>
+      entry.experiences.map((role) => ({
+        startDate: role.startDate,
+        extras: role.extraLabels?.length ?? 0,
+      })),
+    )
+    .sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+  await expectExtraTechnologies(
+    page,
+    newestFirst.map(({ extras }) => extras).filter(Boolean),
+    isMobile,
+  );
+});
+
+test("the other technologies of a role are ordered by stack layer", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const current = extraTechnologies(page).first();
+  if (isMobile) await current.tap();
+  else await current.hover();
+
+  await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
+    "TypeScript",
+    "Zustand",
+    "Ant Design",
+    "Vite",
+    "Playwright",
+    "SQLAlchemy",
+    "OpenAPI",
+    "pytest",
+    "Docker",
+    "Terraform",
+    "Redis",
+    "GitHub Actions",
+    "GitHub Copilot",
+    "Claude Code",
+    "Linear",
+  ]);
 });
