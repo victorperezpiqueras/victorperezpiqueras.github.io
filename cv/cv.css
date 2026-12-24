@@ -290,7 +290,7 @@ h3 {
 }
 
 .hard-skills li + li {
-  margin-top: 5.2pt;
+  margin-top: 4pt;
 }
 
 .soft-skills {
@@ -298,7 +298,7 @@ h3 {
 }
 
 .soft-skills ul {
-  margin: 11pt 0 0 8pt;
+  margin: 6pt 0 0 8pt;
   font-size: 11pt;
   line-height: 12.1pt;
 }

@@ -209,13 +209,16 @@
             "position": "Software Engineer",
             "shortPosition": "SE",
             "highlights": [
-              "Developed the TrustWorks product full stack, and brought its core libraries and infrastructure up to date.",
+              "Developed the product full stack (Python, React, AWS, Terraform, Kubernetes) and upgraded its core libraries and infrastructure.",
               "Led the adoption of AI in the engineering team.",
               "Introduced automated agentic workflows that speed up development, bug triage and QA validation."
             ],
             "labels": [
+              "react",
+              "python",
               "aws",
-              "python"
+              "terraform",
+              "kubernetes"
             ],
             "color": "#ffd000",
             "type": "dev",
@@ -1009,11 +1012,11 @@
       },
       {
         "area": "Frontend",
-        "items": "Angular, Flutter."
+        "items": "Angular, React, Flutter."
       },
       {
         "area": "Cloud & DevOps",
-        "items": "AWS, IaC (Serverless, CDK), Docker, CI/CD (GH Actions, BitBucket Pipelines)."
+        "items": "AWS, IaC (Terraform, Serverless, CDK), Docker, Kubernetes, CI/CD (GH Actions, BitBucket Pipelines)."
       },
       {
         "area": "Databases",

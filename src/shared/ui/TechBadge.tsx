@@ -34,6 +34,10 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "JavaScript",
     icon: devicon("javascript/javascript-original"),
   },
+  kubernetes: {
+    label: "Kubernetes",
+    icon: devicon("kubernetes/kubernetes-original"),
+  },
   mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
   mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
   nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
@@ -50,6 +54,10 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   tailwind: {
     label: "Tailwind CSS",
     icon: devicon("tailwindcss/tailwindcss-original"),
+  },
+  terraform: {
+    label: "Terraform",
+    icon: devicon("terraform/terraform-original"),
   },
   typescript: {
     label: "TypeScript",
@@ -96,7 +104,7 @@ export function TechBadgeList({ tags }: { tags: string[] }) {
   return (
     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
       {tags.map((tech) => (
-        <li key={tech}>
+        <li key={tech} className="min-w-0">
           <TechBadge tech={tech} />
         </li>
       ))}
