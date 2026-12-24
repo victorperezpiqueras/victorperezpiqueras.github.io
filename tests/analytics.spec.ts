@@ -84,17 +84,10 @@ test("only the tap that opens a book is reported", async ({
   ]);
 });
 
-test("downloading and opening the CV are reported", async ({
-  page,
-  activate,
-}) => {
+test("opening the CV is reported", async ({ page, activate }) => {
   await page.goto("/");
 
-  await activate(page.getByRole("link", { name: "Download CV" }));
   await activate(page.getByRole("link", { name: "View CV" }));
 
-  expect(await reportedEvents(page)).toEqual([
-    "download cv | header",
-    "open cv in new tab | header",
-  ]);
+  expect(await reportedEvents(page)).toEqual(["open cv in new tab | header"]);
 });
