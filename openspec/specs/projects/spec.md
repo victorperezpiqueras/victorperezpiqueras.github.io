@@ -95,3 +95,7 @@ Every technology attached to a project or a professional role SHALL be displayed
 #### Scenario: Known technology
 - **WHEN** a project is tagged with "nodejs"
 - **THEN** its badge shows the Node.js icon and a readable label instead of the raw tag
+
+#### Scenario: Icon unavailable
+- **WHEN** a technology's icon can't be loaded
+- **THEN** its badge shows the readable label alone, without a broken image

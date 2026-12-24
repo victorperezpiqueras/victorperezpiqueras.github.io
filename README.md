@@ -36,8 +36,13 @@ fails `npm run typecheck` rather than breaking silently.
 
 - **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
   a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
-  capture. Tags must match a key in `TECH_LABELS` (`src/shared/ui/TechBadge.tsx`) and a matching PNG in
-  `src/assets/techIcons/`.
+  capture. Tags must match a key in `TECHNOLOGIES`
+  (`src/shared/ui/TechBadge.tsx`).
+- **Technologies** — to add one, add its tag, label and icon to `TECHNOLOGIES`.
+  Icons load from a CDN, so no image file is needed. Look for the icon in
+  [Devicon](https://devicon.dev/) first, and use
+  [Simple Icons](https://simpleicons.org/) if it's missing there or too dark to
+  see on the badge.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.
 - **Library** — `cover` is a filename in `src/assets/bookCovers/`. `size` is the
