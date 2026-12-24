@@ -501,6 +501,7 @@
       "link": "https://board-wargames-web.vercel.app",
       "isNotRepo": true,
       "demoFile": "guerra_de_invierno",
+      "hasDemo": true,
       "tags": [
         "typescript",
         "react",
