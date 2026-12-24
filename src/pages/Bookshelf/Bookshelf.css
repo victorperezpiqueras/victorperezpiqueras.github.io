@@ -112,6 +112,8 @@
   top: calc(100% + var(--plank-drop));
   left: var(--plank-left);
   width: var(--plank-w);
+  /* The front edge holds the title, so a shelf with few books still fits it. */
+  min-width: max-content;
   height: var(--plank-thickness);
   /* A filter, not a box shadow: it follows the outline of all three faces. */
   filter: drop-shadow(0 0 1px var(--shelf-glow))
@@ -120,9 +122,9 @@
 
 /* The faces are opaque and share one material, lit from above. */
 .shelf__plank-front {
-  position: absolute;
-  inset: 0;
   display: flex;
+  height: 100%;
+  padding: 0 12px;
   align-items: center;
   justify-content: center;
   background: linear-gradient(

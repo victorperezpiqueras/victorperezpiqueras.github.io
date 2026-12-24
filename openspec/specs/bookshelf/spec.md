@@ -19,6 +19,10 @@ The section SHALL group the books in labelled shelves, in this order: Product & 
 - **WHEN** a book is tagged with one of the shelf topics
 - **THEN** it is displayed on that shelf
 
+#### Scenario: Shelf with few books
+- **WHEN** a shelf has a single thin book
+- **THEN** its board is wide enough for the label
+
 ### Requirement: Level shelves
 The books SHALL stand on a board whose front edge is horizontal, all leaning to the left at the same angle.
 
