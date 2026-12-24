@@ -80,12 +80,12 @@ test("technologies are ordered by stack layer, whatever the order in the data", 
   page,
 }) => {
   await expect(card(page, "ProjectION").getByRole("listitem")).toHaveText([
-    "Python",
     "Angular",
-    "Node.js",
+    "Python",
     "Flask",
-    "MySQL",
+    "Node.js",
     "AWS",
+    "MySQL",
   ]);
 });
 

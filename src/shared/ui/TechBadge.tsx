@@ -18,8 +18,12 @@ const simpleIcon = (path: string) => `https://cdn.simpleicons.org/${path}`;
  * Badges are displayed in the order of these entries, grouped by stack layer.
  */
 const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
-  // Languages
-  python: { label: "Python", icon: devicon("python/python-original") },
+  // Frontend and mobile
+  angular: { label: "Angular", icon: devicon("angular/angular-original") },
+  react: { label: "React", icon: devicon("react/react-original") },
+  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
+  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
+  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
   typescript: {
     label: "TypeScript",
     icon: devicon("typescript/typescript-original"),
@@ -30,13 +34,6 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   },
   html: { label: "HTML5", icon: devicon("html5/html5-original") },
   css: { label: "CSS3", icon: devicon("css3/css3-original") },
-
-  // Frontend and mobile
-  angular: { label: "Angular", icon: devicon("angular/angular-original") },
-  react: { label: "React", icon: devicon("react/react-original") },
-  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
-  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
-  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
   tailwind: {
     label: "Tailwind CSS",
     icon: devicon("tailwindcss/tailwindcss-original"),
@@ -47,15 +44,11 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   },
 
   // Backend
-  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
+  python: { label: "Python", icon: devicon("python/python-original") },
   flask: { label: "Flask", icon: simpleIcon("flask") },
+  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
 
-  // Databases
-  supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
-  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
-  mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
-
-  // Cloud and infrastructure
+  // Infrastructure and databases
   aws: {
     label: "AWS",
     icon: devicon("amazonwebservices/amazonwebservices-plain"),
@@ -69,6 +62,9 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "Terraform",
     icon: devicon("terraform/terraform-original"),
   },
+  supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
+  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
+  mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
 
   // Game engines and hardware
   ue4: { label: "Unreal Engine 4", icon: simpleIcon("unrealengine/white") },
