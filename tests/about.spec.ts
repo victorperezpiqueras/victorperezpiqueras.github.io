@@ -338,6 +338,19 @@ test.describe("career progress bar", () => {
     }
   });
 
+  test("a single sheen crosses the whole bar", async ({ page }) => {
+    const roles = page.getByRole("button", { name: / · .* · / });
+    await expect(roles).toHaveCount(5);
+
+    const sheens = await roles.first().evaluate((button) => {
+      const bar = button.parentElement!.parentElement!;
+      return bar
+        .getAnimations({ subtree: true })
+        .map(({ effect }) => (effect as KeyframeEffect).target === bar);
+    });
+    expect(sheens).toEqual([true]);
+  });
+
   test("consecutive entries of the same role are merged", async ({ page }) => {
     await expect(
       page.getByRole("button", { name: /Internship.* 6 months$/ }),
