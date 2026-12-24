@@ -8,6 +8,7 @@
     "start": "vite",
     "dev": "vite",
     "cv": "node cv/generate.ts",
+    "preview:book": "node scripts/previewBook.ts",
     "build": "npm run cv && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

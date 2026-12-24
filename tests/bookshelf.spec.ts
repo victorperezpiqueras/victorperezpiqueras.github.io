@@ -4,7 +4,8 @@ import { data, expect, openSection, test } from "./fixtures";
 const SHELVES = [
   { label: "Product & Delivery", tag: "agilityDevops" },
   { label: "Software", tag: "software" },
-];
+  { label: "In Progress", tag: "pending" },
+].filter(({ tag }) => data.library.some((book) => book.tags.includes(tag)));
 
 const shelf = (page: Page, label: string) =>
   page

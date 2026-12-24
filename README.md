@@ -74,6 +74,28 @@ page.
 To edit the template, open `/cv/` in the dev server: it updates as you save. The
 "View CV" button only works in the dev server after running `npm run cv` once.
 
+## Adding a book from an issue
+
+Open an issue with the **New book** form. It gets the `new-book` label, which runs
+[`new-book.md`](.github/workflows/new-book.md), a
+[GitHub Agentic Workflow](https://github.github.com/gh-aw/): an agent finds the
+cover, the size and the look of the spine, and opens a PR with a preview. It can't
+search the web, only read the sites listed in the workflow, so the size and a photo of
+the spine in the issue give the best result. Review the data that it marks as estimated
+before merging. Only the repo admin can run it. To
+run it again, remove the label and add it back.
+
+It needs these repository secrets:
+
+| Secret                   | What it is                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------- |
+| `COPILOT_GITHUB_TOKEN`   | Fine-grained token of your account with the "Copilot Requests" permission                   |
+| `GH_AW_CI_TRIGGER_TOKEN` | Fine-grained token with "Contents: write" on this repo. Without it, CI skips the agent's PR |
+
+After editing `new-book.md`, run `gh aw compile` and commit the `.lock.yml` file that
+it generates. `npm run preview:book -- "<title>" <folder>` takes the pictures of the
+preview.
+
 ## Layout of the source
 
 ```
