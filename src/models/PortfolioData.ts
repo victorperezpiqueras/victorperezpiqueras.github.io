@@ -1,6 +1,6 @@
 import type { AboutMeData } from "./AboutMeData";
 import type { AchievementData } from "./AchievementsData";
-import type { BookData } from "./BookData";
+import type { BookData, BookshelfRepoData } from "./BookData";
 import type { CvData } from "./CvData";
 import type { HeaderBadgesStack } from "./HeaderBadge";
 import type { ProjectData } from "./ProjectData";
@@ -21,6 +21,7 @@ export type PortfolioData = {
   projects: ProjectData[];
   achievements: AchievementData[];
   library: BookData[];
+  bookshelfRepo: BookshelfRepoData;
   /** Filename inside src/assets, e.g. "cv.pdf". `npm run cv` generates it. */
   resume: string;
   researches: ResearchData[];

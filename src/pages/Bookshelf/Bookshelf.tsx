@@ -2,9 +2,14 @@ import { useMemo } from "react";
 import "bookshelf-3d";
 import type { BookVisitEvent, Shelf } from "bookshelf-3d";
 import type {} from "bookshelf-3d/react";
-import type { BookData, BookTag } from "../../models/BookData";
+import type {
+  BookData,
+  BookshelfRepoData,
+  BookTag,
+} from "../../models/BookData";
 import { trackLink } from "../../shared/lib/analytics";
 import { bookCoverUrl } from "../../shared/lib/assets";
+import RepoCard from "./RepoCard";
 import "./Bookshelf.css";
 
 type TagStyle = {
@@ -46,7 +51,13 @@ const reportVisit = ({ detail }: BookVisitEvent) =>
   trackLink(detail.book.link, "bookshelf");
 
 /** Groups the books by topic, on the shelves that the library draws. */
-function Bookshelf({ books }: { books: BookData[] }) {
+function Bookshelf({
+  books,
+  repo,
+}: {
+  books: BookData[];
+  repo: BookshelfRepoData;
+}) {
   const shelves = useMemo<Shelf[]>(
     () =>
       TAG_ORDER.map((tag) => ({
@@ -59,11 +70,14 @@ function Bookshelf({ books }: { books: BookData[] }) {
   );
 
   return (
-    <book-shelf
-      shelves={shelves}
-      {...BOOK_SETTINGS}
-      onbook-visit={reportVisit}
-    />
+    <>
+      <book-shelf
+        shelves={shelves}
+        {...BOOK_SETTINGS}
+        onbook-visit={reportVisit}
+      />
+      <RepoCard repo={repo} />
+    </>
   );
 }
 

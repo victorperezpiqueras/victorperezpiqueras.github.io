@@ -994,6 +994,11 @@
       }
     }
   ],
+  "bookshelfRepo": {
+    "title": "This bookshelf is open source",
+    "description": "It is a web component that works with any framework. See the code on GitHub.",
+    "url": "https://github.com/victorperezpiqueras/bookshelf-3d"
+  },
   "resume": "cv.pdf",
   "researches": [
     {

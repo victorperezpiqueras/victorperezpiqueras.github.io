@@ -74,6 +74,21 @@ test("the first tap shows the cover and the second opens the book", async ({
   await expectNewTab(book.locator(".book__cover"), link);
 });
 
+test("a card under the shelves links to the repository", async ({
+  page,
+  expectNewTab,
+}) => {
+  const { title, description, url } = data.bookshelfRepo;
+  const link = page.getByRole("link", { name: title });
+
+  await expect(page.getByText(description)).toBeVisible();
+  const shelves = (await page.locator("book-shelf").boundingBox())!;
+  const card = (await link.boundingBox())!;
+  expect(card.y).toBeGreaterThanOrEqual(shelves.y + shelves.height);
+
+  await expectNewTab(link, url);
+});
+
 test("the title of every book fits its spine", async ({ page }) => {
   for (const { title } of data.library) {
     const overflow = await page
