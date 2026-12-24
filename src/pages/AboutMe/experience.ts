@@ -98,13 +98,34 @@ export function toBarSegments(roles: SingleExperienceData[]): BarSegment[] {
   return segments;
 }
 
-/**
- * Total width of the bar: every segment plus a year of headroom, so the current
- * role doesn't end flush against the right edge.
- */
-export const barTotalMs = (segments: BarSegment[]): number =>
-  segments.reduce((sum, segment) => sum + segment.ms, 0) + MS_PER_YEAR;
+/** Accumulated experience, without the gaps between roles. */
+export const experienceMs = (segments: BarSegment[]): number =>
+  segments.reduce((sum, segment) => sum + segment.ms, 0);
 
-/** One marker per accumulated year, plus one for the next year to reach. */
-export const yearMarkers = (totalMs: number): number[] =>
-  Array.from({ length: Math.floor(totalMs / MS_PER_YEAR) }, (_, i) => i + 1);
+/**
+ * Total width of the bar: the experience plus one step of headroom, so the
+ * current role doesn't end flush against the right edge and the next marker to
+ * reach always fits.
+ */
+export const barTotalMs = (experience: number, step: number): number =>
+  experience + step * MS_PER_YEAR;
+
+/** One marker every `step` years, up to the next one to reach. */
+export const yearMarkers = (experience: number, step: number): number[] =>
+  Array.from(
+    {
+      length: Math.floor(barTotalMs(experience, step) / (step * MS_PER_YEAR)),
+    },
+    (_, i) => (i + 1) * step,
+  );
+
+const MAX_YEAR_MARKERS = 8;
+
+/**
+ * Years between markers: the smallest step that keeps them under the maximum.
+ * The largest step can exceed it.
+ */
+export const yearStep = (experience: number): number =>
+  [1, 2].find(
+    (step) => yearMarkers(experience, step).length <= MAX_YEAR_MARKERS,
+  ) ?? 5;

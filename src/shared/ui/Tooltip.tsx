@@ -94,6 +94,7 @@ export function Tooltip({
         type="button"
         aria-describedby={open ? id : undefined}
         aria-label={label}
+        data-open={open || undefined}
         className={cx("cursor-pointer", triggerClassName)}
         onPointerEnter={(e) => e.pointerType !== "touch" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType !== "touch" && setOpen(false)}
