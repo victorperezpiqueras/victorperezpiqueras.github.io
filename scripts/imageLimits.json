@@ -1,0 +1,5 @@
+{
+  "achievements": { "maxWidth": 800, "maxKB": 80 },
+  "bookCovers": { "maxWidth": 280, "maxKB": 50 },
+  "projectsDemos": { "maxWidth": 1200, "maxKB": 130 }
+}

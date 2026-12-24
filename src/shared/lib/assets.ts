@@ -16,7 +16,7 @@ export const bookCoverUrl = (file: string) =>
   new URL(`../../assets/bookCovers/${file}`, import.meta.url).href;
 
 export const projectStillUrl = (demoFile: string) =>
-  new URL(`../../assets/projectsDemos/${demoFile}.png`, import.meta.url).href;
+  new URL(`../../assets/projectsDemos/${demoFile}.webp`, import.meta.url).href;
 
 export const projectVideoUrl = (demoFile: string) =>
   new URL(`../../assets/projectsDemos/${demoFile}.mp4`, import.meta.url).href;
