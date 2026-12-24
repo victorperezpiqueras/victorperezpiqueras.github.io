@@ -876,6 +876,27 @@
         "fontSize": 3.8,
         "start": 14
       }
+    },
+    {
+      "title": "Accelerate",
+      "link": "https://itrevolution.com/product/accelerate/",
+      "tags": [
+        "pending"
+      ],
+      "cover": "book_accelerate.jpg",
+      "size": {
+        "heightMm": 229,
+        "widthMm": 152,
+        "thicknessMm": 17
+      },
+      "spine": {
+        "text": "ACCELERATE",
+        "background": "#474747",
+        "color": "white",
+        "font": "'Roboto', sans-serif",
+        "fontSize": 5.5,
+        "start": 13
+      }
     }
   ],
   "resume": "cv.pdf",
