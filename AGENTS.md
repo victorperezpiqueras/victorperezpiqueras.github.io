@@ -45,3 +45,4 @@ Use only these labels. Don't create others.
 | `tech debt` | Refactors, upgrades and cleanup           |
 | `infra`     | CI, deployment and tooling                |
 | `docs`      | Documentation only                        |
+| `new-book`  | A book for the agent to add to the shelf  |

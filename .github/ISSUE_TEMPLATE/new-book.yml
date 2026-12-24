@@ -1,0 +1,38 @@
+name: New book
+description: Ask the agent to add a book to the Bookshelf
+title: "New book: "
+labels: [new-book]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Add the author if other books have a similar title.
+    validations:
+      required: true
+  - type: dropdown
+    id: shelf
+    attributes:
+      label: Shelf
+      options:
+        - In Progress
+        - Product & Delivery
+        - Software
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition or ISBN
+      description: The one you own, so its size and cover match. The latest paperback if empty.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Page that the book opens. The agent looks for the official one if empty.
+  - type: textarea
+    id: spine
+    attributes:
+      label: Photo of the spine
+      description: Drop a photo here to match the real spine. The agent looks for one online if empty, and follows the cover if it finds none.
