@@ -132,12 +132,13 @@ entries. The new entry has the same shape and style.
   the same publisher or series, and the thickness from the number of pages, at about
   0.06 mm per page.
 - **`cover`**: the front cover of that edition, without a 3D effect or a border,
-  named `book_<short_title>.jpg` in `src/assets/bookCovers/`. Use the picture in the
+  named `book_<short_title>.webp` in `src/assets/bookCovers/`. Use the picture in the
   issue if there is one. Otherwise download the largest you find in the pages you read
   or in `https://covers.openlibrary.org/b/isbn/<ISBN>-L.jpg?default=false`. Look at it
-  to check that it is the right one, and resize it with ImageMagick to 280px wide. Its
-  proportions must be close to `widthMm` / `heightMm`. If they aren't, one of the two is
-  from another edition.
+  to check that it is the right one. Its proportions must be close to `widthMm` /
+  `heightMm`. If they aren't, one of the two is from another edition. Save it in that
+  folder in its original format and size, and run `npm run images`, which resizes it,
+  converts it to WebP and deletes the original. Don't resize or convert it yourself.
 
 ## 3. Work out the spine
 
