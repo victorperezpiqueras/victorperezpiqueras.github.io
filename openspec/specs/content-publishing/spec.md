@@ -20,6 +20,13 @@ The header texts, photo, profile links and badges, section titles shared with th
 - **WHEN** the content doesn't fit on the CV's page
 - **THEN** the build fails
 
+### Requirement: Lightweight images
+The images of projects, achievements and books SHALL be WebP files within the maximum width and weight set for their section.
+
+#### Scenario: Heavy image
+- **WHEN** an image in another format, too wide or too heavy is added to one of those sections
+- **THEN** the checks fail
+
 ### Requirement: Automatic publishing
 The site SHALL be checked (formatting, lint, types and browser tests) and built for every pull request, and published to GitHub Pages for every push to `main` that passes.
 

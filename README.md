@@ -45,7 +45,7 @@ fails `npm run typecheck` rather than breaking silently.
   the CV, and achievements are only in the CV if they have a `cv` title and year.
   What only the CV shows, like the skills, is in `cv`.
 - **Projects** — `demoFile` is a basename in `src/assets/projectsDemos/`, needing
-  a `<name>.png` still. With `hasDemo: true` it also needs a `<name>.mp4`
+  a `<name>.webp` still. With `hasDemo: true` it also needs a `<name>.mp4`
   capture. Tags must match a key in `TECHNOLOGIES`
   (`src/shared/ui/TechBadge.tsx`).
 - **Technologies** — to add one, add its tag, label and icon to `TECHNOLOGIES`.
@@ -63,6 +63,10 @@ fails `npm run typecheck` rather than breaking silently.
   [bookshelf-3d](https://github.com/victorperezpiqueras/bookshelf-3d). Every CI
   build uses its latest release, and a daily one publishes it. To get it locally, run
   `npm update bookshelf-3d`.
+- **Images** — after adding one to Projects, Achievements or Library, run
+  `npm run images`. It resizes it, converts it to WebP and deletes the original, so
+  use the `.webp` name in `data.json`. `npm test` fails if an image is over the
+  limits of its folder, in [`scripts/imageLimits.json`](scripts/imageLimits.json).
 - **Research** — set `published: false` to hide an entry without deleting it.
 
 ## CV
