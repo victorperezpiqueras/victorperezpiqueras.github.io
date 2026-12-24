@@ -69,6 +69,11 @@ The site SHALL organise its content in tabs, in this order: About me, Projects, 
 - **WHEN** the visitor selects another tab
 - **THEN** that section replaces the previous one without a page load
 
+#### Scenario: Switch section after scrolling down
+- **WHEN** the visitor has scrolled down and selects another tab by mouse, touch or keyboard
+- **THEN** the page is shown from the top at once, without a scroll animation
+- **AND** the keyboard focus stays on the selected tab
+
 #### Scenario: Tabs on a wide screen
 - **WHEN** the visitor scrolls down on a viewport of 768px or wider
 - **THEN** the tabs stay visible at the top of the screen

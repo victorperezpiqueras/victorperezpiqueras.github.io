@@ -91,13 +91,20 @@ function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const selectSection = useCallback((id: string) => {
-    setActiveId(id);
-    if (window.location.hash !== `#${id}`) {
-      window.history.replaceState(null, "", `#${id}`);
-    }
-    trackEvent({ category: "link", action: "open from menu", label: id });
-  }, []);
+  const selectSection = useCallback(
+    (id: string) => {
+      setActiveId(id);
+      if (id !== activeId) {
+        // "instant" overrides the smooth scrolling set in the styles.
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      if (window.location.hash !== `#${id}`) {
+        window.history.replaceState(null, "", `#${id}`);
+      }
+      trackEvent({ category: "link", action: "open from menu", label: id });
+    },
+    [activeId],
+  );
 
   // The hash names the active section, so following the link's own hash would
   // select an unknown section. Only the focus moves.
