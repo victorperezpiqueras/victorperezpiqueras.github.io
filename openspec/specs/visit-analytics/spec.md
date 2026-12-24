@@ -28,11 +28,7 @@ The site SHALL report an event with the destination and the section it was opene
 - **THEN** no event is reported
 
 ### Requirement: CV events
-The site SHALL report an event when the visitor downloads the CV or opens it in a new tab.
-
-#### Scenario: Download the CV
-- **WHEN** the visitor activates the download button
-- **THEN** a "download cv" event labelled "header" is reported
+The site SHALL report an event when the visitor opens the CV in a new tab.
 
 #### Scenario: Open the CV in a new tab
 - **WHEN** the visitor activates the control that opens the CV in a new tab

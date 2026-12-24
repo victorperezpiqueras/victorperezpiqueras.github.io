@@ -1,5 +1,5 @@
 import { FiExternalLink } from "react-icons/fi";
-import { MdEmail, MdFileDownload } from "react-icons/md";
+import { MdEmail } from "react-icons/md";
 import { trackEvent } from "../lib/analytics";
 import { cvUrl } from "../lib/assets";
 import { buttonClasses } from "./buttonStyles";
@@ -28,22 +28,6 @@ export function HeaderActions({ cv, email }: { cv: string; email: string }) {
       >
         <FiExternalLink aria-hidden="true" size={16} className={LABEL_ICON} />
         View CV
-      </a>
-      <a
-        href={href}
-        download
-        aria-label="Download CV"
-        title="Download CV"
-        onClick={() =>
-          trackEvent({
-            category: "button",
-            action: "download cv",
-            label: "header",
-          })
-        }
-        className={buttonClasses("secondary")}
-      >
-        <MdFileDownload aria-hidden="true" size={18} />
       </a>
       <a
         href={`mailto:${email}`}
