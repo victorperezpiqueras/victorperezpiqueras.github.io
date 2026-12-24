@@ -35,6 +35,15 @@ test("books are placed on the shelf of their topic", async ({ page }) => {
   }
 });
 
+test("the site sets how the books lean, turn and move", async ({ page }) => {
+  const bookshelf = page.locator("book-shelf");
+
+  await expect(bookshelf).toHaveAttribute("lean", "15");
+  await expect(bookshelf).toHaveAttribute("open-lean", "4");
+  await expect(bookshelf).toHaveAttribute("open-turn", "90");
+  await expect(bookshelf).toHaveAttribute("turn-ms", "1680");
+});
+
 test("a click opens a book in a new tab", async ({
   page,
   isMobile,
