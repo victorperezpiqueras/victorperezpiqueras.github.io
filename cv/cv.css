@@ -97,6 +97,12 @@ h1 {
   object-fit: cover;
 }
 
+/* Fades the photo's edge to white. Some PDF viewers don't draw a photo that has a CSS mask. */
+.portrait .fade {
+  position: absolute;
+  inset: 0;
+}
+
 address {
   position: absolute;
   top: 102pt;
