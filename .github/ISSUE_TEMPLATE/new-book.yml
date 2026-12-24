@@ -27,6 +27,12 @@ body:
       label: Edition or ISBN
       description: The one you own, so its size and cover match. The latest paperback if empty.
   - type: input
+    id: size
+    attributes:
+      label: Size
+      description: Height, width and thickness, from a ruler or a bookseller. The agent may have to estimate it if empty.
+      placeholder: 235 x 178 x 23 mm
+  - type: input
     id: link
     attributes:
       label: Link
@@ -35,4 +41,4 @@ body:
     id: spine
     attributes:
       label: Photo of the spine
-      description: Drop a photo here to match the real spine. The agent looks for one online if empty, and follows the cover if it finds none.
+      description: Drop a photo here to match the real spine. The agent follows the colours of the cover if empty.
