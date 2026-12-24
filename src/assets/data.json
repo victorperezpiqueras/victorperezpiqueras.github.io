@@ -91,7 +91,6 @@
               "angular",
               "flask",
               "python",
-              "bitbucket",
               "sqlalchemy"
             ],
             "color": "#818990",
@@ -264,6 +263,7 @@
               "sqlalchemy",
               "redis",
               "openapi",
+              "pytest",
               "terraform",
               "docker",
               "playwright",
@@ -343,6 +343,10 @@
         "mysql",
         "typescript",
         "express"
+      ],
+      "extraTags": [
+        "angularmaterial",
+        "sass"
       ]
     },
     {
@@ -383,6 +387,7 @@
       "extraTags": [
         "ionic",
         "typescript",
+        "sass",
         "dynamodb",
         "githubactions"
       ]
@@ -404,6 +409,8 @@
       ],
       "extraTags": [
         "typescript",
+        "sass",
+        "angularmaterial",
         "express",
         "serverless"
       ]
@@ -435,11 +442,11 @@
         "python",
         "aws",
         "serverless",
-        "pandas"
+        "pandas",
+        "matplotlib"
       ],
       "extraTags": [
         "numpy",
-        "matplotlib",
         "docker"
       ]
     },
@@ -476,8 +483,10 @@
       ],
       "extraTags": [
         "dart",
+        "typescript",
         "astro",
         "pytest",
+        "dynamodb",
         "githubactions"
       ]
     },
@@ -497,6 +506,8 @@
         "vite",
         "vitest",
         "playwright",
+        "postgresql",
+        "vercel",
         "githubactions"
       ]
     },
@@ -512,6 +523,10 @@
         "typescript",
         "tailwind",
         "supabase"
+      ],
+      "extraTags": [
+        "postgresql",
+        "vercel"
       ]
     }
   ],

@@ -49,8 +49,8 @@ fails `npm run typecheck` rather than breaking silently.
   capture. Tags must match a key in `TECHNOLOGIES`
   (`src/shared/ui/TechBadge.tsx`).
 - **Technologies** — to add one, add its tag, label and icon to `TECHNOLOGIES`,
-  inside its stack layer, which goes from languages and runtimes to frameworks,
-  libraries and tools. `tags` and `labels` are the core technologies of a
+  inside its stack layer, which goes from languages, styling and runtimes to
+  frameworks, libraries and tools. `tags` and `labels` are the core technologies of a
   project and a role: its main languages, frameworks, platform and database. The
   others go in `extraTags` and `extraLabels`, shown behind a "+N" badge, unless
   there are six or fewer in total. Badges are displayed in the order of that list, so the

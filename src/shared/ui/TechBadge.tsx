@@ -25,7 +25,8 @@ type Technology = {
  * Keys are the tags used in data.json.
  *
  * Badges are displayed in the order of these entries, grouped by stack layer.
- * Each layer goes from languages and runtimes to frameworks, libraries and tools.
+ * Each layer goes from languages, styling and runtimes to frameworks, libraries
+ * and tools, including the ones for testing that layer.
  */
 const TECHNOLOGIES: Record<string, Technology> = {
   // Frontend and mobile
@@ -40,6 +41,15 @@ const TECHNOLOGIES: Record<string, Technology> = {
   dart: { label: "Dart", icon: devicon("dart/dart-original") },
   html: { label: "HTML5", icon: devicon("html5/html5-original") },
   css: { label: "CSS3", icon: devicon("css3/css3-original") },
+  sass: { label: "Sass", icon: devicon("sass/sass-original") },
+  tailwind: {
+    label: "Tailwind CSS",
+    icon: devicon("tailwindcss/tailwindcss-original"),
+  },
+  bootstrap: {
+    label: "Bootstrap",
+    icon: devicon("bootstrap/bootstrap-original"),
+  },
   angular: { label: "Angular", icon: devicon("angular/angular-original") },
   react: { label: "React", icon: devicon("react/react-original") },
   nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
@@ -52,16 +62,17 @@ const TECHNOLOGIES: Record<string, Technology> = {
     label: "Ant Design",
     icon: devicon("antdesign/antdesign-original"),
   },
+  angularmaterial: {
+    label: "Angular Material",
+    icon: devicon("angularmaterial/angularmaterial-original"),
+  },
   chartjs: { label: "Chart.js", icon: devicon("chartjs/chartjs-original") },
-  tailwind: {
-    label: "Tailwind CSS",
-    icon: devicon("tailwindcss/tailwindcss-original"),
-  },
-  bootstrap: {
-    label: "Bootstrap",
-    icon: devicon("bootstrap/bootstrap-original"),
-  },
   vite: { label: "Vite", icon: devicon("vitejs/vitejs-original") },
+  vitest: { label: "Vitest", icon: devicon("vitest/vitest-original") },
+  playwright: {
+    label: "Playwright",
+    icon: devicon("playwright/playwright-original"),
+  },
 
   // Backend
   python: { label: "Python", icon: devicon("python/python-original") },
@@ -89,6 +100,8 @@ const TECHNOLOGIES: Record<string, Technology> = {
     isDark: true,
   },
   openapi: { label: "OpenAPI", icon: devicon("openapi/openapi-original") },
+  pytest: { label: "pytest", icon: devicon("pytest/pytest-original") },
+  selenium: { label: "Selenium", icon: devicon("selenium/selenium-original") },
 
   // Data science
   pandas: { label: "Pandas", icon: devicon("pandas/pandas-original") },
@@ -108,6 +121,11 @@ const TECHNOLOGIES: Record<string, Technology> = {
     icon: devicon("amazonwebservices/amazonwebservices-plain"),
   },
   serverless: { label: "Serverless", icon: simpleIcon("serverless") },
+  vercel: {
+    label: "Vercel",
+    icon: devicon("vercel/vercel-original"),
+    isDark: true,
+  },
   docker: { label: "Docker", icon: devicon("docker/docker-original") },
   kubernetes: {
     label: "Kubernetes",
@@ -127,14 +145,7 @@ const TECHNOLOGIES: Record<string, Technology> = {
   dynamodb: { label: "DynamoDB", icon: devicon("dynamodb/dynamodb-original") },
   redis: { label: "Redis", icon: devicon("redis/redis-original") },
 
-  // Developer tools: testing, CI, AI and planning
-  vitest: { label: "Vitest", icon: devicon("vitest/vitest-original") },
-  pytest: { label: "pytest", icon: devicon("pytest/pytest-original") },
-  playwright: {
-    label: "Playwright",
-    icon: devicon("playwright/playwright-original"),
-  },
-  selenium: { label: "Selenium", icon: devicon("selenium/selenium-original") },
+  // Developer tools: CI, AI and planning
   githubactions: {
     label: "GitHub Actions",
     icon: devicon("githubactions/githubactions-original"),

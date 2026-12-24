@@ -91,7 +91,7 @@ test("technologies are ordered by stack layer, whatever the order in the data", 
     "Flask",
     "AWS",
     "MySQL",
-    "+3",
+    "+5",
   ]);
 });
 
@@ -111,11 +111,13 @@ test("a project shows its other technologies on request", async ({
   await page.mouse.move(0, 0);
   await page.keyboard.press("Escape");
   const trigger = card(page, "ProjectION").getByRole("button", {
-    name: "+3 more technologies",
+    name: "+5 more technologies",
   });
   await trigger.focus();
   await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
     "TypeScript",
+    "Sass",
+    "Angular Material",
     "Express",
     "Serverless",
   ]);
