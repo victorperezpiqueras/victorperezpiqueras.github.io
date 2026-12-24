@@ -49,15 +49,15 @@ fails `npm run typecheck` rather than breaking silently.
   capture. Tags must match a key in `TECHNOLOGIES`
   (`src/shared/ui/TechBadge.tsx`).
 - **Technologies** — to add one, add its tag, label and icon to `TECHNOLOGIES`,
-  inside its stack layer. `tags` and `labels` are the core technologies of a
+  inside its stack layer, which goes from languages and runtimes to frameworks,
+  libraries and tools. `tags` and `labels` are the core technologies of a
   project and a role: its main languages, frameworks, platform and database. The
   others go in `extraTags` and `extraLabels`, shown behind a "+N" badge, unless
   there are six or fewer in total. Badges are displayed in the order of that list, so the
   order of the tags in `data.json` doesn't matter.
-  Icons load from a CDN, so no image file is needed. Look for the icon in
-  [Devicon](https://devicon.dev/) first, and use
-  [Simple Icons](https://simpleicons.org/) if it's missing there or too dark to
-  see on the badge.
+  Icons load from a CDN, so no image file is needed. They all come from
+  [Devicon](https://devicon.dev/): a technology missing there has no badge. Add
+  `isDark: true` when a single-colour icon is too dark to see on the badge.
 - **Achievements** — `image` is a filename in `src/assets/achievements/`. Portrait
   or square images are shown whole, landscape ones fill the frame.
 - **Library** — `cover` is a filename in `src/assets/bookCovers/`. `size` is the

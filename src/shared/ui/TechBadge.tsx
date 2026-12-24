@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cx } from "../lib/cx";
 import { Chip } from "./Chip";
 import { Tooltip } from "./Tooltip";
 
@@ -6,34 +7,21 @@ import { Tooltip } from "./Tooltip";
 const devicon = (path: string) =>
   `https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/${path}.svg`;
 
-/**
- * Single-colour icons, in the brand's colour unless the path adds another
- * (`<slug>/<colour>`): https://simpleicons.org/. This CDN has no versioned URLs.
- */
-const simpleIcon = (path: string) => `https://cdn.simpleicons.org/${path}`;
+type Technology = {
+  label: string;
+  icon: string;
+  /** Draws a single-colour icon in white, as it can't be seen on the dark chip. */
+  isDark?: boolean;
+};
 
 /**
- * Keys are the tags used in data.json. Simple Icons covers what Devicon lacks,
- * or only has in black, which can't be seen on the dark chip.
+ * Keys are the tags used in data.json.
  *
  * Badges are displayed in the order of these entries, grouped by stack layer.
+ * Each layer goes from languages and runtimes to frameworks, libraries and tools.
  */
-const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
+const TECHNOLOGIES: Record<string, Technology> = {
   // Frontend and mobile
-  angular: { label: "Angular", icon: devicon("angular/angular-original") },
-  react: { label: "React", icon: devicon("react/react-original") },
-  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
-  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
-  astro: { label: "Astro", icon: devicon("astro/astro-original") },
-  ionic: { label: "Ionic", icon: devicon("ionic/ionic-original") },
-  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
-  chartjs: { label: "Chart.js", icon: devicon("chartjs/chartjs-original") },
-  zustand: { label: "Zustand", icon: devicon("zustand/zustand-original") },
-  antdesign: {
-    label: "Ant Design",
-    icon: devicon("antdesign/antdesign-original"),
-  },
-  dart: { label: "Dart", icon: devicon("dart/dart-original") },
   typescript: {
     label: "TypeScript",
     icon: devicon("typescript/typescript-original"),
@@ -42,8 +30,22 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "JavaScript",
     icon: devicon("javascript/javascript-original"),
   },
+  dart: { label: "Dart", icon: devicon("dart/dart-original") },
   html: { label: "HTML5", icon: devicon("html5/html5-original") },
   css: { label: "CSS3", icon: devicon("css3/css3-original") },
+  angular: { label: "Angular", icon: devicon("angular/angular-original") },
+  react: { label: "React", icon: devicon("react/react-original") },
+  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
+  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
+  astro: { label: "Astro", icon: devicon("astro/astro-original") },
+  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
+  ionic: { label: "Ionic", icon: devicon("ionic/ionic-original") },
+  zustand: { label: "Zustand", icon: devicon("zustand/zustand-original") },
+  antdesign: {
+    label: "Ant Design",
+    icon: devicon("antdesign/antdesign-original"),
+  },
+  chartjs: { label: "Chart.js", icon: devicon("chartjs/chartjs-original") },
   tailwind: {
     label: "Tailwind CSS",
     icon: devicon("tailwindcss/tailwindcss-original"),
@@ -52,21 +54,34 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "Bootstrap",
     icon: devicon("bootstrap/bootstrap-original"),
   },
+  vite: { label: "Vite", icon: devicon("vitejs/vitejs-original") },
 
   // Backend
   python: { label: "Python", icon: devicon("python/python-original") },
+  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
+  bun: { label: "Bun", icon: devicon("bun/bun-original") },
   fastapi: { label: "FastAPI", icon: devicon("fastapi/fastapi-original") },
-  flask: { label: "Flask", icon: simpleIcon("flask") },
+  flask: {
+    label: "Flask",
+    icon: devicon("flask/flask-original"),
+    isDark: true,
+  },
+  express: {
+    label: "Express",
+    icon: devicon("express/express-original"),
+    isDark: true,
+  },
   sqlalchemy: {
     label: "SQLAlchemy",
-    icon: simpleIcon("sqlalchemy"),
+    icon: devicon("sqlalchemy/sqlalchemy-plain"),
+    isDark: true,
   },
-  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
-  express: { label: "Express", icon: simpleIcon("express/white") },
-  socketio: { label: "Socket.IO", icon: simpleIcon("socketdotio/white") },
-  bun: { label: "Bun", icon: devicon("bun/bun-original") },
+  socketio: {
+    label: "Socket.IO",
+    icon: devicon("socketio/socketio-original"),
+    isDark: true,
+  },
   openapi: { label: "OpenAPI", icon: devicon("openapi/openapi-original") },
-  selenium: { label: "Selenium", icon: devicon("selenium/selenium-original") },
 
   // Data science
   pandas: { label: "Pandas", icon: devicon("pandas/pandas-original") },
@@ -85,7 +100,6 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "AWS",
     icon: devicon("amazonwebservices/amazonwebservices-plain"),
   },
-  serverless: { label: "Serverless", icon: simpleIcon("serverless") },
   docker: { label: "Docker", icon: devicon("docker/docker-original") },
   kubernetes: {
     label: "Kubernetes",
@@ -100,19 +114,19 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     icon: devicon("postgresql/postgresql-original"),
   },
   supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
-  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
   mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
+  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
   dynamodb: { label: "DynamoDB", icon: devicon("dynamodb/dynamodb-original") },
   redis: { label: "Redis", icon: devicon("redis/redis-original") },
 
-  // Developer tools
-  vite: { label: "Vite", icon: devicon("vitejs/vitejs-original") },
+  // Developer tools: testing, CI, AI and planning
   vitest: { label: "Vitest", icon: devicon("vitest/vitest-original") },
   pytest: { label: "pytest", icon: devicon("pytest/pytest-original") },
   playwright: {
     label: "Playwright",
     icon: devicon("playwright/playwright-original"),
   },
+  selenium: { label: "Selenium", icon: devicon("selenium/selenium-original") },
   githubactions: {
     label: "GitHub Actions",
     icon: devicon("githubactions/githubactions-original"),
@@ -123,7 +137,8 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   },
   githubcopilot: {
     label: "GitHub Copilot",
-    icon: simpleIcon("githubcopilot/white"),
+    icon: devicon("githubcopilot/githubcopilot-plain"),
+    isDark: true,
   },
   claudecode: {
     label: "Claude Code",
@@ -137,9 +152,11 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   },
 
   // Game engines and hardware
-  ue4: { label: "Unreal Engine 4", icon: simpleIcon("unrealengine/white") },
-  vive: { label: "HTC VIVE", icon: simpleIcon("htcvive") },
-  cardboard: { label: "Google Cardboard", icon: simpleIcon("googlecardboard") },
+  ue4: {
+    label: "Unreal Engine 4",
+    icon: devicon("unrealengine/unrealengine-original"),
+    isDark: true,
+  },
   raspberrypi3: {
     label: "Raspberry Pi 3",
     icon: devicon("raspberrypi/raspberrypi-original"),
@@ -167,7 +184,10 @@ export function TechBadge({ tech }: { tech: string }) {
             loading="lazy"
             decoding="async"
             onError={() => setIconFailed(true)}
-            className="h-4 w-4 object-contain"
+            className={cx(
+              "h-4 w-4 object-contain",
+              technology.isDark && "brightness-0 invert",
+            )}
           />
         ) : undefined
       }

@@ -4,6 +4,7 @@ import {
   expect,
   expectExtraTechnologies,
   expectImagesToLoad,
+  extraTechnologies,
   test,
 } from "./fixtures";
 
@@ -413,7 +414,10 @@ test("a role shows its other technologies on request", async ({
   isMobile,
 }) => {
   await page.goto("/");
-  const newestFirst = aboutMe.experience
+  const experience: {
+    experiences: { startDate: string; extraLabels?: string[] }[];
+  }[] = aboutMe.experience;
+  const newestFirst = experience
     .flatMap((entry) =>
       entry.experiences.map((role) => ({
         startDate: role.startDate,
@@ -427,4 +431,31 @@ test("a role shows its other technologies on request", async ({
     newestFirst.map(({ extras }) => extras).filter(Boolean),
     isMobile,
   );
+});
+
+test("the other technologies of a role are ordered by stack layer", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const current = extraTechnologies(page).first();
+  if (isMobile) await current.tap();
+  else await current.hover();
+
+  await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
+    "TypeScript",
+    "Zustand",
+    "Ant Design",
+    "Vite",
+    "SQLAlchemy",
+    "OpenAPI",
+    "Docker",
+    "Terraform",
+    "Redis",
+    "Playwright",
+    "GitHub Actions",
+    "GitHub Copilot",
+    "Claude Code",
+    "Linear",
+  ]);
 });

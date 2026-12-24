@@ -109,11 +109,8 @@
             "labels": [
               "angular",
               "aws",
-              "serverless",
               "python",
-              "dynamodb"
-            ],
-            "extraLabels": [
+              "dynamodb",
               "bitbucket",
               "sqlalchemy"
             ],
@@ -171,7 +168,6 @@
             "labels": [
               "angular",
               "aws",
-              "serverless",
               "python",
               "mysql",
               "dynamodb"
@@ -213,7 +209,6 @@
               "angular",
               "flutter",
               "aws",
-              "serverless",
               "python",
               "postgresql"
             ],
@@ -352,8 +347,7 @@
       "demoFile": "xwing",
       "hasDemo": true,
       "tags": [
-        "ue4",
-        "cardboard"
+        "ue4"
       ]
     },
     {
@@ -363,8 +357,7 @@
       "demoFile": "wim",
       "hasDemo": true,
       "tags": [
-        "ue4",
-        "vive"
+        "ue4"
       ]
     },
     {
@@ -375,7 +368,6 @@
       "hasDemo": true,
       "tags": [
         "angular",
-        "serverless",
         "aws",
         "python",
         "raspberrypi3"
@@ -404,8 +396,7 @@
       ],
       "extraTags": [
         "typescript",
-        "express",
-        "serverless"
+        "express"
       ]
     },
     {
@@ -416,11 +407,8 @@
       "tags": [
         "python",
         "aws",
-        "serverless",
         "selenium",
-        "githubactions"
-      ],
-      "extraTags": [
+        "githubactions",
         "dynamodb",
         "docker"
       ]
@@ -434,10 +422,7 @@
       "tags": [
         "python",
         "aws",
-        "serverless",
-        "pandas"
-      ],
-      "extraTags": [
+        "pandas",
         "numpy",
         "matplotlib",
         "docker"

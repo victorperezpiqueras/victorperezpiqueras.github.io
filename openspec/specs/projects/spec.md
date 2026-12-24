@@ -90,7 +90,7 @@ A card SHALL show the GitHub icon only when its link points to a repository.
 - **THEN** the card shows no GitHub icon and still opens the link
 
 ### Requirement: Technology badges
-Every technology attached to a project or a professional role SHALL be displayed as a badge with an icon and a readable name. Badges SHALL follow one order across all projects and roles, by stack layer: frontend and mobile, backend, data science, infrastructure and databases, developer tools, and game engines and hardware.
+Every technology attached to a project or a professional role SHALL be displayed as a badge with an icon and a readable name. Badges SHALL follow one order across all projects and roles, by stack layer: frontend and mobile, backend, data science, infrastructure and databases, developer tools, and game engines and hardware. Within a layer, languages and runtimes SHALL come before frameworks, libraries and tools.
 
 #### Scenario: Known technology
 - **WHEN** a project is tagged with "nodejs"
