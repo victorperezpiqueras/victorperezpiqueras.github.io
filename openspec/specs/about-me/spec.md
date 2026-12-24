@@ -39,7 +39,7 @@ The section SHALL list each language with its description and a rating out of fi
 - **THEN** three full stars, one half star and one empty star are shown
 
 ### Requirement: Career progress bar
-The section SHALL show a bar in which each role takes a width proportional to its duration, with an icon for its type. Flags SHALL mark the accumulated years at a regular step, up to the next flag to reach. The step SHALL be the smallest of 1 or 2 years that gives at most 8 flags, or 5 years if neither does.
+The section SHALL show a bar in which each role takes a width proportional to its duration, with an icon for its type. Flags SHALL mark the accumulated years at a regular step, up to the next flag to reach. The step SHALL be the smallest of 1 or 2 years that gives at most 5 flags, or 5 years if neither does.
 
 #### Scenario: Inspect a role
 - **WHEN** the visitor hovers a role with a mouse, focuses it with the keyboard, or taps it on a touch screen
@@ -51,12 +51,12 @@ The section SHALL show a bar in which each role takes a width proportional to it
 - **THEN** its whole icon is still shown, on phones and on desktop
 
 #### Scenario: Few years of experience
-- **WHEN** the bar covers 7 years
-- **THEN** there is a flag for each year from 1 to 7
+- **WHEN** the bar covers 5 years
+- **THEN** there is a flag for each year from 1 to 5
 
 #### Scenario: Many years of experience
-- **WHEN** the bar covers 12 years
-- **THEN** the flags mark years 2, 4, 6, 8, 10 and 12
+- **WHEN** the bar covers 10 years
+- **THEN** the flags mark years 2, 4, 6, 8 and 10
 
 #### Scenario: More flags than a step of 2 allows
 - **WHEN** the bar covers 20 years

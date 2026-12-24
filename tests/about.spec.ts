@@ -7,6 +7,8 @@ import {
   extraTechnologies,
   test,
 } from "./fixtures";
+import { yearMarkers, yearStep } from "../src/pages/AboutMe/experience";
+import { MS_PER_YEAR } from "../src/shared/lib/dates";
 
 const { aboutMe } = data;
 
@@ -173,10 +175,10 @@ test.describe("career progress bar", () => {
   });
 
   test("a year flag shows its number of years", async ({ page, isMobile }) => {
-    const flag = page.getByRole("button", { name: "3 years" });
+    const flag = page.getByRole("button", { name: "4 years" });
     await inspect(flag, isMobile);
 
-    await expect(page.getByRole("tooltip")).toHaveText("3 years");
+    await expect(page.getByRole("tooltip")).toHaveText("4 years");
     await expect.poll(() => tooltipGap(page, flag)).toBeCloseTo(8);
   });
 
@@ -205,16 +207,18 @@ test.describe("career progress bar", () => {
     await expect(page.getByRole("tooltip")).toBeHidden();
   });
 
-  test("has a flag for each year and one for the next", async ({ page }) => {
-    await expect(
-      page.getByRole("button", { name: /^\d+ years?$/ }),
-    ).toHaveCount(8);
+  // Shorter than the career in `data.json`, so the page can't show it.
+  test("a short career has a flag for each year and one for the next", () => {
+    const experience = 4.5 * MS_PER_YEAR;
+    expect(yearMarkers(experience, yearStep(experience))).toEqual([
+      1, 2, 3, 4, 5,
+    ]);
   });
 
   for (const { date, years } of [
-    { date: "2028-08-01", years: [1, 2, 3, 4, 5, 6, 7, 8] },
+    { date: "2028-08-01", years: [2, 4, 6, 8] },
     { date: "2028-08-10", years: [2, 4, 6, 8, 10] },
-    { date: "2031-08-10", years: [2, 4, 6, 8, 10, 12] },
+    { date: "2030-08-10", years: [5, 10, 15] },
     { date: "2036-08-10", years: [5, 10, 15, 20] },
   ]) {
     test(`in ${date} the flags mark years ${years.join(", ")}`, async ({
@@ -237,7 +241,7 @@ test.describe("career progress bar", () => {
     const first = (await roles.first().boundingBox())!;
     const last = (await roles.last().boundingBox())!;
     const flags = page.getByRole("button", { name: /^\d+ years?$/ });
-    await expect(flags).toHaveCount(8);
+    await expect(flags).toHaveCount(4);
 
     // 2,561 days of accumulated experience on the fixed date.
     const yearWidth = (last.x + last.width - first.x) / (2561 / 365.25);
@@ -251,7 +255,7 @@ test.describe("career progress bar", () => {
           line: line.x + line.width / 2,
         };
       });
-      const year = first.x + yearWidth * (index + 1);
+      const year = first.x + yearWidth * (index + 1) * 2;
       expect(Math.abs(pole - year)).toBeLessThan(0.5);
       expect(Math.abs(line - year)).toBeLessThan(0.5);
     }

@@ -119,7 +119,7 @@ export const yearMarkers = (experience: number, step: number): number[] =>
     (_, i) => (i + 1) * step,
   );
 
-const MAX_YEAR_MARKERS = 8;
+const MAX_YEAR_MARKERS = 5;
 
 /**
  * Years between markers: the smallest step that keeps them under the maximum.
