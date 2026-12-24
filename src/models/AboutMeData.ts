@@ -15,7 +15,10 @@ export type SingleExperienceData = {
   highlights: string[];
   /** Shorter version for the CV, when `highlights` don't fit on its page. */
   cvHighlights?: string[];
+  /** Core technologies, always shown. */
   labels: string[];
+  /** Other technologies, shown on request. */
+  extraLabels?: string[];
   /** Segment colour in the experience bar. */
   color: string;
   type: ExperienceType;

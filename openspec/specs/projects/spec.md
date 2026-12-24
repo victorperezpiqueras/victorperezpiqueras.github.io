@@ -100,6 +100,11 @@ Every technology attached to a project or a professional role SHALL be displayed
 - **WHEN** two projects or roles share technologies, listed in a different order in the content file
 - **THEN** their badges show those technologies in the same order
 
+#### Scenario: Other technologies
+- **WHEN** a project or role has more technologies than its core ones
+- **THEN** its core technologies are followed by a badge with the number of the others, like "+4"
+- **AND** hovering it, focusing it with the keyboard or tapping it shows the others, without opening the project link
+
 #### Scenario: Icon unavailable
 - **WHEN** a technology's icon can't be loaded
 - **THEN** its badge shows the readable label alone, without a broken image

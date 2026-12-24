@@ -175,7 +175,7 @@ function ProjectItem({ project }: { project: ProjectData }) {
 
           <p className="m-0 text-sm text-content-2">{project.description}</p>
 
-          <TechBadgeList tags={project.tags} />
+          <TechBadgeList tags={project.tags} extraTags={project.extraTags} />
         </div>
       </div>
     </Card>

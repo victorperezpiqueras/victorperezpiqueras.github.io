@@ -49,7 +49,10 @@ fails `npm run typecheck` rather than breaking silently.
   capture. Tags must match a key in `TECHNOLOGIES`
   (`src/shared/ui/TechBadge.tsx`).
 - **Technologies** — to add one, add its tag, label and icon to `TECHNOLOGIES`,
-  inside its stack layer. Badges are displayed in the order of that list, so the
+  inside its stack layer. `tags` and `labels` are the core technologies of a
+  project and a role: its main languages, frameworks, platform and database. The
+  others go in `extraTags` and `extraLabels`, shown behind a "+N" badge, unless
+  there are six or fewer in total. Badges are displayed in the order of that list, so the
   order of the tags in `data.json` doesn't matter.
   Icons load from a CDN, so no image file is needed. Look for the icon in
   [Devicon](https://devicon.dev/) first, and use

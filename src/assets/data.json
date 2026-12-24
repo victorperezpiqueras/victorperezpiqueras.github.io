@@ -91,7 +91,8 @@
               "angular",
               "flask",
               "python",
-              "bitbucket"
+              "bitbucket",
+              "sqlalchemy"
             ],
             "color": "#818990",
             "type": "dev",
@@ -110,8 +111,11 @@
               "aws",
               "serverless",
               "python",
-              "dynamodb",
-              "bitbucket"
+              "dynamodb"
+            ],
+            "extraLabels": [
+              "bitbucket",
+              "sqlalchemy"
             ],
             "color": "#818990",
             "type": "dev",
@@ -135,7 +139,7 @@
               "matplotlib",
               "numpy",
               "scikitlearn",
-              "githubactions"
+              "pandas"
             ],
             "color": "#0DCAF0",
             "type": "rdi",
@@ -170,7 +174,16 @@
               "serverless",
               "python",
               "mysql",
-              "bitbucket"
+              "dynamodb"
+            ],
+            "extraLabels": [
+              "typescript",
+              "sqlalchemy",
+              "redis",
+              "openapi",
+              "bitbucket",
+              "jira",
+              "confluence"
             ],
             "color": "#3183FD",
             "type": "dev",
@@ -202,7 +215,18 @@
               "aws",
               "serverless",
               "python",
-              "postgresql",
+              "postgresql"
+            ],
+            "extraLabels": [
+              "typescript",
+              "dart",
+              "chartjs",
+              "bun",
+              "sqlalchemy",
+              "openapi",
+              "docker",
+              "pytest",
+              "playwright",
               "bitbucket"
             ],
             "color": "#0E9F6E",
@@ -227,16 +251,26 @@
             "labels": [
               "react",
               "python",
+              "fastapi",
               "aws",
-              "terraform",
               "kubernetes",
+              "postgresql"
+            ],
+            "extraLabels": [
+              "typescript",
               "zustand",
               "antdesign",
-              "postgresql",
+              "vite",
+              "sqlalchemy",
+              "redis",
+              "openapi",
+              "terraform",
+              "docker",
+              "playwright",
               "githubactions",
               "githubcopilot",
               "claudecode",
-              "fastapi"
+              "linear"
             ],
             "color": "#ffd000",
             "type": "dev",
@@ -286,11 +320,15 @@
       "hasDemo": true,
       "tags": [
         "javascript",
+        "nodejs",
+        "mongodb",
+        "socketio"
+      ],
+      "extraTags": [
         "html",
         "css",
         "bootstrap",
-        "nodejs",
-        "mongodb"
+        "express"
       ]
     },
     {
@@ -302,7 +340,9 @@
       "tags": [
         "angular",
         "nodejs",
-        "mysql"
+        "mysql",
+        "typescript",
+        "express"
       ]
     },
     {
@@ -339,6 +379,12 @@
         "aws",
         "python",
         "raspberrypi3"
+      ],
+      "extraTags": [
+        "ionic",
+        "typescript",
+        "dynamodb",
+        "githubactions"
       ]
     },
     {
@@ -355,6 +401,11 @@
         "aws",
         "python",
         "flask"
+      ],
+      "extraTags": [
+        "typescript",
+        "express",
+        "serverless"
       ]
     },
     {
@@ -365,7 +416,13 @@
       "tags": [
         "python",
         "aws",
-        "serverless"
+        "serverless",
+        "selenium",
+        "githubactions"
+      ],
+      "extraTags": [
+        "dynamodb",
+        "docker"
       ]
     },
     {
@@ -377,7 +434,13 @@
       "tags": [
         "python",
         "aws",
-        "serverless"
+        "serverless",
+        "pandas"
+      ],
+      "extraTags": [
+        "numpy",
+        "matplotlib",
+        "docker"
       ]
     },
     {
@@ -388,7 +451,14 @@
       "hasDemo": true,
       "tags": [
         "svelte",
-        "tailwind"
+        "tailwind",
+        "typescript"
+      ],
+      "extraTags": [
+        "vite",
+        "vitest",
+        "playwright",
+        "githubactions"
       ]
     },
     {
@@ -403,6 +473,12 @@
         "python",
         "aws",
         "flutter"
+      ],
+      "extraTags": [
+        "dart",
+        "astro",
+        "pytest",
+        "githubactions"
       ]
     },
     {
@@ -416,6 +492,12 @@
         "typescript",
         "react",
         "supabase"
+      ],
+      "extraTags": [
+        "vite",
+        "vitest",
+        "playwright",
+        "githubactions"
       ]
     },
     {
@@ -426,6 +508,7 @@
       "demoFile": "summoners_path",
       "tags": [
         "nextjs",
+        "react",
         "typescript",
         "tailwind",
         "supabase"

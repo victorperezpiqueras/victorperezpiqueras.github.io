@@ -2,7 +2,9 @@ import type { Locator, Page } from "@playwright/test";
 import {
   data,
   expect,
+  expectExtraTechnologies,
   expectImagesToLoad,
+  extraTechnologies,
   openSection,
   test,
 } from "./fixtures";
@@ -62,9 +64,12 @@ test("only featured projects are labelled as featured", async ({ page }) => {
 });
 
 const techBadges = (page: Page) =>
-  page.getByRole("listitem").getByRole("listitem");
+  page
+    .getByRole("listitem")
+    .getByRole("listitem")
+    .filter({ hasNot: extraTechnologies(page) });
 
-test("every technology has a badge with an icon", async ({ page }) => {
+test("every core technology has a badge with an icon", async ({ page }) => {
   const badges = techBadges(page);
   const tags = data.projects.flatMap((project) => project.tags);
 
@@ -86,7 +91,40 @@ test("technologies are ordered by stack layer, whatever the order in the data", 
     "Node.js",
     "AWS",
     "MySQL",
+    "+3",
   ]);
+});
+
+test("a project shows its other technologies on request", async ({
+  page,
+  isMobile,
+  activate,
+}) => {
+  await expectExtraTechnologies(
+    page,
+    [...data.projects]
+      .reverse()
+      .map((project) => project.extraTags?.length ?? 0)
+      .filter(Boolean),
+    isMobile,
+  );
+  await page.mouse.move(0, 0);
+  await page.keyboard.press("Escape");
+  const trigger = card(page, "ProjectION").getByRole("button", {
+    name: "+3 more technologies",
+  });
+  await trigger.focus();
+  await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
+    "TypeScript",
+    "Express",
+    "Serverless",
+  ]);
+
+  // Activating the badge doesn't open the project.
+  await activate(
+    card(page, "Clash Tactics").getByRole("button", { name: /^\+/ }),
+  );
+  expect(page.context().pages()).toHaveLength(1);
 });
 
 test("technologies have the same order in every project and role", async ({
@@ -100,7 +138,9 @@ test("technologies have the same order in every project and role", async ({
   const readLists = () =>
     badgeLists.evaluateAll((lists) =>
       lists.map((list) =>
-        [...list.children].map((badge) => badge.textContent!.trim()),
+        [...list.children]
+          .filter((badge) => !badge.querySelector("button"))
+          .map((badge) => badge.textContent!.trim()),
       ),
     );
 

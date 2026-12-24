@@ -1,5 +1,11 @@
 import type { Locator, Page } from "@playwright/test";
-import { data, expect, expectImagesToLoad, test } from "./fixtures";
+import {
+  data,
+  expect,
+  expectExtraTechnologies,
+  expectImagesToLoad,
+  test,
+} from "./fixtures";
 
 const { aboutMe } = data;
 
@@ -386,7 +392,7 @@ test.describe("career progress bar", () => {
   });
 });
 
-test("every technology of a role has a badge with an icon", async ({
+test("every core technology of a role has a badge with an icon", async ({
   page,
 }) => {
   await page.goto("/");
@@ -400,4 +406,25 @@ test("every technology of a role has a badge with an icon", async ({
 
   await expect(icons).toHaveCount(labels.length);
   await expectImagesToLoad(icons);
+});
+
+test("a role shows its other technologies on request", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const newestFirst = aboutMe.experience
+    .flatMap((entry) =>
+      entry.experiences.map((role) => ({
+        startDate: role.startDate,
+        extras: role.extraLabels?.length ?? 0,
+      })),
+    )
+    .sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+  await expectExtraTechnologies(
+    page,
+    newestFirst.map(({ extras }) => extras).filter(Boolean),
+    isMobile,
+  );
 });

@@ -74,7 +74,10 @@ export function ExperienceCard({
                         <li key={highlight}>{highlight}</li>
                       ))}
                     </ul>
-                    <TechBadgeList tags={role.labels} />
+                    <TechBadgeList
+                      tags={role.labels}
+                      extraTags={role.extraLabels}
+                    />
                   </TimelineBody>
                 </TimelineItem>
               );
