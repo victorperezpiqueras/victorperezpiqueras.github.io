@@ -91,7 +91,7 @@ test("technologies are ordered by stack layer, whatever the order in the data", 
     "Flask",
     "AWS",
     "MySQL",
-    "+5",
+    "+9",
   ]);
 });
 
@@ -111,7 +111,7 @@ test("a project shows its other technologies on request", async ({
   await page.mouse.move(0, 0);
   await page.keyboard.press("Escape");
   const trigger = card(page, "ProjectION").getByRole("button", {
-    name: "+5 more technologies",
+    name: "+9 more technologies",
   });
   await trigger.focus();
   await expect(page.getByRole("tooltip").getByRole("listitem")).toHaveText([
@@ -119,7 +119,11 @@ test("a project shows its other technologies on request", async ({
     "Sass",
     "Angular Material",
     "Express",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
     "Serverless",
+    "Heroku",
   ]);
 
   // Activating the badge doesn't open the project.

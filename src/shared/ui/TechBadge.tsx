@@ -126,6 +126,7 @@ const TECHNOLOGIES: Record<string, Technology> = {
     icon: devicon("vercel/vercel-original"),
     isDark: true,
   },
+  heroku: { label: "Heroku", icon: devicon("heroku/heroku-original") },
   docker: { label: "Docker", icon: devicon("docker/docker-original") },
   kubernetes: {
     label: "Kubernetes",

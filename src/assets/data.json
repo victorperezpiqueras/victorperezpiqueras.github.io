@@ -412,7 +412,11 @@
         "sass",
         "angularmaterial",
         "express",
-        "serverless"
+        "pandas",
+        "numpy",
+        "scikitlearn",
+        "serverless",
+        "heroku"
       ]
     },
     {
@@ -506,7 +510,6 @@
         "vite",
         "vitest",
         "playwright",
-        "postgresql",
         "vercel",
         "githubactions"
       ]
@@ -522,10 +525,7 @@
         "react",
         "typescript",
         "tailwind",
-        "supabase"
-      ],
-      "extraTags": [
-        "postgresql",
+        "supabase",
         "vercel"
       ]
     }
