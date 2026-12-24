@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn, FaOrcid } from "react-icons/fa";
 import portrait from "../../assets/portfolio.jpg";
@@ -6,20 +7,24 @@ import { HeaderActions } from "./HeaderActions";
 import { SocialIcon } from "./SocialIcon";
 import { StackedBadges } from "./StackedBadges";
 
-const SOCIALS = [
+const SOCIALS: {
+  label: string;
+  profile: keyof HeaderData["profiles"];
+  icon: ReactNode;
+}[] = [
   {
     label: "LinkedIn profile",
-    href: "https://www.linkedin.com/in/victorperezpiqueras/",
+    profile: "linkedin",
     icon: <FaLinkedinIn />,
   },
   {
     label: "GitHub profile",
-    href: "https://github.com/victorperezpiqueras",
+    profile: "github",
     icon: <AiFillGithub />,
   },
   {
     label: "ORCID record",
-    href: "https://orcid.org/0000-0002-2305-5755",
+    profile: "orcid",
     icon: <FaOrcid />,
   },
 ];
@@ -97,8 +102,12 @@ export function Header({ header, cv, email, compact }: HeaderProps) {
 
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:items-end">
               <nav aria-label="Profiles" className="flex items-center gap-2.5">
-                {SOCIALS.map((social) => (
-                  <SocialIcon key={social.href} {...social} />
+                {SOCIALS.map(({ profile, ...social }) => (
+                  <SocialIcon
+                    key={profile}
+                    href={header.profiles[profile]}
+                    {...social}
+                  />
                 ))}
               </nav>
 

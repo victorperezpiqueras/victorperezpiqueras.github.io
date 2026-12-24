@@ -8,5 +8,7 @@ export type HeaderBadge = {
 export type HeaderBadgesStack = {
   /** Group name, e.g. "AWS certifications". */
   label: string;
+  /** The group in one line, for the CV. */
+  cvTitle: string;
   badges: HeaderBadge[];
 };

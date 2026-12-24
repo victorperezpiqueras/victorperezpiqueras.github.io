@@ -64,6 +64,17 @@ test("a company with several roles is named once", async ({ page }) => {
   );
 });
 
+test("every role lists its highlights", async ({ page }) => {
+  await page.goto("/");
+
+  const highlights = aboutMe.experience
+    .flatMap((group) => group.experiences.map((role) => role.highlights))
+    .reverse()
+    .flat();
+  const experience = page.getByRole("list", { name: "Highlights" });
+  await expect(experience.getByRole("listitem")).toHaveText(highlights);
+});
+
 test("languages show their rating", async ({ page }) => {
   await page.goto("/");
 
