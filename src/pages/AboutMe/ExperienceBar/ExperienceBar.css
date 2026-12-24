@@ -10,6 +10,13 @@
   flex-shrink: 1;
   min-width: 0;
   overflow: hidden;
+  transition: background-color var(--transition-duration-fast);
+}
+
+/* Highlights the segment whose tooltip is open by dimming the others. */
+.experience-bar__segments:has([data-open])
+  .experience-bar__segment:not(:has([data-open])) {
+  background-color: rgb(0 0 0 / 0.55);
 }
 
 /* Subtle sheen, kept from the original bar. */
