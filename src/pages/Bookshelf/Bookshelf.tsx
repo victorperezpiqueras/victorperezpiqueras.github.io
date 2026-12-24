@@ -30,6 +30,18 @@ const TAG_STYLES: Record<BookTag, TagStyle> = {
 
 const TAG_ORDER = Object.keys(TAG_STYLES) as BookTag[];
 
+/** How the books stand and move: angles in degrees, time in milliseconds. */
+const BOOK_SETTINGS = {
+  /** Lean of the closed books, to the left. */
+  lean: 15,
+  /** Lean of the open book, to the left. */
+  "open-lean": 4,
+  /** Turn of the open book; at 90 its cover faces the reader. */
+  "open-turn": 90,
+  /** Time that a book takes to open or close. */
+  "turn-ms": 1680,
+};
+
 const reportVisit = ({ detail }: BookVisitEvent) =>
   trackLink(detail.book.link, "bookshelf");
 
@@ -46,7 +58,13 @@ function Bookshelf({ books }: { books: BookData[] }) {
     [books],
   );
 
-  return <book-shelf shelves={shelves} onbook-visit={reportVisit} />;
+  return (
+    <book-shelf
+      shelves={shelves}
+      {...BOOK_SETTINGS}
+      onbook-visit={reportVisit}
+    />
+  );
 }
 
 export default Bookshelf;
