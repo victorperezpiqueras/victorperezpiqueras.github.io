@@ -14,57 +14,70 @@ const simpleIcon = (path: string) => `https://cdn.simpleicons.org/${path}`;
 /**
  * Keys are the tags used in data.json. Simple Icons covers what Devicon lacks,
  * or only has in black, which can't be seen on the dark chip.
+ *
+ * Badges are displayed in the order of these entries, grouped by stack layer.
  */
 const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
+  // Languages
+  python: { label: "Python", icon: devicon("python/python-original") },
+  typescript: {
+    label: "TypeScript",
+    icon: devicon("typescript/typescript-original"),
+  },
+  javascript: {
+    label: "JavaScript",
+    icon: devicon("javascript/javascript-original"),
+  },
+  html: { label: "HTML5", icon: devicon("html5/html5-original") },
+  css: { label: "CSS3", icon: devicon("css3/css3-original") },
+
+  // Frontend and mobile
   angular: { label: "Angular", icon: devicon("angular/angular-original") },
-  aws: {
-    label: "AWS",
-    icon: devicon("amazonwebservices/amazonwebservices-plain"),
+  react: { label: "React", icon: devicon("react/react-original") },
+  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
+  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
+  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
+  tailwind: {
+    label: "Tailwind CSS",
+    icon: devicon("tailwindcss/tailwindcss-original"),
   },
   bootstrap: {
     label: "Bootstrap",
     icon: devicon("bootstrap/bootstrap-original"),
   },
-  cardboard: { label: "Google Cardboard", icon: simpleIcon("googlecardboard") },
-  css: { label: "CSS3", icon: devicon("css3/css3-original") },
+
+  // Backend
+  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
   flask: { label: "Flask", icon: simpleIcon("flask") },
-  flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
-  html: { label: "HTML5", icon: devicon("html5/html5-original") },
-  javascript: {
-    label: "JavaScript",
-    icon: devicon("javascript/javascript-original"),
+
+  // Databases
+  supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
+  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
+  mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
+
+  // Cloud and infrastructure
+  aws: {
+    label: "AWS",
+    icon: devicon("amazonwebservices/amazonwebservices-plain"),
   },
+  serverless: { label: "Serverless", icon: simpleIcon("serverless") },
   kubernetes: {
     label: "Kubernetes",
     icon: devicon("kubernetes/kubernetes-original"),
-  },
-  mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
-  mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
-  nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
-  nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
-  python: { label: "Python", icon: devicon("python/python-original") },
-  raspberrypi3: {
-    label: "Raspberry Pi 3",
-    icon: devicon("raspberrypi/raspberrypi-original"),
-  },
-  react: { label: "React", icon: devicon("react/react-original") },
-  serverless: { label: "Serverless", icon: simpleIcon("serverless") },
-  supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
-  svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
-  tailwind: {
-    label: "Tailwind CSS",
-    icon: devicon("tailwindcss/tailwindcss-original"),
   },
   terraform: {
     label: "Terraform",
     icon: devicon("terraform/terraform-original"),
   },
-  typescript: {
-    label: "TypeScript",
-    icon: devicon("typescript/typescript-original"),
-  },
+
+  // Game engines and hardware
   ue4: { label: "Unreal Engine 4", icon: simpleIcon("unrealengine/white") },
   vive: { label: "HTC VIVE", icon: simpleIcon("htcvive") },
+  cardboard: { label: "Google Cardboard", icon: simpleIcon("googlecardboard") },
+  raspberrypi3: {
+    label: "Raspberry Pi 3",
+    icon: devicon("raspberrypi/raspberrypi-original"),
+  },
 };
 
 /**
@@ -98,12 +111,21 @@ export function TechBadge({ tech }: { tech: string }) {
   );
 }
 
+const DISPLAY_ORDER = Object.keys(TECHNOLOGIES);
+
+/** Tags missing from `TECHNOLOGIES` go last. */
+const displayPosition = (tech: string) =>
+  tech in TECHNOLOGIES ? DISPLAY_ORDER.indexOf(tech) : DISPLAY_ORDER.length;
+
+const byDisplayOrder = (a: string, b: string) =>
+  displayPosition(a) - displayPosition(b);
+
 /** Consistent wrapper so tag rows wrap with even gaps instead of per-item margins. */
 export function TechBadgeList({ tags }: { tags: string[] }) {
   if (!tags.length) return null;
   return (
     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-      {tags.map((tech) => (
+      {[...tags].sort(byDisplayOrder).map((tech) => (
         <li key={tech} className="min-w-0">
           <TechBadge tech={tech} />
         </li>

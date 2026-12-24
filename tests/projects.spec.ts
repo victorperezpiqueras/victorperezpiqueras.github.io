@@ -76,6 +76,56 @@ test("every technology has a badge with an icon", async ({ page }) => {
   await expectImagesToLoad(badges.locator("img"));
 });
 
+test("technologies are ordered by stack layer, whatever the order in the data", async ({
+  page,
+}) => {
+  await expect(card(page, "ProjectION").getByRole("listitem")).toHaveText([
+    "Python",
+    "Angular",
+    "Node.js",
+    "Flask",
+    "MySQL",
+    "AWS",
+  ]);
+});
+
+test("technologies have the same order in every project and role", async ({
+  page,
+}) => {
+  const badgeLists = page
+    .getByRole("tabpanel")
+    .getByRole("list")
+    .filter({ has: page.locator("li img[width='16']") })
+    .filter({ hasNot: page.getByRole("list") });
+  const readLists = () =>
+    badgeLists.evaluateAll((lists) =>
+      lists.map((list) =>
+        [...list.children].map((badge) => badge.textContent!.trim()),
+      ),
+    );
+
+  await expect(badgeLists).toHaveCount(data.projects.length);
+  const lists = await readLists();
+  await openSection(page, "about");
+  const roles = data.aboutMe.experience.flatMap((entry) =>
+    entry.experiences.map((role) => role.position),
+  );
+  await expect(badgeLists).toHaveCount(roles.length);
+  lists.push(...(await readLists()));
+
+  const pairs = new Set(
+    lists.flatMap((list) =>
+      list.flatMap((first, index) =>
+        list.slice(index + 1).map((second) => `${first} > ${second}`),
+      ),
+    ),
+  );
+  const contradictions = [...pairs].filter((pair) =>
+    pairs.has(pair.split(" > ").reverse().join(" > ")),
+  );
+  expect(contradictions).toEqual([]);
+});
+
 test("a technology whose icon can't be loaded shows only its name", async ({
   page,
   baseURL,
