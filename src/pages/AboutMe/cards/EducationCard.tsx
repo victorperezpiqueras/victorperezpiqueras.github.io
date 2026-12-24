@@ -16,13 +16,19 @@ const ICONS: Record<EducationType, typeof FaAward> = {
   phd: FaAward,
 };
 
-export function EducationCard({ education }: { education: EducationData[] }) {
+export function EducationCard({
+  title,
+  education,
+}: {
+  title: string;
+  education: EducationData[];
+}) {
   // Most recent first, without mutating the source array.
   const items = [...education].reverse();
 
   return (
     <Card>
-      <CardHeader title="Education" icon="🎓" />
+      <CardHeader title={title} icon="🎓" />
       <CardBody>
         <Timeline>
           {items.map((item) => {
@@ -38,7 +44,12 @@ export function EducationCard({ education }: { education: EducationData[] }) {
                     {formatRange(item.startDate, item.endDate, false)}
                   </span>
                 </TimelineMeta>
-                <TimelineBody>{item.description}</TimelineBody>
+                <TimelineBody>
+                  {item.description}
+                  {item.honours
+                    ? ` ${item.honours} distinctions with honours.`
+                    : null}
+                </TimelineBody>
               </TimelineItem>
             );
           })}

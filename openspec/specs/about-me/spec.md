@@ -75,7 +75,7 @@ The section SHALL show a bar in which each role takes a width proportional to it
 - **THEN** its duration is counted up to the current date
 
 ### Requirement: Professional experience timeline
-The section SHALL list professional experience newest first, each role with company, dates, position, description, an icon for its type and its technology badges.
+The section SHALL list professional experience newest first, each role with company, dates, position, a list of highlights, an icon for its type and its technology badges.
 
 #### Scenario: Current role
 - **WHEN** a role has no end date

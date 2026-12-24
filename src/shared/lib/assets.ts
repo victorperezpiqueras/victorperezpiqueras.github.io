@@ -21,5 +21,8 @@ export const projectStillUrl = (demoFile: string) =>
 export const projectVideoUrl = (demoFile: string) =>
   new URL(`../../assets/projectsDemos/${demoFile}.mp4`, import.meta.url).href;
 
+export const portraitUrl = (file: string) =>
+  new URL(`../../assets/${file}`, import.meta.url).href;
+
 export const cvUrl = (file: string) =>
   new URL(`../../assets/${file}`, import.meta.url).href;

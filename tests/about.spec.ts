@@ -50,6 +50,17 @@ test("education and experience are listed newest first", async ({ page }) => {
   ]);
 });
 
+test("a degree shows its honours", async ({ page }) => {
+  await page.goto("/");
+
+  for (const { description, honours } of aboutMe.education) {
+    if (!honours) continue;
+    await expect(
+      page.getByText(`${description} ${honours} distinctions with honours.`),
+    ).toBeVisible();
+  }
+});
+
 test("a company with several roles is named once", async ({ page }) => {
   await page.goto("/");
 
@@ -62,6 +73,17 @@ test("a company with several roles is named once", async ({ page }) => {
   await expect(page.getByText(company, { exact: true })).toHaveCount(
     stints.length,
   );
+});
+
+test("every role lists its highlights", async ({ page }) => {
+  await page.goto("/");
+
+  const highlights = aboutMe.experience
+    .flatMap((group) => group.experiences.map((role) => role.highlights))
+    .reverse()
+    .flat();
+  const experience = page.getByRole("list", { name: "Highlights" });
+  await expect(experience.getByRole("listitem")).toHaveText(highlights);
 });
 
 test("languages show their rating", async ({ page }) => {

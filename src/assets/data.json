@@ -2,9 +2,16 @@
   "header": {
     "name": "Víctor Pérez Piqueras",
     "title": "Senior Software Engineer – PhD – Cloud – Agile",
+    "portrait": "portfolio.jpg",
+    "profiles": {
+      "linkedin": "https://www.linkedin.com/in/victorperezpiqueras/",
+      "github": "https://github.com/victorperezpiqueras",
+      "orcid": "https://orcid.org/0000-0002-2305-5755"
+    },
     "badgeStacks": [
       {
         "label": "AWS certifications",
+        "cvTitle": "Cloud Practitioner + Solutions Architect Associate, AWS",
         "badges": [
           {
             "img": "aws_ccp_logo.png",
@@ -20,6 +27,7 @@
       },
       {
         "label": "Scrum.org certifications",
+        "cvTitle": "Professional Scrum Master II + Product Owner I, Scrum.org",
         "badges": [
           {
             "img": "psmi_logo.png",
@@ -41,6 +49,11 @@
     ]
   },
   "aboutMe": {
+    "sectionTitles": {
+      "introduction": "About me",
+      "experience": "Professional experience",
+      "education": "Education"
+    },
     "contactInfo": {
       "email": "victorperezpiqueras@gmail.com"
     },
@@ -53,6 +66,7 @@
       {
         "language": "English",
         "description": "Upper intermediate (B2)",
+        "cvTitle": "B2 - First Certificate In English, Cambridge",
         "level": 3.5
       }
     ],
@@ -70,7 +84,9 @@
             "endDate": "2019-08-31",
             "position": "Software Engineer (Internship)",
             "shortPosition": "Intern",
-            "description": "Full stack development of a web application for real-time home sensor management and monitoring.",
+            "highlights": [
+              "Full stack development of a web application for real-time home sensor management and monitoring."
+            ],
             "labels": [
               "angular",
               "flask",
@@ -85,7 +101,9 @@
             "endDate": "2020-09-30",
             "position": "Software Engineer (Internship)",
             "shortPosition": "Intern",
-            "description": "Full stack development of a web application for the creation and management of dynamic forms to control incidents in companies.",
+            "highlights": [
+              "Full stack development of a web application for the creation and management of dynamic forms to control incidents in companies."
+            ],
             "labels": [
               "angular",
               "aws",
@@ -106,7 +124,9 @@
             "endDate": "2021-10-31",
             "position": "Researcher",
             "shortPosition": "R&D",
-            "description": "Designed and evaluated multi-objective optimization algorithms as part of R&D projects, using Python, Pandas, Numpy and Matplotlib.",
+            "highlights": [
+              "Designed and evaluated multi-objective optimization algorithms as part of R&D projects, using Python, Pandas, Numpy and Matplotlib."
+            ],
             "labels": [
               "python"
             ],
@@ -124,7 +144,19 @@
             "endDate": "2023-12-31",
             "position": "Software Engineer & Scrum Master",
             "shortPosition": "SE+SM",
-            "description": "At TMConnected, I contributed to the development of the MCO railway maintenance platform, a high-volume cloud SaaS used by 1,500+ users across 160+ companies, monitoring over 1,000 machines and processing millions of annual cloud events across AWS Lambda, multi-terabyte S3 storage, and extensive reporting pipelines. I delivered new product modules using AWS, Python, microservices, ETLs, Angular, and microfrontends, and led key initiatives such as a near real-time notification service handling 800k+ logs per year and a maintenance management module built with microfrontends and hexagonal architecture to improve scalability and maintainability. I introduced feature flags and CI/CD improvements that reduced delivery times from months to weeks, and as Scrum Master, I strengthened engineering practices by facilitating agile ceremonies, coaching developers, establishing flow metrics, promoting pair programming, and adding unit-testing foundations to enhance the reliability of a core revenue-generating product.",
+            "highlights": [
+              "Joined TMConnected to develop the MCO railway maintenance platform, a high-volume cloud SaaS platform serving 1500+ users across 160+ companies, monitoring 1000+ machines and handling millions of cloud events annually, including large-scale AWS Lambda workloads, multi-terabyte S3 storage, and hundreds of thousands of reports.",
+              "Delivered new product modules using AWS, Python, microservices, ETLs, Angular and microfrontends.",
+              "Led the development of a new notification service, processing 800k+ near real-time logs annually, and a maintenance management module built with microfrontends and hexagonal architecture, improving system scalability and maintainability.",
+              "Introduced feature flags and CI/CD enhancements, reducing feature delivery from months to weeks.",
+              "As Scrum Master, improved engineering practices by facilitating agile ceremonies, coaching developers, establishing flow metrics, adopting pair programming, and adding unit testing foundations to new projects, strengthening the reliability of a core revenue-generating product."
+            ],
+            "cvHighlights": [
+              "Developed new modules of the MCO railway maintenance platform at TMConnected, a cloud SaaS serving 1500+ users across 160+ companies and handling millions of cloud events annually, using AWS, Python, microservices, ETLs, Angular and microfrontends.",
+              "Led the development of a notification service, processing 800k+ near real-time logs annually, and a maintenance management module built with microfrontends and hexagonal architecture.",
+              "Introduced feature flags and CI/CD enhancements, reducing feature delivery from months to weeks.",
+              "As Scrum Master, coached developers, established flow metrics, adopted pair programming, and added unit testing to new projects."
+            ],
             "labels": [
               "angular",
               "aws",
@@ -145,7 +177,16 @@
             "endDate": "2026-01-01",
             "position": "Senior Software Engineer",
             "shortPosition": "Senior SE",
-            "description": "I led the technical development of a serverless web and mobile application for technical assistance services, transforming a prototype into a production-ready product using Python, Angular, and Flutter. I improved reliability by refactoring the subscription and billing workflow, resolving critical bugs, standardizing backend and frontend structures, and implementing CI/CD pipelines for all components, including automated Google Play releases, enabling weekly, minutes-to-production deployments. I also directed the creation of a new billing platform designed from scratch with Python, Angular, and AWS CDK, applying hexagonal architecture, achieving over 80% test coverage, automating its cloud infrastructure, and delivering an integration-ready API for invoice synchronization with public administration systems. Across both products, I took ownership of architecture, backlog refinement, engineering standards, and CI/CD workflows.",
+            "highlights": [
+              "Led the technical development of a serverless web and mobile application for technical assistance services, built with Python, Angular, and Flutter. Turned a prototype into a production-ready product. Improved reliability by refactoring the subscription and billing workflow, fixing critical bugs, and standardizing backend and frontend structure. Implemented CI/CD pipelines for all components, including automated Google Play releases, enabling weekly, minutes-to-production deployments.",
+              "Directed the development of a new billing platform, designing it from scratch with Python, Angular, and AWS CDK, applying hexagonal architecture, achieving >80% test coverage, and automating cloud infrastructure. Delivered an integration-ready API for invoice synchronization with public administration systems.",
+              "Took ownership of architecture, backlog refinement, engineering standards, and CI/CD workflows across both products."
+            ],
+            "cvHighlights": [
+              "Led the technical development of a serverless web and mobile application for technical assistance services, built with Python, Angular, and Flutter, turning a prototype into a production-ready product with weekly, minutes-to-production deployments.",
+              "Directed the development of a new billing platform from scratch with Python, Angular, and AWS CDK, applying hexagonal architecture, achieving >80% test coverage, and delivering an API for invoice synchronization with public administration systems.",
+              "Took ownership of architecture, backlog refinement, engineering standards, and CI/CD workflows across both products."
+            ],
             "labels": [
               "angular",
               "flutter",
@@ -167,10 +208,17 @@
             "endDate": null,
             "position": "Software Engineer",
             "shortPosition": "SE",
-            "description": "In Progress...",
+            "highlights": [
+              "Developed the product full stack (Python, React, AWS, Terraform, Kubernetes) and upgraded its core libraries and infrastructure.",
+              "Led the adoption of AI in the engineering team.",
+              "Introduced automated agentic workflows that speed up development, bug triage and QA validation."
+            ],
             "labels": [
+              "react",
+              "python",
               "aws",
-              "python"
+              "terraform",
+              "kubernetes"
             ],
             "color": "#ffd000",
             "type": "dev",
@@ -183,17 +231,21 @@
       {
         "startDate": "2016",
         "endDate": "2020",
-        "course": "Bachellors Bilingual Degree in Computer Science",
+        "course": "BSc in Computer Science (Bilingual)",
         "entity": "Universidad de Castilla-La Mancha",
-        "description": "Mention in Software Engineering. 4 distinctions with honours.",
+        "shortEntity": "UCLM",
+        "description": "Mention in Software Engineering.",
+        "honours": 4,
         "type": "bach"
       },
       {
         "startDate": "2020",
         "endDate": "2021",
-        "course": "Masters Degree in Computer Science",
+        "course": "MSc in Computer Science",
         "entity": "Universidad de Castilla-La Mancha",
-        "description": "Multidisciplinary training and management skills. 5 distinctions with honours.",
+        "shortEntity": "UCLM",
+        "description": "Multidisciplinary training and management skills.",
+        "honours": 5,
         "type": "master"
       },
       {
@@ -201,6 +253,7 @@
         "endDate": "2025",
         "course": "PhD in Advanced Computing Technologies",
         "entity": "Universidad de Castilla-La Mancha",
+        "shortEntity": "UCLM",
         "description": "Part-time researcher at the Intelligent Systems and Data Mining Laboratory.",
         "type": "phd"
       }
@@ -365,7 +418,11 @@
     {
       "title": "3rd Prize in HackForAlbacity2020 for the best technological solution to help people with functional diversity in collaboration with the CRMF-IMSERSO.",
       "image": "h4a.jpg",
-      "url": "https://pctclm.com/entrega-de-premios-de-la-tercera-edicion-del-concurso-hack-for-albacity/"
+      "url": "https://pctclm.com/entrega-de-premios-de-la-tercera-edicion-del-concurso-hack-for-albacity/",
+      "cv": {
+        "title": "Third Award in “Hack For Albacity” Hackathon (BSc)",
+        "year": "2020"
+      }
     },
     {
       "title": "Certified as Professional Scrum Master I (PSM-I) by Scrum.org.",
@@ -374,17 +431,29 @@
     },
     {
       "title": "Extraordinary award for the best academic record of the Master's Degree in Computer Science, with an average mark of 9.80.",
-      "image": "premio_nota.png"
+      "image": "premio_nota.png",
+      "cv": {
+        "title": "Best Academic Record (MSc)",
+        "year": "2021"
+      }
     },
     {
       "title": "Charles Babbage Award for the best Masters Thesis in the Master's Degree in Computer Science.",
       "image": "premio_tfm.jpg",
-      "url": "https://www.eldigitaldealbacete.com/2021/10/28/el-master-universitario-en-ingenieria-informatica-reconoce-en-albacete-el-trabajo-de-dos-estudiantes/"
+      "url": "https://www.eldigitaldealbacete.com/2021/10/28/el-master-universitario-en-ingenieria-informatica-reconoce-en-albacete-el-trabajo-de-dos-estudiantes/",
+      "cv": {
+        "title": "Charles Babbage Award (MSc Thesis)",
+        "year": "2021"
+      }
     },
     {
       "title": "SISTEDES - NTT Data Award for the best Masters Thesis on new methodologies and tools for software development.",
       "image": "premio_sistedes.jpeg",
-      "url": "https://www.sistedes.es/6a-edicion-premios-sistedes-ntt-data-a-los-mejores-tfg-y-tfm-sobre-nuevas-metodologias-y-herramientas-para-el-desarrollo-de-software"
+      "url": "https://www.sistedes.es/6a-edicion-premios-sistedes-ntt-data-a-los-mejores-tfg-y-tfm-sobre-nuevas-metodologias-y-herramientas-para-el-desarrollo-de-software",
+      "cv": {
+        "title": "SISTEDES - NTT Data Award (MSc Thesis)",
+        "year": "2022"
+      }
     },
     {
       "title": "Certified as Professional Scrum Master II (PSM-II) by Scrum.org.",
@@ -928,5 +997,45 @@
       "type": "journal",
       "published": true
     }
-  ]
+  ],
+  "cv": {
+    "sectionTitles": {
+      "hardSkills": "Hard skills",
+      "softSkills": "Soft skills",
+      "certifications": "Certifications",
+      "achievements": "Additional achievements"
+    },
+    "hardSkills": [
+      {
+        "area": "Backend",
+        "items": "Python, Flask, Django, ETLs, NodeJS, REST APIs, queues, event bus, clean and hexagonal architecture."
+      },
+      {
+        "area": "Frontend",
+        "items": "React, Angular, Flutter."
+      },
+      {
+        "area": "Cloud & DevOps",
+        "items": "AWS, Kubernetes, Docker, IaC (Terraform, Serverless, CDK), CI/CD (GH Actions, BitBucket)."
+      },
+      {
+        "area": "Data",
+        "items": "PostgreSQL, MySQL, DynamoDB, Pandas, Numpy, ML basics."
+      },
+      {
+        "area": "AI",
+        "items": "Claude Code, GitHub Copilot, GitHub Agentic Workflows."
+      },
+      {
+        "area": "Tools",
+        "items": "Git, Linear, Jira, Confluence, Miro."
+      }
+    ],
+    "softSkills": [
+      "Product mindset",
+      "Agile leadership",
+      "Mentoring & coaching",
+      "Communication & collaboration"
+    ]
+  }
 }

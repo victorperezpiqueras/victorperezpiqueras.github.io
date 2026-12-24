@@ -12,7 +12,9 @@ export type SingleExperienceData = {
   position: string;
   /** Compact label for the experience bar. */
   shortPosition: string;
-  description: string;
+  highlights: string[];
+  /** Shorter version for the CV, when `highlights` don't fit on its page. */
+  cvHighlights?: string[];
   labels: string[];
   /** Segment colour in the experience bar. */
   color: string;
@@ -30,6 +32,8 @@ export type ContactInfoData = { email: string };
 export type LanguagesData = {
   language: string;
   description: string;
+  /** Certificate listed in the CV. */
+  cvTitle?: string;
   /** 0–5, halves allowed. */
   level: number;
 };
@@ -39,7 +43,11 @@ export type EducationType = "bach" | "master" | "phd";
 export type EducationData = {
   course: string;
   entity: string;
+  /** Abbreviation for the CV. */
+  shortEntity: string;
   description: string;
+  /** Number of distinctions with honours. */
+  honours?: number;
   /** Year only, e.g. "2016". */
   startDate: string;
   endDate: string;
@@ -47,6 +55,11 @@ export type EducationData = {
 };
 
 export type AboutMeData = {
+  sectionTitles: {
+    introduction: string;
+    experience: string;
+    education: string;
+  };
   contactInfo: ContactInfoData;
   aboutTexts: string[];
   experience: ExperienceData[];
