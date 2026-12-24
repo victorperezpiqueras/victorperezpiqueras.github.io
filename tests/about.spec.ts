@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { data, expect, test } from "./fixtures";
+import { data, expect, expectImagesToLoad, test } from "./fixtures";
 
 const { aboutMe } = data;
 
@@ -384,4 +384,20 @@ test.describe("career progress bar", () => {
       page.getByRole("button", { name: /Present · 1 year and 7 months$/ }),
     ).toHaveCount(1);
   });
+});
+
+test("every technology of a role has a badge with an icon", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const labels = aboutMe.experience.flatMap((entry) =>
+    entry.experiences.flatMap((role) => role.labels),
+  );
+  const icons = page
+    .getByRole("tabpanel")
+    .getByRole("listitem")
+    .locator("img[width='16']");
+
+  await expect(icons).toHaveCount(labels.length);
+  await expectImagesToLoad(icons);
 });

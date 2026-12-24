@@ -90,7 +90,8 @@
             "labels": [
               "angular",
               "flask",
-              "python"
+              "python",
+              "bitbucket"
             ],
             "color": "#818990",
             "type": "dev",
@@ -108,7 +109,9 @@
               "angular",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "dynamodb",
+              "bitbucket"
             ],
             "color": "#818990",
             "type": "dev",
@@ -128,7 +131,11 @@
               "Designed and evaluated multi-objective optimization algorithms as part of R&D projects, using Python, Pandas, Numpy and Matplotlib."
             ],
             "labels": [
-              "python"
+              "python",
+              "matplotlib",
+              "numpy",
+              "scikitlearn",
+              "githubactions"
             ],
             "color": "#0DCAF0",
             "type": "rdi",
@@ -161,7 +168,9 @@
               "angular",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "mysql",
+              "bitbucket"
             ],
             "color": "#3183FD",
             "type": "dev",
@@ -192,7 +201,9 @@
               "flutter",
               "aws",
               "serverless",
-              "python"
+              "python",
+              "postgresql",
+              "bitbucket"
             ],
             "color": "#0E9F6E",
             "type": "dev",
@@ -218,7 +229,14 @@
               "python",
               "aws",
               "terraform",
-              "kubernetes"
+              "kubernetes",
+              "zustand",
+              "antdesign",
+              "postgresql",
+              "githubactions",
+              "githubcopilot",
+              "claudecode",
+              "fastapi"
             ],
             "color": "#ffd000",
             "type": "dev",

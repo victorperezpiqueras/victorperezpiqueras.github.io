@@ -24,6 +24,11 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
   nextjs: { label: "Next.js", icon: devicon("nextjs/nextjs-original") },
   svelte: { label: "Svelte", icon: devicon("svelte/svelte-original") },
   flutter: { label: "Flutter", icon: devicon("flutter/flutter-original") },
+  zustand: { label: "Zustand", icon: devicon("zustand/zustand-original") },
+  antdesign: {
+    label: "Ant Design",
+    icon: devicon("antdesign/antdesign-original"),
+  },
   typescript: {
     label: "TypeScript",
     icon: devicon("typescript/typescript-original"),
@@ -45,8 +50,20 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
 
   // Backend
   python: { label: "Python", icon: devicon("python/python-original") },
+  fastapi: { label: "FastAPI", icon: devicon("fastapi/fastapi-original") },
   flask: { label: "Flask", icon: simpleIcon("flask") },
   nodejs: { label: "Node.js", icon: devicon("nodejs/nodejs-original") },
+
+  // Data science
+  numpy: { label: "NumPy", icon: devicon("numpy/numpy-original") },
+  matplotlib: {
+    label: "Matplotlib",
+    icon: devicon("matplotlib/matplotlib-original"),
+  },
+  scikitlearn: {
+    label: "scikit-learn",
+    icon: devicon("scikitlearn/scikitlearn-original"),
+  },
 
   // Infrastructure and databases
   aws: {
@@ -62,9 +79,32 @@ const TECHNOLOGIES: Record<string, { label: string; icon: string }> = {
     label: "Terraform",
     icon: devicon("terraform/terraform-original"),
   },
+  postgresql: {
+    label: "PostgreSQL",
+    icon: devicon("postgresql/postgresql-original"),
+  },
   supabase: { label: "Supabase", icon: devicon("supabase/supabase-original") },
   mongodb: { label: "MongoDB", icon: devicon("mongodb/mongodb-original") },
   mysql: { label: "MySQL", icon: devicon("mysql/mysql-original") },
+  dynamodb: { label: "DynamoDB", icon: devicon("dynamodb/dynamodb-original") },
+
+  // Developer tools
+  githubactions: {
+    label: "GitHub Actions",
+    icon: devicon("githubactions/githubactions-original"),
+  },
+  bitbucket: {
+    label: "Bitbucket",
+    icon: devicon("bitbucket/bitbucket-original"),
+  },
+  githubcopilot: {
+    label: "GitHub Copilot",
+    icon: simpleIcon("githubcopilot/white"),
+  },
+  claudecode: {
+    label: "Claude Code",
+    icon: devicon("claudecode/claudecode-original"),
+  },
 
   // Game engines and hardware
   ue4: { label: "Unreal Engine 4", icon: simpleIcon("unrealengine/white") },
