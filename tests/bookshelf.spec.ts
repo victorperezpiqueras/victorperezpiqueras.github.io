@@ -74,6 +74,25 @@ test("the first tap shows the cover and the second opens the book", async ({
   await expectNewTab(book.locator(".book__cover"), link);
 });
 
+test("the shelves are enlarged on wide screens and still fit", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "On mobile the shelves already fill the width");
+  const scene = page.locator(".shelf__scene").first();
+
+  const { width } = (await scene.boundingBox())!;
+  expect(width).toBeGreaterThan(1280 / 2);
+
+  await page.setViewportSize({ width: 768, height: 800 });
+  await expect
+    .poll(async () => (await scene.boundingBox())!.width)
+    .toBeLessThanOrEqual(768);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(768);
+});
+
 test("the title of every book fits its spine", async ({ page }) => {
   for (const { title } of data.library) {
     const overflow = await page

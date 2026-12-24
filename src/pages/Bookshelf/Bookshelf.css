@@ -17,3 +17,13 @@ book-shelf {
   );
   --bookshelf-focus: var(--color-accent-400);
 }
+
+/*
+ * The library never draws the books above their natural size, which is small on a
+ * wide screen. It still shrinks them when the enlarged shelves don't fit.
+ */
+@media (width >= 768px) {
+  book-shelf {
+    zoom: 1.4;
+  }
+}
