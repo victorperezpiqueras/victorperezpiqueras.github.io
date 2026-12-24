@@ -1008,27 +1008,27 @@
     "hardSkills": [
       {
         "area": "Backend",
-        "items": "Python, Flask, Django, NodeJS, API REST, ETLs, Clean architecture, Hexagonal, queues, event bus."
+        "items": "Python, Flask, Django, NodeJS, REST APIs, ETLs, clean and hexagonal architecture, queues, event bus."
       },
       {
         "area": "Frontend",
-        "items": "Angular, React, Flutter."
+        "items": "React, Angular, Flutter."
       },
       {
         "area": "Cloud & DevOps",
-        "items": "AWS, IaC (Terraform, Serverless, CDK), Docker, Kubernetes, CI/CD (GH Actions, BitBucket Pipelines)."
-      },
-      {
-        "area": "Databases",
-        "items": "MySQL, PostgreSQL, DynamoDB."
+        "items": "AWS, Kubernetes, Docker, IaC (Terraform, Serverless, CDK), CI/CD (GH Actions, BitBucket)."
       },
       {
         "area": "Data",
-        "items": "Pandas, Numpy, ML basics."
+        "items": "PostgreSQL, MySQL, DynamoDB, Pandas, Numpy, ML basics."
+      },
+      {
+        "area": "AI",
+        "items": "GitHub Agentic Workflows."
       },
       {
         "area": "Tools",
-        "items": "Git, Jira, Confluence, Miro."
+        "items": "Git, Linear, Jira, Confluence, Miro."
       }
     ],
     "softSkills": [

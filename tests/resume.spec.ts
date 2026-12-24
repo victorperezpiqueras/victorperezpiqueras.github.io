@@ -128,19 +128,21 @@ test.describe("the CV", () => {
           .replace(/^[^\p{L}\p{N}]+/u, "")
           .trim(),
       )
-      // Short labels, like "SE", are also part of other words.
-      .filter((text) => text.length > 3)
+      .filter(Boolean)
       .sort((a, b) => b.length - a.length);
 
-    const rest = texts.reduce(
-      (text, known) => text.replaceAll(known, " "),
-      await readText(),
-    );
+    // Short labels, like "SE", are also part of other words.
+    const isShort = (text: string) => text.length <= 3;
+    const rest = texts
+      .filter((text) => !isShort(text))
+      .reduce((text, known) => text.replaceAll(known, " "), await readText());
     const words = rest.match(/\p{L}+/gu) ?? [];
     const months = /^(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)$/;
     expect(
       words.filter(
-        (word) => !["present", "honours"].includes(word) && !months.test(word),
+        (word) =>
+          !["present", "honours", ...texts.filter(isShort)].includes(word) &&
+          !months.test(word),
       ),
     ).toEqual([]);
   });
