@@ -39,8 +39,8 @@ img {
 
 .cv {
   width: 595.28pt;
-  height: 841.89pt;
-  padding-bottom: 14pt;
+  /* The A4 page without its bottom margin, which `generate.ts` keeps free. */
+  height: 827.89pt;
 }
 
 /* Positioned, so the PDF's text follows the order of the page. */
@@ -209,7 +209,7 @@ h2::after {
 }
 
 .experience > ol > li + li {
-  margin-top: 6.5pt;
+  margin-top: 5pt;
 }
 
 .experience img {
@@ -222,13 +222,13 @@ h2::after {
 h3 {
   display: flex;
   font-size: 8.4pt;
-  line-height: 13pt;
+  line-height: 12pt;
 }
 
 .company {
   color: #595959;
   font-size: 7.4pt;
-  line-height: 12pt;
+  line-height: 11pt;
 }
 
 /* Lists with bullets */
