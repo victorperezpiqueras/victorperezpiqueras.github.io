@@ -12,6 +12,10 @@ The Bookshelf SHALL be available at every viewport width, with the shelves scale
 - **WHEN** the Bookshelf is opened on a viewport narrower than 768px
 - **THEN** every shelf fits the width without sideways scrolling
 
+#### Scenario: Wide screen
+- **WHEN** the Bookshelf is opened on a viewport of 768px or wider
+- **THEN** the shelves are enlarged, as far as they fit the width without sideways scrolling
+
 ### Requirement: Shelves by topic
 The section SHALL group the books in labelled shelves, in this order: Product & Delivery, Software, In Progress. The label SHALL be on the front edge of the board, and a shelf without books SHALL NOT be displayed.
 

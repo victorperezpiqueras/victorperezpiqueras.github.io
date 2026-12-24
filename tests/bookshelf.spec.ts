@@ -45,6 +45,25 @@ test("the site sets how the books lean, turn and move", async ({ page }) => {
   await expect(bookshelf).toHaveAttribute("turn-ms", "1680");
 });
 
+test("the shelves are enlarged on wide screens and still fit", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "On mobile the shelves already fill the width");
+  const scene = page.locator(".shelf__scene").first();
+
+  const { width } = (await scene.boundingBox())!;
+  expect(width).toBeGreaterThan(1280 / 2);
+
+  await page.setViewportSize({ width: 768, height: 800 });
+  await expect
+    .poll(async () => (await scene.boundingBox())!.width)
+    .toBeLessThanOrEqual(768);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(768);
+});
+
 test("a click opens a book in a new tab", async ({
   page,
   isMobile,
